@@ -1,0 +1,614 @@
+@use "../shared/variables";
+
+:root {
+    --font-size-objtext: 1em;
+    --font-size-calc-popup: 0.9em;
+}
+
+.circles {
+    pointer-events: none!important;
+}
+
+@mixin popup-base-styles {
+    background: transparent;
+    pointer-events: none;
+    .leaflet-popup-tip,
+    .leaflet-popup-content-wrapper {
+        @include variables.text-outline;
+        @extend .unselectable;
+        font-family: variables.$mainFont, Times, "Times New Roman", serif;
+        font-size: calc(var(--font-size-objtext) + 0.1em);
+        background: transparent;
+        box-shadow: none;
+        color: variables.$mainTxtColor;
+        height: 2em;
+        padding: 0;
+        text-align: center;
+        pointer-events: none;
+    }
+    &.leaflet-popup {
+        transition: none;
+    }
+}
+#toolBar {
+    background-color: #363636;
+    width: 220px;
+    flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto;
+    #download, #load, #save {
+        width: 100%;
+        height: 35px;
+        cursor: pointer;
+        &:hover{
+            //font-size: 1.1em;
+        }
+        &#download {
+            background-color: rgb(184, 62, 62);
+            
+            margin-bottom: 2em;
+            &:hover{
+                background-color: firebrick;
+            }
+        }
+
+        &#save {
+            background-color: rgb(6, 107, 28);
+            &:hover{
+                background-color: rgb(5, 82, 22);
+            }
+        }
+
+        &#load{
+            
+            background-color: #858585;
+            &:hover{
+                background-color: #666;
+            }
+        }
+    }
+}
+#map_ui {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    #map {
+        background: var(--themecolor, variables.$mainBGColor);
+        z-index: 0;
+        flex: 1;
+        height: 100%;
+        .leaflet-interactive {
+            cursor: inherit;
+            &.mapArrow, &.mapRectangle, &.mapCircle {
+                cursor: pointer;
+            }
+        }
+        .leaflet-pane .leaflet-marker-pane .leaflet-marker-icon {
+            cursor: grab;
+            &:active {
+                cursor: grabbing;
+            }
+        }
+        .subkp {
+            font-size: 0.65em;
+            letter-spacing: 0.05em;
+        }
+        .kpPopup, .posPopUpTarget, .posPopUpWeapon {
+            @include popup-base-styles;
+        }
+        .calcPopup, .calcPopup2 {
+            @include variables.text-outline;
+            @extend .unselectable;
+            margin: 0;
+            padding: 0;
+            font-family: variables.$mainFont, Times, "Times New Roman", serif;
+            pointer-events: none;
+            font-size: var(--font-size-calc-popup);
+            height: 45px;
+            .bearingUiCalc {
+                font-size: 0.7em;
+            }
+            .leaflet-popup-tip,
+            .leaflet-popup-content-wrapper {
+                pointer-events: none;
+                background: transparent;
+                box-shadow: none;
+                color: variables.$mainTxtColor;
+            }
+            .leaflet-popup-content {
+                margin: 0;
+                line-height: 1;
+            }
+            &.calcPopup {
+                .leaflet-popup-content-wrapper {
+                    text-align: right;
+                }
+            }
+            &.calcPopup2 {
+                .leaflet-popup-content-wrapper {
+                    text-align: left;
+                }
+            }
+        }
+        .deployables {
+            background-size: contain;
+            transition: opacity 0.1s ease-in;
+        }
+        .unplayable-area {
+            transition: fill-opacity 0.2s ease-in;
+        }
+        .destructionPhase {
+            @include variables.light-text-outline;
+            font-size: 2em;
+            text-align: center;
+            font-family: variables.$mainFont, Times, "Times New Roman", serif;
+        }
+        .capZone {
+            transition: opacity 0.25s ease-in-out, fill-opacity 0.25s ease-in-out;
+        }
+        .leaflet-measure-path-measurement {
+            @include variables.light-text-outline;
+            font-family: variables.$mainFont, Times, "Times New Roman", serif;
+            position: absolute;
+            font-size: var(--font-size-objtext);
+            color: white;
+            white-space: nowrap;
+            transform-origin: 0;
+        }
+        .leaflet-measure-path-measurement > div {
+            position: relative;
+            margin-top: -25%;
+            left: -50%;
+            pointer-events: none;
+        }
+        .leaflet-visualclick-icon {
+            border-radius: 10%;
+            pointer-events: none;
+            &::after {
+                content: "";
+                border-radius: 100%;
+                height: 50px;
+                width: 50px;
+                margin-left: -25px;
+                margin-top: -25px;
+                position: absolute;
+                pointer-events: none;
+                animation: visualclick-pulsate 0.5s ease-out;
+                animation-iteration-count: 1;
+                animation-delay: 0s;
+                opacity: 0;
+            }
+            &.white::after {
+                box-shadow: inset 0 0 25px 5px #E1E3E4, 0 0 10px -1px #C5C5C5;
+            }
+            &.cyan::after {
+                box-shadow: inset 0 0 25px 5px #1960b1, 0 0 10px -1px #11447e;
+            }
+        }
+        .leaflet-visualclick-icon-touch {
+            &::after {
+                content: "";
+                border-radius: 100%;
+                height: 50px;
+                width: 50px;
+                margin-left: -25px;
+                margin-top: -25px;
+                position: absolute;
+                pointer-events: none;
+                animation: visualclick-pulsate-touch 0.5s ease-out;
+                animation-iteration-count: 1;
+                animation-delay: 0s;
+                opacity: 0;
+            }
+            &.white::after {
+                box-shadow: inset 0 0 25px 5px #E1E3E4, 0 0 10px -1px #C5C5C5;
+            }
+            &.cyan::after {
+                box-shadow: inset 0 0 25px -1px #1960b1, 0 0 10px -1px #11447e;
+            }
+        }
+    }
+}
+
+#dropOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: variables.$mainTxtColor;
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: variables.$logoFont, Times, "Times New Roman", serif;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    .dropOverlayInner {
+        border: dashed 15px variables.$mainColor;
+        padding: 1em;
+        .dropSubTxt {
+            font-size: 0.5em;
+            font-style: italic;
+        }
+    }
+}
+
+@keyframes visualclick-pulsate {
+    0% {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    30% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+
+@keyframes visualclick-pulsate-touch {
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(0.2);
+        opacity: 0.0;
+    }
+}
+
+
+.leaflet-pane.leaflet-ie10-visual-click-pane-pane { z-index: 300; }
+
+.tippy-box {
+    cursor: auto;
+    pointer-events: auto !important;
+}
+
+.hexagon-shape {
+    cursor: pointer!important;
+    transition: fill-opacity 0.15s ease, stroke-opacity 0.15s ease;
+}
+
+.hexagon-shape.hovered {
+    fill-opacity: 0.8;
+}
+
+.hexagon-shape.faded-out {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+}
+
+
+
+
+
+
+
+
+
+#menusContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.menu-container {
+    width: 100%;
+    background: white;
+    //border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    
+    &:first-child {
+        margin-top: 1em;
+    }
+}
+
+.menu-header {
+    background: linear-gradient(to right, var(--lane-color), color-mix(in srgb, var(--lane-color) 70%, black));
+    padding: 0.5rem 0.5rem 0.5rem 1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    h2 {
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        margin: 0;
+    }
+    
+    .remove-btn {
+        opacity: 1;
+        color: white;
+        
+        &:hover {
+            color: #a30000;
+        }
+    }
+}
+
+.menu-content {
+    padding: 0.2rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    //padding: 0.2rem;
+    //margin-bottom: 0.2rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+    
+    &:hover {
+        background-color: #f3f4f6;
+        
+        .remove-btn {
+            opacity: 1;
+        }
+    }
+    
+    .item-label {
+        font-size: 0.85em;
+        color: #1f2937;
+        flex: 1;
+        text-align: center;
+    }
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    transition: opacity 0.2s, color 0.2s;
+    padding: 0.25rem;
+    
+    &:hover {
+        color: #b91c1c;
+    }
+}
+
+.add-section {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid #e5e7eb;
+    
+    input {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        color: black;
+        
+        &:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+    }
+}
+
+.add-item-confirm-btn {
+    padding: 0.5rem 1rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.875rem;
+    
+    &:hover {
+        background: #1d4ed8;
+    }
+}
+
+.cancel-btn {
+    padding: 0.5rem 0.75rem;
+    background: #d1d5db;
+    color: #374151;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    
+    &:hover {
+        background: #9ca3af;
+    }
+}
+
+.add-item-btn {
+    width: 80%;
+    margin: 0.2rem auto;
+    padding: 0.5rem;
+    border: 2px dashed #d1d5db;
+    background: none;
+    border-radius: 0.5rem;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    &:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+    }
+}
+
+.add-menu-section {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+// .cancel-menu-btn {
+//     padding: 0.5rem 0.75rem;
+//     background: #d1d5db;
+//     color: #374151;
+//     border: none;
+//     border-radius: 0.5rem;
+//     cursor: pointer;
+//     transition: background-color 0.2s;
+    
+//     &:hover {
+//         background: #9ca3af;
+//     }
+// }
+
+.add-menu-btn {
+    width: 80%;
+    padding: 0.75rem;
+    border: 2px dashed #d1d5db;
+    background: none;
+    border-radius: 0.5rem;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: auto;
+    
+    &:hover {
+        border-color: #9333ea;
+        color: #9333ea;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.menu-item-wrapper {
+    margin-bottom: 8px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.button-group {
+    display: flex;
+    gap: 4px;
+}
+
+.add-subflag-btn,
+.edit-btn,
+.remove-btn {
+    color: black;
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-size: 14px;
+}
+
+.add-subflag-btn:hover,
+.edit-btn:hover,
+.remove-btn:hover {
+    background: #f0f0f0;
+}
+
+.subflags-container {
+    margin-left: 24px;
+    margin-top: 4px;
+    border-left: 2px solid #e0e0e0;
+    padding-left: 8px;
+}
+
+.subflag-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 8px;
+    background: #f8f8f8;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    font-size: 10px;
+}
+
+.subflag-label {
+    flex: 3;
+    color: #666;
+}
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.collapse-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+    color: #ffffff;
+    transition: color 0.2s;
+    min-width: 20px;
+    
+    &:hover {
+        color: #374151;
+    }
+}
+
+.menu-header h2 {
+    flex: 1;
+}
+
+.left-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.collapse-flag-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    font-size: 0.75rem;
+    color: #6b7280;
+    transition: color 0.2s;
+    min-width: 16px;
+    
+    &:hover {
+        color: #374151;
+    }
+}
+
+.menu-container.collapsed .menu-content {
+    display: none;
+}
+
+.menu-item-wrapper.flag-collapsed .subflags-container {
+    display: none;
+}
+
+/* Smooth transitions */
+.menu-content,
+.subflags-container {
+    transition: all 0.2s ease-in-out;
+}
