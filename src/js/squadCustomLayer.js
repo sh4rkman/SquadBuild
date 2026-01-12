@@ -12,17 +12,16 @@ export default class SquadCustomLayer {
 
 
     createMains() {
+        this.clear();
         this.main1 = new Cluster(this.map, null, { lat: -200, lng: 200 }, true, "Team 1 Main", "");
         this.main2 = new Cluster(this.map, null, { lat: -75, lng: 75 }, true, "Team 2 Main", "");
     }
 
     addCluster(laneNumber, itemText) {
-        console.debug(`adding a Cluster ${itemText} for Lane #${laneNumber}`)
         this.lanes[laneNumber].addCluster(itemText);
     }
 
     removeCluster(laneNumber, clusterNumber) {
-        console.debug(`removing a Cluster ${clusterNumber} from lane ${laneNumber}`)
         this.lanes[laneNumber].removeCluster(clusterNumber);
     }
 
@@ -34,7 +33,6 @@ export default class SquadCustomLayer {
     }
 
     removeLane(id) {
-        console.debug(`Removing Lane #${id}`)
         this.lanes[id].remove();
         this.lanes.splice(id, 1);
     }
@@ -90,5 +88,8 @@ export default class SquadCustomLayer {
         return false;
     }
 
+    clear() {
+        this.lanes.forEach(lane => { lane.remove(); })
+    }
 
 }

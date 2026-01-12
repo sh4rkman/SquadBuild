@@ -30,6 +30,18 @@ export class Flag {
                 scaling: this.map.mapToGameScale,
             }
         }).addTo(this.map.layerGroup);
+
+        this.polylineLink = new Polyline([], {
+            color: this.color,
+            opacity: 0.75,
+            weight: 3,
+            dashArray: '5, 10',
+            showMeasurements: true,
+            measurementOptions: {
+                minPixelDistance: 50,
+                scaling: this.map.mapToGameScale,
+            }
+        }).addTo(this.map.layerGroup);
     }
 
 
@@ -88,7 +100,6 @@ export class Flag {
     
         let className = "flag main unselectable";
            
-        //if (App.userSettings.circlesFlags) className += " circleFlag";
 
         // Refresh the flag icon
         this.flag.setIcon(new DivIcon({
@@ -101,12 +112,19 @@ export class Flag {
 
     updatePath(){
         this.polyline.setLatLngs([this.latlng, this.cluster.latlng])
+        if (this.linkedCluster) {
+            this.polylineLink.setLatLngs([this.latlng, this.linkedCluster.latlng]).addTo(this.map.layerGroup)
+        } else {
+            this.polylineLink.removeFrom(this.map.layerGroup);
+        }
+        
     }
 
     delete(){
-        this.polyline.removeFrom(this.map).remove();
-        this.flag.removeFrom(this.map).remove();
-        this.nameText.removeFrom(this.map).remove();
+        this.polyline.removeFrom(this.map.layerGroup).remove();
+        this.flag.removeFrom(this.map.layerGroup).remove();
+        this.nameText.removeFrom(this.map.layerGroup).remove();
+        this.polylineLink.removeFrom(this.map.layerGroup).remove();
         this.capZone.delete();
     }
 
@@ -122,7 +140,49 @@ export class Flag {
         const CAPSXINPUT = document.getElementById('capZoneCapsuleX');
         const CAPSYINPUT = document.getElementById('capZoneCapsuleY');
         const CAPSROTATIONINPUT = document.getElementById('capZoneCapsuleRotation');
+        const LINKINPUT = document.getElementById('flagLink');
         
+        const lanes = this.cluster.lane.layer.lanes;
+        LINKINPUT.innerHTML = ''; // clear existing options
+        // ✅ Default placeholder
+        const placeholder = document.createElement('option');
+        placeholder.textContent = 'Pick a link';
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        LINKINPUT.appendChild(placeholder);
+
+        // ✅ Populate lanes and clusters
+        lanes.forEach(lane => {
+            // can't link to the same lane
+            if (lane === this.cluster.lane) return;
+
+            const group = document.createElement('optgroup');
+            group.label = `Lane ${lane.number}`;
+
+            lane.clusters.forEach(cluster => {
+                const option = document.createElement('option');
+
+                // store lane + cluster in value
+                option.value = JSON.stringify({ lane: lane.number, cluster: cluster.position });
+                option.textContent = `L${lane.number}: Cluster ${cluster.position + 1}`;
+
+                // if this is the current cluster, disable it
+                if (cluster === this.cluster) {
+                    option.disabled = true;
+                    option.textContent += ' (current)';
+                }
+
+                // Pre-select the already linked cluster
+                if (this.linkedCluster && cluster.position === this.linkedCluster.position && lane.number === this.linkedCluster.lane.number) {
+                    option.selected = true;
+                }
+
+                group.appendChild(option);
+            });
+
+            LINKINPUT.appendChild(group);
+        });
+
         
         RECTXINPUT.value = this.capZone.rectX;
         RECTYINPUT.value = this.capZone.rectY;
@@ -133,7 +193,9 @@ export class Flag {
         TYPEINPUT.value = this.capZone.type;
         RADIUSINPUT.value = this.capZone.radius;
         NAMEIMPUT.value = this.name;
+        
 
+        
         this.dialogIsOpen = true;
         this.capZone.show();
         this.nameText.setOpacity(1);
@@ -189,6 +251,10 @@ export class Flag {
         };
 
         const handleNameChange = (e) => { this.setName(e.target.value) };
+        const handleLink = (e) => { 
+            const data = JSON.parse(e.target.value);  
+            this.linkTo(data.lane, data.cluster);
+        };
         const handleSizeXChange = (e) => { this.capZone.setRectX(e.target.value) };
         const handleSizeYChange = (e) => { this.capZone.setRectY(e.target.value) };
         const handleCapsXChange = (e) => { this.capZone.setCapsX(e.target.value) };
@@ -201,6 +267,7 @@ export class Flag {
             this.capZone.setType(e.target.value);
         };
 
+        LINKINPUT.addEventListener('input', handleLink);
         RECTXINPUT.addEventListener('input', handleSizeXChange);
         RECTYINPUT.addEventListener('input', handleSizeYChange);
         NAMEIMPUT.addEventListener('input', handleNameChange);
@@ -216,6 +283,7 @@ export class Flag {
             this.dialogIsOpen = false;
             this.capZone.hide();
             this.nameText.setOpacity(0);
+            LINKINPUT.removeEventListener('input', handleLink);
             RECTXINPUT.removeEventListener('input', handleSizeXChange);
             RECTYINPUT.removeEventListener('input', handleSizeYChange);
             NAMEIMPUT.removeEventListener('input', handleNameChange);
@@ -243,15 +311,29 @@ export class Flag {
     _handleMouseOut(){ this.capZone.hide(); }
     _handleDrag(event) { this.setLatLng(event.latlng, false)}
 
+
+    linkTo(laneId, clusterId) {
+        this.unlink();
+        this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId].linkedFlags.push(this);
+        this.linkedCluster =  this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId];
+        this.polylineLink.setStyle({ color: this.linkedCluster.color });
+        this.updatePath();
+    }
+
+    unlink(){
+        if (this.linkedCluster) this.linkedCluster.unlink(this);
+        this.linkedCluster = null;
+        this.updatePath();
+    }
+
     setName(name){
         this.name = name;
         const icon = this.nameText.getIcon();
         icon.options.html = name;
         this.nameText.setIcon(icon);
         // disable for now: it
-        //App.menu.setNameFlagFromDOM(this.cluster.lane.number-1, this.cluster.position, this.position, name);
+        App.menu.setNameFlagFromDOM(this.cluster.lane.number-1, this.cluster.position, this.position, name);
     }
-
 
     setLatLng(latlng, redraw){
         this.latlng = latlng;
@@ -266,6 +348,7 @@ export class Flag {
         this.flag.addTo(this.map.layerGroup);
         this.nameText.addTo(this.map.layerGroup);
         this.polyline.addTo(this.map.layerGroup);
+        this.polylineLink.addTo(this.map.layerGroup);
         this.capZone.show();
     }
 
@@ -273,6 +356,7 @@ export class Flag {
         this.flag.removeFrom(this.map.layerGroup);
         this.nameText.removeFrom(this.map.layerGroup);
         this.polyline.removeFrom(this.map.layerGroup);
+        this.polylineLink.removeFrom(this.map.layerGroup);
         this.capZone.hide();
     }
 

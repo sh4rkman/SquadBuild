@@ -1,5 +1,4 @@
 import { Polyline } from "leaflet";
-//import { SquadObjective } from "./squadObjective.js";
 import { Cluster } from "./cluster.js";
 
 
@@ -33,8 +32,6 @@ export default class Lane {
                 scaling: this.map.mapToGameScale,
             }
         }).addTo(this.map.layerGroup);
-
-        console.log("NEW LANE CREATED, LANE", this.number)
 
     }
 
@@ -75,8 +72,6 @@ export default class Lane {
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];
         this.polyline.setLatLngs(path);
-
-
     };
 
 
@@ -87,6 +82,5 @@ export default class Lane {
         this.map = null;
         this.layer = null;
         this.clusters.length = 0;
-        console.log(`Lane ${this.number} removed`);
     }
 }

@@ -190,7 +190,6 @@ export default class VerticalMenu {
     }
     
     addFlag(button) {
-        console.log(button)
         const menuItemWrapper = button.closest('.menu-item-wrapper');
         if (!menuItemWrapper) return;
         
@@ -256,11 +255,7 @@ export default class VerticalMenu {
         }
         
         // Re-number remaining Flags
-        remainingSubflags.forEach((item, index) => {
-            item.dataset.subflagId = index;
-            const label = item.querySelector('.subflag-label');
-            label.textContent = `Flag ${index + 1}`;
-        });
+        remainingSubflags.forEach((item, index) => {item.dataset.subflagId = index;});
     }
     
     addLane() {
@@ -353,6 +348,8 @@ export default class VerticalMenu {
 
 
     setNameFlagFromDOM(laneId, clusterId, flagId, name){
+
+        console.log(name)
         
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
         if (!menuContainer) return;
@@ -401,8 +398,6 @@ export default class VerticalMenu {
         const subflagItem = menuItemWrapper.querySelector(`[data-subflag-id="${flagId}"]`);
         if (!subflagItem) return;
         
-        subflagItem.remove();
-        
         const subflagsContainer = menuItemWrapper.querySelector('.subflags-container');
         const remainingSubflags = subflagsContainer.querySelectorAll('.subflag-item');
         
@@ -413,11 +408,7 @@ export default class VerticalMenu {
         }
         
         // Re-number remaining flags
-        remainingSubflags.forEach((item, index) => {
-            item.dataset.subflagId = index;
-            const label = item.querySelector('.subflag-label');
-            label.textContent = `Flag ${index + 1}`;
-        });
+        remainingSubflags.forEach((item, index) => { item.dataset.subflagId = index; });
     }
 
     clear() {

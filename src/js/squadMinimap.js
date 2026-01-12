@@ -109,6 +109,9 @@ export const squadMinimap = Map.extend({
        
         // load map
         this.changeLayer(true);
+
+        // Create Mains
+        if (App.layer) App.layer.createMains();
     },
 
 
@@ -129,20 +132,12 @@ export const squadMinimap = Map.extend({
         this.activeLayer.addTo(this.layerGroup);
         $(this.activeLayer.getElement()).css("opacity", 0);
         
-    
-
         this.activeLayer.once("load", () => {
-            if (App.userSettings.highQualityImages) {
+            // Animate the opacity of the new layer
+            $(this.activeLayer.getElement()).fadeTo(700, 1, () => {
                 if (OLDLAYER) OLDLAYER.remove();
                 this.spin(false);
-            }
-            else {
-                // Animate the opacity of the new layer
-                $(this.activeLayer.getElement()).fadeTo(700, 1, () => {
-                    if (OLDLAYER) OLDLAYER.remove();
-                    this.spin(false);
-                });
-            }
+            });
         });
 
         this.activeLayer.once("error", (e) => {
@@ -151,47 +146,6 @@ export const squadMinimap = Map.extend({
             this.spin(false);
         });
 
-
-        // Show grid and heatmap
-        if (changemap) {
-            if (App.userSettings.grid) this.showGrid();
-            this.toggleHeatmap();
-        }
-
-    },
-
-
-    /**
-     * Show/Hide heatmap of commonly used
-     */
-    toggleHeatmap: function(){
-
-        if ($(".btn-helpmap").hasClass("active")){
-            this.spin(true, this.spinOptions);
-            if (this.heatmap) this.heatmap.remove();
-            fetchMarkersByMap(this.activeMap.name, App.activeWeapon.name)
-                .then(markers => {
-                    this.heatmap = new webGLHeatmap({
-                        size: 2 + 20 * this.gameToMapScale,
-                        units: "m",
-                        opacity: 0.5,
-                        alphaRange: 0.3,
-                    });
-                    this.heatmap.setData(markers);
-                    this.addLayer(this.heatmap);
-                    this.spin(false);
-                })
-                .catch(error => {
-                    this.spin(false);
-                    $(".btn-helpmap").removeClass("active");
-                    App.openToast("error", "error", "apiError");
-                    console.debug("Error fetching markers:", error);
-                });
-        }
-        else if (this.heatmap) {
-            this.removeLayer(this.heatmap);
-            this.heatmap = null;
-        }
     },
 
 
@@ -214,7 +168,6 @@ export const squadMinimap = Map.extend({
         // Clear Every existing Markers
         this.layerGroup.clearLayers();
         App.menu.clear();
-        App.layer.createMains();
 
         // Reset map view
         this.setView([-this.pixelSize/2, this.pixelSize/2], 2);

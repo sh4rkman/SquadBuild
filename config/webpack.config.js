@@ -6,10 +6,8 @@ import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 import RobotstxtPlugin from 'robotstxt-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
-import workbox from 'workbox-webpack-plugin';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
-import { error } from 'console';
 
 // For __dirname in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -23,11 +21,10 @@ export default async (env) => {
     const dotenv = config();
     const DEV_SERVER_AUTO_OPEN = (process.env.DEV_SERVER_AUTO_OPEN || "true").toLowerCase() === "true";
     const SEARCH_ENGINES = (process.env.SEARCH_ENGINES || "false").toLowerCase() === "true";
-    const SMO_WEBSOCKET = (process.env.SMO_WEBSOCKET || "false").toLowerCase() === "true";
     
 
     // Run checks on .env file
-    preChecks(dotenv, env, DEV_SERVER_AUTO_OPEN, SEARCH_ENGINES, SMO_WEBSOCKET);
+    preChecks(dotenv, env, DEV_SERVER_AUTO_OPEN, SEARCH_ENGINES);
 
 
 
@@ -118,21 +115,6 @@ export default async (env) => {
             new RobotstxtPlugin({
                 policy: SEARCH_ENGINES ? [{ userAgent: "*", allow: "/" }] : [{ userAgent: "*", disallow: "/" }],
             }),
-            new workbox.InjectManifest({
-                swSrc: './src/js/sw.js',
-                swDest: './sw.js',
-                maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-                exclude: [
-                    /manifest\.json$/,
-                    /\.map$/,
-                    /\/favicons\//,
-                    /robots\.txt/,
-                    // /\.webp$/,
-                    /\.mp3$/,
-                    /\.json$/,
-                    /\.gif$/,
-                ],
-            })
         ],
         performance: {
             hints: false,
@@ -191,8 +173,7 @@ function preChecks(dotenv, env, DEV_SERVER_AUTO_OPEN, SEARCH_ENGINES, SMO_WEBSOC
         process.exit(1);
     }
 
-     console.log(`    -> Found .env file ✅ !`)
-    console.log(`      -> SquadMortarOverlay Support : ${SMO_WEBSOCKET ? '✅' : '❌'}`)
+    console.log(`    -> Found .env file ✅ !`)
     console.log(`      -> Index on search engines : ${SEARCH_ENGINES ? '✅' : '❌'}`)
     if (!env.WEBPACK_BUILD) console.log(`      -> URL will be http://localhost:${process.env.DEV_SERVER_PORT || 3000} ✅`)
     if (process.env.API_URL) {

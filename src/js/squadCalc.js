@@ -1,13 +1,11 @@
 import { MAPS, initMapsProperties } from "./data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
-import { animateCSS, animateCalc } from "./animations.js";
 import { loadLanguage } from "./localization.js";
 import { checkApiHealth } from "./squadCalcAPI.js";
 import { LatLng } from "leaflet";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
-import { MapDrawing, MapArrow, MapCircle, MapRectangle } from "./squadShapes.js";
 import SquadCustomLayer from "./squadCustomLayer.js";
 import "./menu.js";
 import VerticalMenu from "./menu.js"
@@ -220,8 +218,6 @@ export default class SquadCalc {
                 // Try parsing as JSON
                 try {
                     const data = JSON.parse(content);
-                    console.debug("Parsed JSON:", data);
-
                     this.loadData(data);
 
                 } catch (err) {
@@ -426,6 +422,12 @@ export default class SquadCalc {
                 dialog.close();
             }
         });
+        dialog.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                dialog.close();
+            }
+        });
     }
 
     loadMapUIMode(){
@@ -523,10 +525,18 @@ export default class SquadCalc {
                     },
                     "flags": []
                 };
+
                 cluster.flags.forEach(flag => {
+
                     const flagData = {
                         "id": flag.position,
                         "name": flag.name,
+                        ...(flag.linkedCluster && {
+                            linkedCluster: {
+                                lane: flag.linkedCluster.lane.number,
+                                cluster: flag.linkedCluster.position
+                            }
+                        }),
                         "position": {
                             "x": -flag.latlng.lat * SCALE,
                             "y": flag.latlng.lng * SCALE,
@@ -556,6 +566,7 @@ export default class SquadCalc {
                             "rotation": flag.capZone.capsRotation
                         };
                     }
+                    
                     clusterData.flags.push(flagData);
                 });
                 
@@ -601,9 +612,6 @@ export default class SquadCalc {
     saveMapStateToBrowser() {
         const data = this.getAppState();
         let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-        console.log(compressed)
-        //console.log(btoa(JSON.stringify(data)))
-        //localStorage.setItem('squadcalc_mapstate', JSON.stringify(data));
 
         // Create URL with compressed data as parameter
         const url = new URL(window.location.origin + window.location.pathname);
@@ -611,8 +619,6 @@ export default class SquadCalc {
         
         // Copy to clipboard
         navigator.clipboard.writeText(url.toString());
-
-
         this.openToast("success", "Map saved to clipboard", "");
     }
 
@@ -740,6 +746,12 @@ export default class SquadCalc {
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
+                    
+                    if (flag.linkedCluster){
+                        this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].linkTo(
+                            flag.linkedCluster.lane, flag.linkedCluster.cluster
+                        );
+                    }
 
                 })
             })

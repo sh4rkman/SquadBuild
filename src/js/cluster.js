@@ -14,6 +14,7 @@ export class Cluster {
         this.position = position;
         this.color = color;
         this.flags = [];
+        this.linkedFlags = [];
         this.init();
         this.initHandlers();
     }
@@ -63,12 +64,9 @@ export class Cluster {
     }
 
     removeFlag(id) {
-        console.log(this.flags)
-        console.log("deleting flag #", id)
         this.flags[id].delete();
         this.flags.splice(id, 1);
         this.recalcPositions();
-        console.log(this.flags)
     }
 
     // Recalc position for remaining flags
@@ -142,7 +140,13 @@ export class Cluster {
         this.nameText.removeFrom(this.layerGroup).remove();
         this.flag.removeFrom(this.layerGroup).remove();
         this.flags.forEach(flag => flag.delete())
+        this.linkedFlags.forEach(flag => { flag.unlink(); });
     }
+
+    unlink(flagToUnlink) {
+        this.linkedFlags = this.linkedFlags.filter(flag => flag !== flagToUnlink);
+    }
+
 
     _handleClick(){
         if (!this.isMain) return;
@@ -243,7 +247,6 @@ export class Cluster {
         if (this.isMain) return;
         App.menu.removeClusterFromDOM(this.lane.number-1, this.position);
         App.layer.removeCluster(this.lane.number-1, this.position);
-        console.log(this.lane.clusters)
     }
     _handleMouseOver(){
         if (this.protectionZone) this.protectionZone.show();
@@ -265,6 +268,7 @@ export class Cluster {
         this.nameText.setLatLng(latlng);
         this.latlng = latlng;
         this.flags.forEach(flag => { flag.updatePath(); });
+        this.linkedFlags.forEach(flag => { flag.updatePath(); });
         if (this.isMain) this.protectionZone.setLatlng(latlng);
         App.layer.updatePaths();
     }
