@@ -50,13 +50,11 @@ export default class SquadCalc {
         this.userSettings.init();
         this.loadMapSelector();
         this.loadMinimap();
-        //this.loadWeapons();
         this.loadUI();
         this.loadTheme();
         checkApiHealth();
-        //initWebSocket();
-        this.layer = new SquadCustomLayer(this.minimap)
-
+        this.layer = new SquadCustomLayer(this.minimap);
+        this.loadMapStateFromURL();
         console.log(`SquadLayerCreator v${this.version} Loaded!`);
     }
 
@@ -67,12 +65,6 @@ export default class SquadCalc {
 
         // Initiate Maps&Layers Dropdown
         this.MAP_SELECTOR.select2();
-        this.LAYER_SELECTOR.select2();
-        this.FACTION1_SELECTOR.select2();
-        $(".dropbtn8").select2();
-        $(".dropbtn9").select2();
-        $(".dropbtn10").select2();
-        $(".dropbtn11").select2();
         
         // Load maps 
         MAPS.forEach((map, i) => {
@@ -108,49 +100,6 @@ export default class SquadCalc {
             }
         });
 
-        let abortController = null;
-
-        this.LAYER_SELECTOR.on("change", (event) => {
-            const selectedLayerText = this.LAYER_SELECTOR.find(":selected").text().replaceAll(" ", "");
-            const broadcast = event.broadcast ?? true;
-
-            // User cleared the layer selector, remove the layer and clean the URL
-            if (selectedLayerText === "") {
-                this.updateUrlParams({ layer: null });
-                if (abortController) { abortController.abort(); } // Abort the ongoing fetch request
-                if (this.minimap.layer) this.minimap.layer.clear();
-                $(".btn-layer").hide();
-                $("#factionsTab").hide();
-
-                // Empty Factions&Units selectors
-                this.FACTION1_SELECTOR.empty();
-                this.UNIT1_SELECTOR.empty();
-                this.FACTION2_SELECTOR.empty();
-                this.UNIT2_SELECTOR.empty();
-
-                if (broadcast && this.session.ws && this.session.ws.readyState === WebSocket.OPEN) {
-                    this.session.ws.send(
-                        JSON.stringify({
-                            type: "UPDATE_LAYER",
-                            layer: event.target.value,
-                        })
-                    );
-                    console.debug(`Sent layer update for layer #${event.target.value}`);
-                }
-                return;
-            }
-
-            $(".dropbtn8").empty();
-            $(".dropbtn10").empty();
-            
-            // Update the the URL
-            this.updateUrlParams({ layer: selectedLayerText });
-
-            // Initialize a new AbortController for the fetch request
-            abortController = new AbortController();
-            this.minimap.spin(true, this.minimap.spinOptions);
-            
-        });
     }
 
 
@@ -190,7 +139,6 @@ export default class SquadCalc {
     }
 
 
-
     closeMenu() {
         $("#footerButtons").removeClass("expanded");
         $(".fab4").html("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 448 512\"><path d=\"M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z\"/></svg>");
@@ -198,16 +146,10 @@ export default class SquadCalc {
 
 
     loadUI(){
-        const calcInformation = document.querySelector("#calcInformation");
+
         const flagInformation = document.querySelector("#flagInformation");
         const mainInformation = document.querySelector("#mainInformation");
-
-        
         const helpDialog = document.querySelector("#helpDialog");
-        const factionsDialog = document.querySelector("#factionsDialog");
-        const serversInformation = document.querySelector("#serversInformation");
-
-        $(".btn-delete, .btn-undo, .btn-layer, #mapLayerMenu").hide();
 
         this.ui = localStorage.getItem("data-ui");
 
@@ -217,21 +159,6 @@ export default class SquadCalc {
         }
 
         if (this.ui == 1) this.loadMapUIMode();
-
-        // Add Events listeners
-
-        // LEGACY MODE
-        $("#mortar-location").on("input", () => { this.shoot("weapon"); });
-        $("#target-location").on("input",  () => { this.shoot("target"); });
-        $("#mortar-location").on("keypress", (event) => { this.filterInput(event); });
-        $("#target-location").on("keypress", (event) => { this.filterInput(event); });
-        $(document).on("input", ".friendlyname", (event) => { this.resizeInput(event.target); });
-        $(window).on("resize", () => { this.resizeInputsOnResize(); });
-        $(document).on("click", ".del", (event) => { this.removeSaves(event.target); });
-        $(document).on("click", ".savespan", (event) => { this.copySave($(event.target)); });
-        $(".savespan").on("click", (event) => { this.copySave(event); });
-        $("#savebutton").on("click",  () => { this.saveCalc(); });
-        $("#copy").on("click", (event) => { this.copyCalc(event); });
 
         // MAP MODE
         this.closeDialogOnClickOutside(flagInformation);
@@ -281,8 +208,6 @@ export default class SquadCalc {
         window.addEventListener("drop", e => {
             e.preventDefault();
           
-            if (this.ui == 0) return; // Don't handle drop in legacy mode
-
             const files = e.dataTransfer.files;
             const file = files?.[0];
             if (!file) return;
@@ -297,66 +222,7 @@ export default class SquadCalc {
                     const data = JSON.parse(content);
                     console.debug("Parsed JSON:", data);
 
-                    $(".dropbtn").val(data.activeMap).trigger($.Event("change", { broadcast: true }));
-
-                    data.markers.forEach(marker => {
-                        this.minimap.createMarker(new LatLng(marker.lat, marker.lng), marker.team, marker.category, marker.icon, marker.uid);
-                    });
-                    data.arrows.forEach(arrow => {
-                        new MapArrow(this.minimap, arrow.color, arrow.latlngs[0], arrow.latlngs[1], arrow.uid);
-                    });
-                    data.circles.forEach(circle => {
-                        new MapCircle(this.minimap, circle.color, circle.latlng, circle.radius, circle.uid);
-                    });
-                    data.rectangles.forEach(rectangle => {
-                        new MapRectangle(this.minimap, rectangle.color, rectangle.bounds._southWest, rectangle.bounds._northEast, rectangle.uid);
-                    });
-                    data.draws.forEach(draw => {
-                        new MapDrawing(this.minimap, draw.color, draw.latlngs, draw.uid).finalize(false);
-                    });
-
-                    $(document).one("heightmap:loaded", () => {
-                        try {
-
-                            // Make sure there is weapons before trying to create targets
-                            if (Array.isArray(data.weapons) && data.weapons.length > 0) {
-                                data.weapons.forEach(weapon => {
-                                    this.minimap.createWeapon(new LatLng(weapon.lat, weapon.lng));        
-                                });
-                                data.targets.forEach(target => {
-                                    this.minimap.createTarget(new LatLng(target.lat, target.lng), false);
-                                });
-                            }
-                            this.openToast("success", "importSuccess", "");
-                        
-                        } catch (err) {
-                            console.debug("Error while creating markers:", err);
-                            this.openToast("error", "fileNotSupported", "openIssue");
-                        }
-                    });
-
-                    $(document).one("layers:loaded", () => {
-                        this.LAYER_SELECTOR.val(data.activeLayer).trigger($.Event("change", { broadcast: true }));
-                        $(document).one("layer:loaded", () => {
-
-                            // Select Flags
-                            data.selectedFlags.forEach(flag => {
-                                this.minimap.layer.flags.forEach((layerFlag) => {
-                                    if (layerFlag.objectName === flag) {
-                                        if (layerFlag.isSelected) return;
-                                        this.minimap.layer._handleFlagClick(layerFlag);
-                                        return;
-                                    }
-                                });
-                            });
-
-                            // Load Factions and Units
-                            this.FACTION1_SELECTOR.val(data.teams[0][0]).trigger($.Event("change", { broadcast: false }));
-                            this.FACTION2_SELECTOR.val(data.teams[1][0]).trigger($.Event("change", { broadcast: false }));
-                            this.UNIT1_SELECTOR.val(data.teams[0][1]).trigger($.Event("change", { broadcast: false }));
-                            this.UNIT2_SELECTOR.val(data.teams[1][1]).trigger($.Event("change", { broadcast: false }));
-                        });
-                    });
+                    this.loadData(data);
 
                 } catch (err) {
                     console.debug("Not valid JSON", err);
@@ -385,127 +251,8 @@ export default class SquadCalc {
         });
 
 
-        $("#mapLayerMenu").find("button.layers").on("click", (event) => {
-
-            if ($(event.currentTarget).hasClass("active")) { return; }
-            const VAL = $(event.currentTarget).attr("value");
-
-            if (VAL === "helpmap") {
-                $(".btn-"+VAL).toggleClass("active");
-                this.minimap.toggleHeatmap();
-                return;
-            }
-
-            $("#mapLayerMenu").find(".layers").removeClass("active");
-            $(".btn-"+VAL).addClass("active");
-            this.updateUrlParams({ type: VAL === "basemap" ? null : VAL });
-            localStorage.setItem("settings-map-mode", VAL);
-            this.userSettings.layerMode = VAL;
-            this.minimap.changeLayer();
-        });
-
-        $("#mapLayerMenu").find("button.btn-helpmap").on("click", () => {
-            $(".btn-helpmap").toggleClass("active");
-            this.minimap.toggleHeatmap();
-        });
-
-        $("#mapLayerMenu").find("button.btn-hd").on("click", () => {
-            const VAL = !$(".btn-hd").hasClass("active");
-            $(".btn-hd").toggleClass("active");
-            this.userSettings.highQualityImages = VAL;
-            localStorage.setItem("settings-highquality-images", +VAL);
-            this.minimap.changeLayer();
-        });
-
-        $(".fontSizeSelector input").on("change", (event) => {
-            this.userSettings.fontSize = Math.max(1, Math.min($(event.target).val(), 5));
-            localStorage.setItem("settings-font-size", this.userSettings.fontSize);
-            this.changeFontSize();
-        });
 
         this.changeFontSize();
-
-        // Hack for Chrome to avoid lag when zooming inside the map
-        // Force a decode each time focus a acquired again
-        // $(document).on("visibilitychange", () => {
-        //     if (document.visibilityState === "visible") {
-        //         this.minimap.decode();
-        //     }
-        // });
-
-        if (this.hasMouse) {
-
-            $("#mapLayerMenu").find("button.btn-focus").on("click", () => {
-                $("header").hide();
-                $("footer").hide();
-                $("#background").hide();
-                $("#mapLayerMenu").hide();
-                this.openToast("success", "focusMode", "enterToExit");
-            });
-
-
-            // $(document).on("keydown", (event) => {
-
-            //     // Disable Shortkeys in legacy mode
-            //     if (this.ui == 0) return;
-
-            //     // Disable Shortkeys when currently in a dialog
-            //     if (weaponInformation.open || calcInformation.open || helpDialog.open || factionsDialog.open || serversInformation.open) return;
-
-            //     // ENTER = FOCUS MODE
-            //     if (event.key === "Enter") {
-            //         if ($("header").is(":hidden")) { // Quit focus mode
-            //             $("header").show();
-            //             $("footer").show();
-            //             $("#mapLayerMenu").show();
-            //             $("#background").show();
-            //             if (this.minimap.layer && this.userSettings.enableFactions) {
-            //                 $("#factionsButton").show();
-            //             }
-            //             closeToast();
-            //         } else {
-            //             $("header").hide();
-            //             $("footer").hide();
-            //             $("#background").hide();
-            //             $("#mapLayerMenu").hide();
-            //             $("#factionsButton").hide();
-            //             this.openToast("success", "focusMode", "enterToExit");
-            //         }
-            //     }
-
-            //     // DELETE = REMOVE ALL MARKERS
-            //     if (event.key === "Delete") {
-            //         if (this.minimap.history.length > 0) {
-            //             this.minimap.history.forEach((item) => {
-            //                 item.delete();
-            //             });
-            //         }
-            //     }
-
-
-            //     // BACKSPACE / CTRL+Z = REMOVE LAST CREATED TARGET MARKER
-            //     if (event.key === "Backspace" ||(event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
-            //         event.preventDefault();
-            //         if (this.minimap.history.length > 0) this.minimap.history.at(-1).delete();
-            //     }
-
-            //     // CTRL + S = SAVE CURRENT MAP TO A FILE
-            //     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
-            //         event.preventDefault();
-            //         if (this.minimap.hasMarkers()) this.saveMapStateToFile();
-            //     }
-
-            //     // ESCAPE = QUIT DRAWING MODE
-            //     if (event.key === "Escape") {
-            //         this.minimap.disableDrawingMode();
-            //     }
-
-            // });
-
-
-        } else {
-            $(".btn-focus").hide();
-        }
 
         let countdown;
 
@@ -670,8 +417,12 @@ export default class SquadCalc {
         dialog.addEventListener("click", function(event) {
             const RECT = dialog.getBoundingClientRect();
             const isInDialog = (RECT.top <= event.clientY && event.clientY <= RECT.top + RECT.height &&
-                              RECT.left <= event.clientX && event.clientX <= RECT.left + RECT.width);
-            if (!isInDialog) {
+                            RECT.left <= event.clientX && event.clientX <= RECT.left + RECT.width);
+            
+            const isCloseButton = event.target.closest('.closeModal');
+            const isBackdrop = event.target === dialog;
+            
+            if (isCloseButton || (!isInDialog && isBackdrop)) {
                 dialog.close();
             }
         });
@@ -692,444 +443,6 @@ export default class SquadCalc {
         this.minimap.invalidateSize();
     }
 
-    /**
-     * save current weapon into browser cache
-     */
-    changeWeapon() {
-        const WEAPON = this.WEAPON_SELECTOR.val();
-
-        localStorage.setItem("data-weapon", WEAPON);
-        this.activeWeapon = WEAPONS[WEAPON];
-    
-        if (this.activeWeapon.shells.length > 1) {
-            $("#ammoSelector").show();
-        } else {
-            $("#ammoSelector").hide();
-        }
-
-        // Load SHELL_SELECTOR with weapon.shells
-        this.SHELL_SELECTOR.empty();    
-        this.activeWeapon.shells.forEach((shell, index) => {
-            this.SHELL_SELECTOR.append(`
-                <option data-i18n=weapons:${shell.name} value=${index}>
-                    ${i18next.t("weapons:" + shell.name)}
-                </option>`
-            );
-        });
-        this.SHELL_SELECTOR.val(0).trigger("change");
-
-        $("#mortarImg").attr("src", `/img/weapons/${this.activeWeapon.name}.webp`);
-        
-        this.shoot();
-    
-        // Update Minimap marker
-        this.minimap.updateWeapons();
-        this.minimap.updateTargets();
-
-        // Refresh Heatmap
-        this.minimap.toggleHeatmap();
-    }
-
-    /**
-     * get last selected weapon from user cache and apply it
-     */
-    getWeapon() {
-        let weapon = localStorage.getItem("data-weapon");
-        if (weapon === null || isNaN(weapon) || weapon === "") { weapon = 0; }
-        $(".dropbtn2").val(weapon);
-        this.changeWeapon();
-    }
-
-    /**
-     * Calculates the distance elevation and bearing
-     * @returns {target} elevation + bearing
-     */
-    shoot(inputChanged = "") {
-        const MORTAR_LOC = $("#mortar-location");
-        const TARGET_LOC = $("#target-location");
-        const a = MORTAR_LOC.val();
-        const b = TARGET_LOC.val();
-        let aPos;
-        let bPos;
-
-        this.resetCalc();
-
-        // store current cursor positions on input
-        let startA = MORTAR_LOC[0].selectionStart;
-        let startB = TARGET_LOC[0].selectionStart;
-
-        // format keypads
-        MORTAR_LOC.val(this.formatKeyPad(a));
-        TARGET_LOC.val(this.formatKeyPad(b));
-
-        // If keypads are imprecises, do nothing
-        if (a.length < 3 || b.length < 3) {
-            // disable tooltip and copy function
-            $("#copy").removeClass("copy");
-            $("#bearingNum").html("xxx");
-            $("#elevationNum").html("xxxx");
-            return 1;
-        }
-
-        // restore cursor position
-        this.setCursor(startA, startB, a, b, inputChanged);
-
-        aPos = this.getPos(a);
-        bPos = this.getPos(b);
-
-        if (Number.isNaN(aPos.lng) || Number.isNaN(bPos.lng)) {
-            if (Number.isNaN(aPos.lng) && Number.isNaN(bPos.lng)) {
-                this.showError(`<div data-i18n='common:invalidMortarTarget'>${i18next.t("common:invalidMortarTarget")}</div>`);
-            } else if (Number.isNaN(aPos.lng)) {
-                this.showError(`<div data-i18n='common:invalidMortar'>${i18next.t("common:invalidMortar")}</div>`, "mortar");
-            } else {
-                this.showError(`<div data-i18n='common:invalidTarget'>${i18next.t("common:invalidTarget")}</div>`, "target");
-            }
-            return 1;
-        }
-
-        aPos = {lat: -aPos.lng * this.minimap.gameToMapScale, lng: aPos.lat * this.minimap.gameToMapScale};
-        bPos = {lat: -bPos.lng * this.minimap.gameToMapScale, lng: bPos.lat * this.minimap.gameToMapScale};
-
-        let firingSolution = new SquadFiringSolution(aPos, bPos, this.minimap, 0);
-
-        let elevation = this.activeWeapon.getAngleType() === -1 ? firingSolution.elevation.high : firingSolution.elevation.low;
-        elevation = this.activeWeapon.unit === "mil" ? elevation.mil : elevation.deg;
-    
-
-        // If Target too close/far
-        if (isNaN(elevation)) {
-            this.showError(`<span data-i18n=common:targetOutOfRange>${i18next.t("common:targetOutOfRange")}</span> : ${firingSolution.distance.toFixed(0)}<span data-i18n=common:m>${i18next.t("common:m")}</span>`, "target");
-            return 1;
-        }
-
-        this.insertCalc(firingSolution.bearing, elevation, firingSolution.distance);
-    }
-
-    /**
-     * Insert Calculations into html
-     * @param {number} bearing 
-     * @param {number} elevation 
-     */
-    insertCalc(bearing, elevation) {
-
-        animateCalc(bearing.toFixed(1), 500, "bearingNum");
-        animateCalc(elevation.toFixed(this.activeWeapon.elevationPrecision), 500, "elevationNum");
-
-        if (this.activeWeapon.getAngleType() === -1) {
-            $("#highlowicon").css({ transform: "rotate(0deg)"});
-        }
-        else {
-            $("#highlowicon").css({transform: "rotate(180deg)"});
-        }
-
-        if (this.activeWeapon.name != "Mortar" && this.activeWeapon.name != "UB-32") {
-            $("#highlow").addClass("active");
-        }
-
-        // show actions button
-        $("#savebutton").removeClass("hidden");
-    }
-
-
-
-    /**
-     * Filter invalid key pressed by the user
-     * @param {event} event - keypress event
-     * @returns {event} - empty event if we don't want the user input
-     */
-    filterInput(event) {
-        const chrCode = event.charCode || event.which || event.keyCode || 0;
-        const chrTyped = chrCode === 0 ? "SPECIAL KEY" : String.fromCharCode(chrCode);
-    
-        // Letters, Digits, special keys & backspace [\b] work as usual
-        if (/\d|\b|SPECIAL|[A-Za-z]/.test(chrTyped) || event.altKey || event.ctrlKey || chrCode < 28) {
-            return true;
-        }
-    
-        // Prevent the default action for any other input
-        event.preventDefault();
-        return false;
-    }
-    
-
-    /**
-     * Display error in html & console
-     * @param {string} msg - error message code to be displayed
-     * @param {string} issue - mortar/target/both
-     */
-    showError(msg, issue) {
-
-        if (issue === "mortar") {
-            $("#mortar-location").addClass("error2");
-        } else if (issue === "target") {
-            $("#target-location").addClass("error2");
-        } else {
-            $("#target-location, #mortar-location").addClass("error2");
-        }
-
-        // Rework the #setting div to display a single message
-        $("#bearing").addClass("hidden").removeClass("pure-u-10-24");
-        $("#elevation").addClass("hidden").removeClass("pure-u-10-24");
-        $("#errorMsg").removeClass("pure-u-4-24").addClass("pure-u-1").addClass("errorMsg");
-        $("#errorMsg").html(msg);
-
-        // remove the pointer cursor & tooltip
-        $("#copy").removeClass("copy");
-        $("#settings").css({ "border-color": "var(--main-color)" });
-        animateCSS($("#settings"), "shakeX");
-    }
-
-
-    /**
-     * Reset UI to default
-     */
-    resetCalc() {
-
-        // First, reset any errors
-        $("#settings").css({ "border-color": "#fff" });
-        $("#target-location").removeClass("error2");
-        $("#mortar-location").removeClass("error2");
-
-        // prepare result divs
-        $("#bearing").removeClass("hidden").addClass("pure-u-10-24");
-        $("#elevation").removeClass("hidden").addClass("pure-u-10-24");
-        $("#errorMsg").addClass("pure-u-4-24").removeClass("errorMsg").removeClass("pure-u-1").html("-");
-        $("#savebutton").addClass("hidden");
-        $("#highlow").removeClass("active");
-
-        // draw pointer cursor on results
-        $("#copy").addClass("copy");
-    }
-
-    /**
-     * Copy Saved calcs to clipboard
-     */
-    copySave(COPY_ZONE) {
-        let text2copy;
-
-        if (COPY_ZONE.prev().val().length === 0) {
-            text2copy = COPY_ZONE.prev().attr("placeholder").trim() + COPY_ZONE.text().trim();
-        } else {
-            text2copy = COPY_ZONE.prev().val().trim() + COPY_ZONE.text().trim();
-        }
-
-        navigator.clipboard.writeText(text2copy);
-        animateCSS(COPY_ZONE.parent(), "headShake");
-    }
-
-    /**
-     * Format keypad input, setting text to uppercase and adding dashes
-     * @param {string} text - keypad string to be formatted
-     * @returns {string} formatted string
-     */
-    formatKeyPad(text) {
-        const TEXTPARTS = [];
-
-        // If empty string, return
-        if (text.length === 0) { return; }
-
-        const TEXTND = text.toUpperCase().split("-").join("");
-        TEXTPARTS.push(TEXTND.slice(0, 3));
-
-        // iteration through sub-keypads
-        let i = 3;
-        while (i < TEXTND.length) {
-            TEXTPARTS.push(TEXTND.slice(i, i + 1));
-            i += 1;
-        }
-
-        return TEXTPARTS.join("-");
-    }
-
-    /**
-     * Remove a saved keypad
-     *  * @param {object} a - saved calcs to remove
-     */
-    removeSaves(a) {
-        if ($(".saved_list p").length === 1) { $("#saved").addClass("hidden"); }
-        a.closest("p").remove();
-    }
-
-    /**
-     * Set the cursor at the correct position after formatKeyPad() messed with the inputs by reformating its values
-     * @param {string} startA - cursor position on mortar
-     * @param {string} startB - cursor position on target
-     * @param {string} a - previous mortar coord before reformating
-     * @param {string} b - previous tardget coord before reformating
-     * @param {string} inputChanged - "mortar" or "target"
-     */
-    setCursor(startA, startB, a, b, inputChanged) {
-        const MORTAR_LOC = $("#mortar-location");
-        const TARGET_LOC = $("#target-location");
-        const MORTAR_LENGTH = MORTAR_LOC.val().length;
-        const TARGET_LENGTH = TARGET_LOC.val().length;
-
-        a = a.length;
-        b = b.length;
-
-
-        // if the keypads.lenght is <3, do nothing.
-        // Otherwise we guess if the user is deleting or adding something
-        // and ajust the cursor considering MSMC added/removed a '-'
-
-        if (startA >= 3) {
-            startA += (a > MORTAR_LENGTH) ? -1 : 1;
-        }
-        
-        if (startB >= 3) {
-            startB += (b > TARGET_LENGTH) ? -1 : 1;
-        }
-        
-        if (inputChanged === "weapon") {
-            MORTAR_LOC[0].setSelectionRange(startA, startA);
-        }
-        else if (inputChanged === "target"){
-            TARGET_LOC[0].setSelectionRange(startB, startB);
-        }
-        else {
-            MORTAR_LOC[0].setSelectionRange(startA, startA);
-            TARGET_LOC[0].setSelectionRange(startB, startB);
-        }
-    }
-
-
-    /**
-     * Resize Saved Names according to their content
-     * using a hidden <span> as a ruler
-     * @param {input} i - input to resize
-     */
-    resizeInput(i) {
-        const content = i.value.length === 0 ? i.placeholder : i.value;
-        $("#ruler").text(content); // Use text() to escape content safely
-        i.style.width = `${$("#ruler").width() * 1.05}px`;
-    }
-
-    /**
-     * Resize every saved name
-     */
-    resizeInputsOnResize() {
-
-        $(".saved_list :input").each((index, element) => {
-            this.resizeInput($(element)[0]);
-        });
-
-    }
-
-
-    /**
-     * Save current calc to save list
-     */
-    saveCalc() {
-
-        if ($(".saved_list p").length === 4) $(".saved_list p").first().remove();
-        
-        $(".saved_list").append(
-            `<p class=savedrow>
-                <input maxlength=20 spellcheck=false placeholder="${$("#target-location").val()}" class=friendlyname></input>
-                <span class=savespan> 
-                    ➜ ${$("#bearingNum").text()} - ${$("#elevationNum").text()}
-                </span>
-                <span class="del">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM160 128l41.4 0 11.3-11.3c3-3 7.1-4.7 11.3-4.7l64 0c4.2 0 8.3 1.7 11.3 4.7L310.6 128l41.4 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l192 0L338.4 354.7c-1.4 16.6-15.2 29.3-31.9 29.3l-101.1 0c-16.6 0-30.5-12.8-31.9-29.3L160 192z"/></svg>
-                </span>
-            </p>`
-        );
-
-        // resize the inserted input according the the placeholder length 
-        $(".saved_list p").find("input").last().width(`${$("#target-location").val().length * 1.2}ch`);
-
-        // display it
-        $("#saved").removeClass("hidden");
-        animateCSS($(".saved_list p").last(), "fadeInDown");
-        tooltip_save.disable();
-    }
-
-    /**
-     * Copy current calc to clipboard
-     * @param {event} event - click event that triggered copy
-     */
-    copyCalc(event) {
-        
-        // If calcs aren't ready, do nothing
-        if (!$(".copy").hasClass("copy")) { return 1; }
-
-        if (event.target.id === "highlowicon" || event.target.id === "highlow") {
-            if ($("#highlow").hasClass("active")) {
-                this.changeHighLow();
-            }
-            return 1;
-        }
-
-        animateCSS($(".copy"), "headShake");
-        navigator.clipboard.writeText(`${$("#target-location").val()} ➜ ${$("#bearingNum").text()} - ${$("#elevationNum").text()}`);
-        this.openToast("success", "copied", "");
-
-    }
-
-    /**
-     * Toggle high/low angles
-     */
-    changeHighLow(){
-        const transformValue = $("#highlowicon").css("transform");
-        if (transformValue === "none" || transformValue === "matrix(1, 0, 0, 1, 0, 0)") {
-            this.activeWeapon.angleType = "low";
-        } else {
-            this.activeWeapon.angleType = "high";
-        }
-        this.shoot();
-    }
-
-
-    /**
-     * Returns the latlng coordinates based on the given keypad string.
-     * Supports unlimited amount of sub-keypads.
-     * Throws error if keypad string is too short or parsing results in invalid latlng coordinates.
-     * @param {string} kp - keypad coordinates, e.g. "A02-3-5-2"
-     * @returns {LatLng} converted coordinates
-     */
-    getPos(kp) {
-        const FORMATTED_KEYPAD = this.formatKeyPad(kp);
-        const PARTS = FORMATTED_KEYPAD.split("-");
-        let interval;
-        let lat = 0;
-        let lng = 0;
-        let i = 0;
-
-        while (i < PARTS.length) {
-            if (i === 0) {
-                // special case, i.e. letter + number combo
-                const LETTERCODE = PARTS[i].charCodeAt(0);
-                const LETTERINDEX = LETTERCODE - 65;
-                if (PARTS[i].charCodeAt(0) < 65) { return { lat: NaN, lng: NaN }; }
-                const KEYPADNB = Number(PARTS[i].slice(1)) - 1;
-                lat += 300 * LETTERINDEX;
-                lng += 300 * KEYPADNB;
-
-            } else {
-                // opposite of calculations in getKP()
-                const SUB = Number(PARTS[i]);
-                if (Number.isNaN(SUB)) {
-                    console.debug(`invalid keypad string: ${FORMATTED_KEYPAD}`);
-                }
-                const subX = (SUB - 1) % 3;
-                const subY = 2 - (Math.ceil(SUB / 3) - 1);
-
-                interval = 300 / 3 ** i;
-                lat += interval * subX;
-                lng += interval * subY;
-            }
-            i += 1;
-        }
-
-        // at the end, add half of last interval, so it points to the center of the deepest sub-keypad
-        interval = 300 / 3 ** (i - 1);
-        lat += interval / 2;
-        lng += interval / 2;
-
-        return { lat: lat, lng: lng };
-    }
-
     getAppState() {
         const lanes = [];
         
@@ -1144,30 +457,63 @@ export default class SquadCalc {
             "id": this.MAP_SELECTOR.val(),
             "name": this.minimap.activeMap.name
         }
-        console.log(this.minimap.activeMap)
+
+        const protectionZone1 = {
+            "type": this.layer.main1.protectionZone.type
+        };
+
+        if (this.layer.main1.protectionZone.type === "circle") {
+            protectionZone1.radius = this.layer.main1.protectionZone.radius;
+        } else if (this.layer.main1.protectionZone.type === "rectangle") {
+            protectionZone1.size = {
+                "x": this.layer.main1.protectionZone.sizeX,
+                "y": this.layer.main1.protectionZone.sizeY
+            };
+            protectionZone1.rotation = this.layer.main1.protectionZone.rotation;
+        }
+        protectionZone1.noDeployRadius = this.layer.main1.protectionZone.noDeployRadius;
+
+        const main1 = {
+            "id": 0,
+            "name": "Team1Main",
+            "position": {
+                "x": -this.layer.main1.latlng.lat * SCALE,
+                "y": this.layer.main1.latlng.lng * SCALE,
+            },
+            "protectionZone": protectionZone1
+        }
+
+        const protectionZone2 = {
+            "type": this.layer.main2.protectionZone.type
+        };
+
+        if (this.layer.main2.protectionZone.type === "circle") {
+            protectionZone2.radius = this.layer.main2.protectionZone.radius;
+        } else if (this.layer.main2.protectionZone.type === "rectangle") {
+            protectionZone2.size = {
+                "x": this.layer.main2.protectionZone.sizeX,
+                "y": this.layer.main2.protectionZone.sizeY
+            };
+            protectionZone2.rotation = this.layer.main2.protectionZone.rotation;
+        }
+        protectionZone2.noDeployRadius = this.layer.main2.protectionZone.noDeployRadius;
+
+        const main2 = {
+            "id": 1,
+            "name": "Team2Main",
+            "position": {
+                "x": -this.layer.main2.latlng.lat * SCALE,
+                "y": this.layer.main2.latlng.lng * SCALE,
+            },
+            "protectionZone": protectionZone2
+        }
+
+        const mains = [main1, main2];
         
         this.layer.lanes.forEach(lane => {
-            console.log(lane)
-            const laneData = {
-                "id": lane.number,
-                "clusters": []
-            };
-
-            laneData.clusters.push({
-                "id": 0,
-                "name": "Team1Main",
-                "position": {
-                    "x": -this.layer.main1.latlng.lat * SCALE,
-                    "y": this.layer.main1.latlng.lng * SCALE,
-                },
-                "protectionZone": {
-                    "size:": this.layer.main1.protectionZone.size,
-                    "rotation": this.layer.main1.protectionZone.rotation,
-                }
-            });
-            
+            const laneData = { "id": lane.number, "clusters": [] };
+            laneData.clusters.push({ ...main1 });
             lane.clusters.forEach(cluster => {
-                console.log(cluster)
                 const clusterData = {
                     "id": cluster.position+1,
                     "name": `Cluster${cluster.position+1}`,
@@ -1177,39 +523,57 @@ export default class SquadCalc {
                     },
                     "flags": []
                 };
-                
                 cluster.flags.forEach(flag => {
-                    clusterData.flags.push({
+                    const flagData = {
                         "id": flag.position,
                         "name": flag.name,
-                        "capZone": flag.capZone.size,
                         "position": {
                             "x": -flag.latlng.lat * SCALE,
                             "y": flag.latlng.lng * SCALE,
-                        },
-                    });
+                        }
+                    };
+                    if (flag.capZone.type === "circle") {
+                        flagData.capZone = {
+                            "type": flag.capZone.type,
+                            "radius": flag.capZone.radius
+                        };
+                    } else if (flag.capZone.type === "rectangle") {
+                        flagData.capZone = {
+                            "type": flag.capZone.type,
+                            "size": {
+                                "x": flag.capZone.rectX,
+                                "y": flag.capZone.rectY
+                            },
+                            "rotation": flag.capZone.rotation
+                        };
+                    } else {
+                        flagData.capZone = {
+                            "type": flag.capZone.type,
+                            "size": {
+                                "x": flag.capZone.capsX,
+                                "y": flag.capZone.capsY
+                            },
+                            "rotation": flag.capZone.capsRotation
+                        };
+                    }
+                    clusterData.flags.push(flagData);
                 });
                 
                 laneData.clusters.push(clusterData);
             });
-
-            laneData.clusters.push({
-                "id": lane.clusters.length+1,
+            laneData.clusters.push({ 
+                "id": laneData.clusters.length,
                 "name": "Team2Main",
                 "position": {
                     "x": -this.layer.main2.latlng.lat * SCALE,
                     "y": this.layer.main2.latlng.lng * SCALE,
                 },
-                "protectionZone": {
-                    "size:": this.layer.main2.protectionZone.size,
-                    "rotation": this.layer.main2.protectionZone.rotation,
-                }
-            });
-            
+                "protectionZone": protectionZone2
+             });
             lanes.push(laneData);
         });
         
-        return { activeMap, lanes, metadata};
+        return { activeMap, mains, lanes, metadata};
     }
 
     saveMapStateToFile() {
@@ -1236,11 +600,44 @@ export default class SquadCalc {
 
     saveMapStateToBrowser() {
         const data = this.getAppState();
-        console.log(LZString.compressToEncodedURIComponent(JSON.stringify(data)))
-        console.log(btoa(JSON.stringify(data)))
+        let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
+        console.log(compressed)
+        //console.log(btoa(JSON.stringify(data)))
+        //localStorage.setItem('squadcalc_mapstate', JSON.stringify(data));
 
-        localStorage.setItem('squadcalc_mapstate', JSON.stringify(data));
-        this.openToast("success", "Map saved to browser", "");
+        // Create URL with compressed data as parameter
+        const url = new URL(window.location.origin + window.location.pathname);
+        url.searchParams.set('data', compressed);
+        
+        // Copy to clipboard
+        navigator.clipboard.writeText(url.toString());
+
+
+        this.openToast("success", "Map saved to clipboard", "");
+    }
+
+    loadMapStateFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const compressed = urlParams.get('data');
+        
+        if (!compressed) return;
+        
+        try {
+            const decompressed = LZString.decompressFromEncodedURIComponent(compressed);
+            const data = JSON.parse(decompressed);
+            
+            // Restore your state here
+            console.log('Loaded data:', data);
+            this.loadData(data);
+            
+            this.openToast("success", "Map loaded from URL", "");
+            const url = new URL(window.location.href);
+            url.searchParams.delete('data');
+            history.replaceState(null, '', url.toString());
+        } catch (error) {
+            console.error('Failed to load state from URL:', error);
+            this.openToast("error", "Invalid map data in URL", "");
+        }
     }
 
     
@@ -1289,4 +686,66 @@ export default class SquadCalc {
         window.history.replaceState({}, "", newUrl);
     }
     
+
+    loadData(data){
+        
+        // MAP
+        $(".dropbtn").val(data.activeMap.id).trigger($.Event("change", { broadcast: true }));
+
+        // MAINS
+        let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale, lng: data.mains[0].position.y* this.minimap.gameToMapScale}
+        let main2LatLng = {lat: -data.mains[1].position.x * this.minimap.gameToMapScale, lng: data.mains[1].position.y* this.minimap.gameToMapScale}
+        this.layer.main1.setLatlng(main1LatLng);
+        this.layer.main1.protectionZone.setType(data.mains[0].protectionZone.type);
+        this.layer.main1.protectionZone.setRadius(data.mains[0].protectionZone.radius || 250);
+        this.layer.main1.protectionZone.setNoDeployRadius(data.mains[0].protectionZone.noDeployRadius || 100);
+        this.layer.main1.protectionZone.setRectX(data.mains[0].protectionZone.size?.x || 100);
+        this.layer.main1.protectionZone.setRectY(data.mains[0].protectionZone.size?.y || 80);
+        this.layer.main1.protectionZone.setRotation(data.mains[0].protectionZone.rotation || 0);
+        this.layer.main1.protectionZone.hide();
+        this.layer.main2.setLatlng(main2LatLng);
+        this.layer.main2.protectionZone.setType(data.mains[1].protectionZone.type);
+        this.layer.main2.protectionZone.setRadius(data.mains[1].protectionZone.radius || 100);
+        this.layer.main2.protectionZone.setNoDeployRadius(data.mains[1].protectionZone.noDeployRadius || 100);
+        this.layer.main2.protectionZone.setRectX(data.mains[1].protectionZone.size?.x || 100);
+        this.layer.main2.protectionZone.setRectY(data.mains[1].protectionZone.size?.y || 80);
+        this.layer.main2.protectionZone.setRotation(data.mains[1].protectionZone.rotation || 0);
+        this.layer.main2.protectionZone.hide();
+
+        // LANE-LOADING
+        data.lanes.forEach(lane => {
+            let container = this.menu.addLane();
+
+            // CLUSTER-LOADING
+            lane.clusters.forEach(cluster => {
+                if(cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
+                this.menu.addCluster(container);
+                let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale, lng: cluster.position.y * this.minimap.gameToMapScale};
+                this.layer.lanes[lane.id-1].clusters[cluster.id-1].setLatlng(latlng);
+
+                // FLAG-LOADING
+                cluster.flags.forEach(flag => {
+                    const menuItemWrapper = container.querySelector(`[data-item-id="${cluster.id-1}"]`);
+                    const addSubflagBtn = menuItemWrapper?.querySelector('.add-subflag-btn');
+                    this.menu.addFlag(addSubflagBtn);
+                    let latlng = {lat: -flag.position.x * this.minimap.gameToMapScale, lng: flag.position.y * this.minimap.gameToMapScale};
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setLatLng(latlng, true);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setName(flag.name);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setType(flag.capZone.type);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRadius(flag.capZone.radius || 50);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectX(flag.capZone.size?.x || 50);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectY(flag.capZone.size?.y || 40);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsX(flag.capZone.size?.x || 50);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsY(flag.capZone.size?.y || 40);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
+
+                })
+            })
+        });
+
+        
+    }
+
 }

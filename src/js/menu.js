@@ -10,85 +10,40 @@ export default class VerticalMenu {
         this.addMenuSection = document.querySelector('.add-menu-section');
         this.addMenuForm = document.querySelector('.add-menu-form');
         this.addMenuBtn = document.querySelector('.add-menu-btn');
-        this.newMenuInput = document.querySelector('.new-menu-input');
-        this.addMenuConfirmBtn = document.querySelector('.add-menu-confirm-btn');
-        this.cancelMenuBtn = document.querySelector('.cancel-menu-btn');
         
         // Initialize all existing menus
-        this.initializeAllMenus();
+        const allMenus = this.menusContainer.querySelectorAll('.menu-container');
+        allMenus.forEach(menuContainer => { this.initializeMenu(menuContainer); });
         
         // Initialize global add menu button
-        this.initializeAddMenuButton();
+        this.addMenuBtn.addEventListener('click', () => { this.addLane(); });
     }
     
-    initializeAddMenuButton() {
-        this.addMenuBtn.addEventListener('click', () => {
-            this.addLane();
-        });
-        
-        this.addMenuConfirmBtn.addEventListener('click', () => {
-            this.addLane();
-        });
-        
-        this.cancelMenuBtn.addEventListener('click', () => {
-            this.cancelAddMenu();
-        });
-        
-        this.newMenuInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                this.addLane();
-            }
-        });
-    }
-    
-    cancelAddMenu() {
-        this.addMenuForm.classList.add('hidden');
-        this.addMenuBtn.classList.remove('hidden');
-        this.newMenuInput.value = '';
-    }
-    
-    initializeAllMenus() {
-        const allMenus = this.menusContainer.querySelectorAll('.menu-container');
-        allMenus.forEach(menuContainer => {
-            this.initializeMenu(menuContainer);
-        });
-    }
     
     initializeMenu(container) {
-        const menuContent = container.querySelector('.menu-content');
+        //const menuContent = container.querySelector('.menu-content');
         const menuItems = container.querySelector('.menu-items');
         const addSection = container.querySelector('.add-section');
         const addItemBtn = container.querySelector('.add-item-btn');
-        const newItemInput = container.querySelector('.new-item-input');
-        const addItemConfirmBtn = container.querySelector('.add-item-confirm-btn');
-        const cancelBtn = container.querySelector('.cancel-btn');
         const headerRemoveBtn = container.querySelector('.menu-header .remove-btn');
-        const collapseBtn = container.querySelector('.collapse-btn');
+        //const collapseBtn = container.querySelector('.collapse-btn');
+        const menuHeader = container.querySelector('.menu-header');
         
-        // Collapse/Expand lane
-        if (collapseBtn) {
-            collapseBtn.addEventListener('click', () => {
+        // Collapse/Expand lane on header click (except remove button)
+        if (menuHeader) {
+            menuHeader.addEventListener('click', (e) => {
+                // Don't collapse if clicking the remove button
+                if (e.target.closest('.remove-btn')) return;
+                
                 this.toggleLaneCollapse(container);
             });
         }
         
         addItemBtn.addEventListener('click', () => {
-            this.addCluster(container, newItemInput, addSection, addItemBtn);
+            this.addCluster(container, addSection, addItemBtn);
         });
         
-        addItemConfirmBtn.addEventListener('click', () => {
-            this.addCluster(container, newItemInput, addSection, addItemBtn);
-        });
-        
-        cancelBtn.addEventListener('click', () => {
-            this.cancelAdd(addSection, addItemBtn, newItemInput);
-        });
-        
-        newItemInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                this.addCluster(container, newItemInput, addSection, addItemBtn);
-            }
-        });
+    
         
         // Event delegation for all buttons
         menuItems.addEventListener('click', (e) => {
@@ -102,18 +57,23 @@ export default class VerticalMenu {
                 } else {
                     this.removeCluster(target);
                 }
+                return; // Don't toggle collapse if clicking remove
             }
             
             // Check if it's an add subflag button
             if (target.classList.contains('add-subflag-btn') || target.closest('.add-subflag-btn')) {
                 const btn = target.classList.contains('add-subflag-btn') ? target : target.closest('.add-subflag-btn');
                 this.addFlag(btn);
+                return; // Don't toggle collapse if clicking add
             }
             
-            // Check if it's a flag collapse button
-            if (target.classList.contains('collapse-flag-btn') || target.closest('.collapse-flag-btn')) {
-                const btn = target.classList.contains('collapse-flag-btn') ? target : target.closest('.collapse-flag-btn');
-                this.toggleFlagCollapse(btn);
+            // Check if clicking on menu-item (cluster) - toggle collapse
+            const menuItem = target.closest('.menu-item');
+            if (menuItem) {
+                const menuItemWrapper = menuItem.closest('.menu-item-wrapper');
+                if (menuItemWrapper) {
+                    this.toggleFlagCollapse(menuItemWrapper.querySelector('.collapse-flag-btn'));
+                }
             }
         });
         
@@ -159,14 +119,9 @@ export default class VerticalMenu {
             button.textContent = '▼';
         }
     }
+
     
-    cancelAdd(addSection, addItemBtn, newItemInput) {
-        addSection.classList.add('hidden');
-        addItemBtn.classList.remove('hidden');
-        newItemInput.value = '';
-    }
-    
-    addCluster(container, newItemInput, addSection, addItemBtn) {
+    addCluster(container) {
         const laneNumber = container.getAttribute('data-lane-id');
         const flagNumber = App.layer.lanes[laneNumber].clusters.length;
         const itemText = `Cluster ${flagNumber + 1}`;
@@ -231,12 +186,11 @@ export default class VerticalMenu {
             
             menuItems.appendChild(menuItemWrapper);
             
-            newItemInput.value = '';
-            this.cancelAdd(addSection, addItemBtn, newItemInput);
         }
     }
     
     addFlag(button) {
+        console.log(button)
         const menuItemWrapper = button.closest('.menu-item-wrapper');
         if (!menuItemWrapper) return;
         
@@ -253,10 +207,6 @@ export default class VerticalMenu {
         // Show collapse button when first subflag is added
         if (subflagCount === 0) collapseFlagBtn.style.visibility = 'visible';
         
-        // Add Flag to your data layer if needed
-        // App.layer.addSubflag(laneNumber, flagNumber, "");
-
-        
         const subflagItem = document.createElement('div');
         subflagItem.className = 'subflag-item';
         subflagItem.setAttribute('data-subflag-id', subflagCount);
@@ -268,11 +218,6 @@ export default class VerticalMenu {
         const span = document.createElement('span');
         span.className = 'subflag-label';
         span.textContent = subflagText;
-        
-        const editBtn = document.createElement('button');
-        editBtn.className = 'edit-btn';
-        editBtn.textContent = '';
-        editBtn.title = 'Edit Flag';
 
         const removeBtn = document.createElement('button');
         removeBtn.className = 'remove-btn';
@@ -280,7 +225,6 @@ export default class VerticalMenu {
         removeBtn.title = 'Remove Flag';
         
         subflagItem.appendChild(span);
-        subflagItem.appendChild(editBtn);
         subflagItem.appendChild(removeBtn);
         
         subflagsContainer.appendChild(subflagItem);
@@ -354,9 +298,7 @@ export default class VerticalMenu {
         const menuItems = document.createElement('div');
         menuItems.className = 'menu-items';
         
-        const addSectionNew = document.createElement('div');
-        addSectionNew.className = 'add-section hidden';
-        
+       
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'new-item-input';
@@ -370,16 +312,12 @@ export default class VerticalMenu {
         cancelBtnNew.className = 'cancel-btn';
         cancelBtnNew.textContent = '✕';
         
-        addSectionNew.appendChild(input);
-        addSectionNew.appendChild(addItemConfirmBtn);
-        addSectionNew.appendChild(cancelBtnNew);
-        
+       
         const addItemBtnNew = document.createElement('button');
         addItemBtnNew.className = 'add-item-btn';
         addItemBtnNew.innerHTML = '<span>+</span><span>Add Cluster</span>';
         
         menuContent.appendChild(menuItems);
-        menuContent.appendChild(addSectionNew);
         menuContent.appendChild(addItemBtnNew);
         
         menuContainer.appendChild(menuHeader);
@@ -388,8 +326,8 @@ export default class VerticalMenu {
         this.menusContainer.appendChild(menuContainer);
         
         this.initializeMenu(menuContainer);
-        
         this.laneCounter++;
+        return menuContainer
     }
     
     removeCluster(button) {
@@ -476,12 +414,26 @@ export default class VerticalMenu {
         
         // Re-number remaining flags
         remainingSubflags.forEach((item, index) => {
-            console.log("remaining :", item)
-            console.log("applying index:", index)
             item.dataset.subflagId = index;
             const label = item.querySelector('.subflag-label');
             label.textContent = `Flag ${index + 1}`;
         });
+    }
+
+    clear() {
+        // Remove all lanes from App state
+        if (App.layer?.lanes) {
+            App.layer.lanes.forEach((_, laneId) => {
+                App.layer.removeLane(laneId);
+            });
+        }
+
+        // Clear DOM
+        this.menusContainer.innerHTML = '';
+
+        // Reset counters
+        this.laneCounter = 0;
+        this.itemIdCounter = 0;
     }
 
 }

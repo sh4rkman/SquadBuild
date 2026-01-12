@@ -2,8 +2,6 @@ import {Icon, ImageOverlay, TileLayer, Map, CRS, SVG, Util, LayerGroup, Popup, L
 import { App } from "../app.js";
 import { MapCircle, MapArrow, MapRectangle } from "./squadShapes.js";
 import { explode } from "./animations.js";
-import squadContextMenu from "./squadContextMenu.js";
-import { squadStratMarker } from "./squadMarker.js";
 import "./libs/leaflet-smoothWheelZoom.js";
 import "tippy.js/dist/tippy.css";
 import "./libs/leaflet-spin.js";
@@ -54,19 +52,11 @@ export const squadMinimap = Map.extend({
         this.pixelSize = pixelSize;
         this.imageBounds = new LatLngBounds({lat: 0, lng:0}, {lat: -this.pixelSize, lng: this.pixelSize});
         this.spinOptions = {color: "white", scale: 1.5, width: 5, shadow: "5px 5px 5px transparent"};
-        this.activeTargetsMarkers = new LayerGroup().addTo(this);
-        this.activeWeaponsMarkers = new LayerGroup().addTo(this);
-        this.activeMarkers = new LayerGroup().addTo(this);
-        this.activeArrowsGroup = new LayerGroup().addTo(this);
-        this.activeRectanglesGroup = new LayerGroup().addTo(this);
-        this.activeCirclesGroup = new LayerGroup().addTo(this);
-        this.activeDrawingGroup = new LayerGroup().addTo(this);
         this.activeArrows = [];
         this.activeRectangles = [];
         this.activeCircles = [];
         this.activePolylines = [];
         this.layerGroup = new LayerGroup().addTo(this);
-        this.markersGroup = new LayerGroup().addTo(this);
         this.history = [];
         this.mouseLocationPopup = new Popup({
             closeButton: false,
@@ -78,7 +68,6 @@ export const squadMinimap = Map.extend({
             closeOnClick: false,
             interactive: false,
         });
-        this.contextMenu = new squadContextMenu();
 
         
         if (!Browser.mobile) {
@@ -223,22 +212,9 @@ export const squadMinimap = Map.extend({
     clear: function(){
 
         // Clear Every existing Markers
-        this.markersGroup.clearLayers();
-        this.activeMarkers.clearLayers();
-        this.activeWeaponsMarkers.clearLayers();
-        this.activeTargetsMarkers.clearLayers();
-        this.activeArrowsGroup.clearLayers();
-        this.activeRectanglesGroup.clearLayers();
-        this.activeCirclesGroup.clearLayers();
-        this.activeArrows = [];
-        this.activeRectangles = [];
-        this.activeCircles = [];
-
-        if (this.layer) this.layer.clear();
-
-        // Empty and clear buttons of DOM elements
-        $(".dropbtn8, .dropbtn9, .dropbtn10, .dropbtn11").empty();
-        $("#factionsTab, .btn-delete, .btn-undo").hide();
+        this.layerGroup.clearLayers();
+        App.menu.clear();
+        App.layer.createMains();
 
         // Reset map view
         this.setView([-this.pixelSize/2, this.pixelSize/2], 2);
@@ -564,344 +540,32 @@ export const squadMinimap = Map.extend({
      * Right-Click
      * Place a new WeaponMarker / Open ContextMenu
      */
-    _handleContextMenu: function(event) {
-        // If out of bounds
-        if (!this.imageBounds.contains(event.latlng)) return 1;
-
-        // If in drawing mode, ignore
-        if (this.drawingMode) return;
-
-        if (App.userSettings.contextMenu) {
-            this.contextMenu.open(event);
-        } else {
-            this.createWeapon(event.latlng);
-        }
-
-    },
+    _handleContextMenu: function() {},
 
 
     /**
      * Double-Click
      * Create a new target, or weapon is none exists
      */
-    _handleDoubleClick: function (event) {
-
-        // If out of bounds
-        if (!this.imageBounds.contains(event.latlng)) return 1;
-
-        // If in drawing mode, ignore
-        if (this.drawingMode) return;
-
-        // No weapon yet ? Create one
-        if (this.activeWeaponsMarkers.getLayers().length === 0) {
-            this.createWeapon(event.latlng);
-            return 0;
-        }
-
-        this.createTarget(event.latlng, event);
-    },
+    _handleDoubleClick: function () {},
 
 
     /**
      * Mouse-Out of minimap
      * Hide mouse keypad popup when leaving map
      */
-    _handleMouseOut: function() {
-        this.mouseLocationPopup.close();
-    },
+    _handleMouseOut: function() {},
 
 
     /**
      * Display and update hovered keypad under cursor
      */
-    _handleMouseMove: function (event) {
-
-        // If out of bounds
-        if (!this.imageBounds.contains(event.latlng)) {
-            this.mouseLocationPopup.close();
-            return 1;
-        } 
-
-        this.updateMouseLocationPopup(event.latlng);
-    },
+    _handleMouseMove: function () {},
 
 
     /**
      * map zoomend event handler
      */
-    _handleZoom: function() {
-
-
-        // // Toggle capzones and main assets visibility according the zoom level
-        // if (this.getZoom() > this.detailedZoomThreshold){
-        //     App.layer.showFlags();
-            
-        // } else {
-        //     App.layer.hideFlags();
-        // }
-
-    },
-
-    createMarker(latlng, team, category, icon, uid = false) {
-        let markerOptions = { icon: "", circlesOnHover: false, team: team, category: category, icontype: icon, uid: uid };
-        let markerSizeSetting = App.userSettings.markerSize;
-        let iconSizeValue = 20 + (markerSizeSetting - 1) * 5;
-        let iconSize = [iconSizeValue, iconSizeValue];
-
-        if (icon === "deployable_mortars" || icon === "deployable_hellcannon") {
-            let range = 0;
-            if (icon === "deployable_mortars") range = 1237;
-            if (icon === "deployable_hellcannon") range = 923;
-
-            markerOptions.circles1Size = range * this.gameToMapScale;
-            markerOptions.circlesOnHover = true;
-            markerOptions.circles1Weight = 2;
-            markerOptions.circles1Color = team === "ally" ? "white" : "#f23534";
-        }
-
-        if (icon === "deployable_fob_blue") {
-            markerOptions.circlesOnHover = false;
-            markerOptions.circles1Color = "#00E8FF";
-            markerOptions.circles1Size = 150 * this.gameToMapScale;
-            markerOptions.circles2Color = "white";
-            markerOptions.circles2Size = this.activeMap.radiusExclusion * this.gameToMapScale;
-        }
-        if (icon === "deployable_fob") { 
-            markerOptions.circlesOnHover = false;
-            markerOptions.circles1Color = "#f23534";
-            markerOptions.circles1Size = 150 * this.gameToMapScale;
-            markerOptions.circles2Color = "white";
-            markerOptions.circles2Size = this.activeMap.radiusExclusion * this.gameToMapScale;
-        }
-        if (icon === "deployable_hab_activated") { iconSize = [38, 38]; }
-        if (icon === "T_strategic_uav") { 
-            markerOptions.circles1Size = 300 * this.gameToMapScale;
-            markerOptions.circles1Color = team === "ally" ? "#ffc400" : "#f23534";
-        }
-        markerOptions.icon = new Icon({
-            iconUrl: `/img/icons/${team}/${category}/${icon}.webp`,
-            iconSize: iconSize,
-            iconAnchor: [iconSize[0]/2, iconSize[1]/2],
-            className: "squadMarker",
-        });
-        
-        // Create marker and close context menu
-        let newMarker = new squadStratMarker(latlng, markerOptions, this).addTo(this.activeMarkers);
-
-        // Add Item to history
-        this.history.push(newMarker);
-        $(".btn-delete, .btn-undo").show();
-
-        if (!uid && App.session.ws && App.session.ws.readyState === WebSocket.OPEN) {
-            console.debug("Creating a marker with uid", newMarker.uid);
-        
-            // Send the MOVING_WEAPON event to the server
-            App.session.ws.send(
-                JSON.stringify({
-                    type: "ADDING_MARKER",
-                    uid: newMarker.uid,
-                    lat: latlng.lat,
-                    lng: latlng.lng,
-                    team: team,
-                    category: category,
-                    icon: icon
-                })
-            );
-        }
-        
-    },
-
-
-    disableDrawingMode() {
-        this.dragging.enable();
-        this.drawingMode = false;
-        $("#map").css("cursor", App.userSettings.cursor ? "default" : "crosshair");
-        $(".btn-drawingMode").hide();
-    },
-
-
-    enableDrawingMode() {
-        this.dragging.disable();
-        this.drawingMode = true;
-        $("#map").css("cursor", "pointer");
-        $(".btn-drawingMode").show();
-    },
-
-
-    createCircle: function (color, uid = false) {
-        let isDrawing = true;
-        let circle = null;
-        const startLatLng = this.contextMenu.mainContextMenu.e.latlng;
-        
-        console.log("Starting circle drawing at", startLatLng, color);
-
-        const handleMouseMove = (event) => {
-
-            if (!isDrawing) return;
-        
-            // Calculate the lat/lng difference
-            const latDelta = (event.latlng.lat - startLatLng.lat);
-            const lngDelta = (event.latlng.lng - startLatLng.lng);
-            const radius = Math.hypot(latDelta, lngDelta);
-
-            if (circle) circle.circle.setRadius(radius);
-            else circle = new MapCircle(this, color, startLatLng, radius, uid);
-        };
-    
-        const handleClick = () => {
-            if (isDrawing && circle) {
-                isDrawing = false;
-                this.off("mousemove", handleMouseMove);
-    
-                //if (!circle.uid) circle.uid = uuidv4();
-    
-                // Send circle data via WebSocket
-                if (App.session.ws && App.session.ws.readyState === WebSocket.OPEN) {
-                    console.debug("Sending new circle with uid", circle.uid);
-                    App.session.ws.send(
-                        JSON.stringify({
-                            type: "ADDING_CIRCLE",
-                            uid: circle.uid,
-                            color: color,
-                            latlng: circle.circle.getLatLng(),
-                            radius: circle.circle.getRadius(),
-                        })
-                    );
-                }
-            }
-        };
-    
-        const handleRightClick = () => {
-            if (isDrawing && circle) {
-                // Cancel the drawing process and remove the circle
-                circle.delete();
-                circle = null;
-                isDrawing = false;
-                this.off("pointermove", handleMouseMove);
-            }
-        };
-    
-        // Start tracking mouse movement immediately
-        this.on("pointermove", handleMouseMove);
-        this.once("click", handleClick);
-        this.on("contextmenu", handleRightClick);
-    },
-
-    createArrow: function (color, uid = false) {
-        let isDrawing = false;
-        let arrow = null;
-    
-        const handleMouseMove = (event) => {
-            if (!isDrawing) return;
-    
-            const endLatLng = event.latlng;
-    
-            if (arrow) {
-                // Update the arrow's polyline positions
-                arrow.polyline.setLatLngs([arrow.startLatLng, endLatLng]);
-                arrow.polylineDecorator.setPaths([arrow.polyline.getLatLngs()]);
-            } else {
-                // Create a new arrow on first movement
-                const startLatLng = this.contextMenu.mainContextMenu.e.latlng;
-                arrow = new MapArrow(this, color, startLatLng, endLatLng, uid);
-            }
-        };
-    
-        const handleClick = () => {
-            if (isDrawing && arrow) {
-                isDrawing = false; // Stop the drawing process
-                this.off("pointermove", handleMouseMove); // Remove the mousemove listener
-    
-                //if (!arrow.uid) arrow.uid = uuidv4();
-                
-                // Send the arrow to the WebSocket server
-                if (App.session.ws && App.session.ws.readyState === WebSocket.OPEN) {
-                    console.debug("sending new arrow with uid", arrow.uid);
-                    App.session.ws.send(
-                        JSON.stringify({
-                            type: "ADDING_ARROW",
-                            uid: arrow.uid,
-                            color: color,
-                            latlngs: arrow.polyline.getLatLngs(),
-                        })
-                    );
-                }
-            }
-        };
-    
-        const handleRightClick = () => {
-            if (isDrawing && arrow) {
-                // Cancel drawing and remove the arrow
-                arrow.delete(); // Custom method to clean up the arrow
-                arrow = null; // Reset the arrow reference
-                isDrawing = false;
-                this.off("pointermove", handleMouseMove);
-            }
-        };
-    
-        // Initialize the arrow drawing process
-        if (!isDrawing) {
-            isDrawing = true;
-            this.on("pointermove", handleMouseMove); // Start tracking mouse movement
-            this.once("click", handleClick); // Finalize the arrow on click
-            this.on("contextmenu", handleRightClick); // Cancel on right-click
-        }
-    },
-
-
-    createRectangle: function (color, uid = false) {
-        let isDrawing = true;
-        let rectangle = null;
-        const startLatLng = this.contextMenu.mainContextMenu.e.latlng;
-    
-        const handleMouseMove = (event) => {
-            if (!isDrawing) return;
-    
-            const endLatLng = event.latlng;
-    
-            if (rectangle) {
-                rectangle.rectangle.setBounds([startLatLng, endLatLng]);
-            } else {
-                rectangle = new MapRectangle(this, color, startLatLng, endLatLng, uid);
-            }
-        };
-    
-        const handleClick = () => {
-            if (isDrawing && rectangle) {
-                isDrawing = false;
-                this.off("pointermove", handleMouseMove);
-    
-                //if (!rectangle.uid) rectangle.uid = uuidv4();
-
-                // Send rectangle data via WebSocket
-                if (App.session.ws && App.session.ws.readyState === WebSocket.OPEN) {
-                    console.debug("Sending new rectangle with uid", rectangle.uid);
-                    App.session.ws.send(
-                        JSON.stringify({
-                            type: "ADDING_RECTANGLE",
-                            uid: rectangle.uid,
-                            color: color,
-                            bounds: rectangle.rectangle.getBounds(),
-                        })
-                    );
-                }
-            }
-        };
-    
-        const handleRightClick = () => {
-            if (isDrawing && rectangle) {
-                // Cancel the drawing process and remove the rectangle
-                rectangle.delete();
-                rectangle = null;
-                isDrawing = false;
-                this.off("pointermove", handleMouseMove);
-            }
-        };
-    
-        // Start tracking mouse movement immediately
-        this.on("pointermove", handleMouseMove);
-        this.once("click", handleClick);
-        this.on("contextmenu", handleRightClick);
-    },
+    _handleZoom: function() {},
 
 });

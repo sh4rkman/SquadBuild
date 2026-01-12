@@ -159,32 +159,32 @@ $flag-circle-opacity: 0.2;
         background: none;
     }
     .formGroup {
-        margin-bottom: 25px;
+        margin-bottom: 15px;
     }
 
     label {
         display: block;
         margin-bottom: 8px;
         color: #ffffff;
-        font-size: 14px;
+        font-size: 12px;
         text-align: center;
     }
 
-        select, input[type="number"], input[type="text"] {
-            color: #111;
-            width: 50%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: border-color 0.3s ease;
-            background: white;
-            text-transform: none;
-        }
+    select, input[type="number"], input[type="text"] {
+        color: #111;
+        width: 50%;
+        padding: 10px 10px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+        background: white;
+        text-transform: none;
+    }
 
-        input[type="text"] {
-            width: 90%;
-        }
+    input[type="text"] {
+        width: 90%;
+    }
 
     select:focus, input[type="number"]:focus {
         color: black;

@@ -29,7 +29,7 @@ export class Flag {
                 minPixelDistance: 50,
                 scaling: this.map.mapToGameScale,
             }
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
     }
 
 
@@ -58,7 +58,7 @@ export class Flag {
                 iconSize: [38, 18],
                 iconAnchor: [19, 9]
             })
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
 
         // Style the flag with it's own color
         this.flag.getElement().style.outline = `2px dashed ${this.color}`;
@@ -77,7 +77,7 @@ export class Flag {
                 shadowUrl: "../img/icons/markers/weapons/marker_shadow.webp",
                 shadowSize: [0, 0],
             })
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
 
     }
 
@@ -108,18 +108,30 @@ export class Flag {
         this.flag.removeFrom(this.map).remove();
         this.nameText.removeFrom(this.map).remove();
         this.capZone.delete();
-        
-        //this.cluster.flags.splice(this.position, 1);
-        //this.cluster.recalcPositions(this.position);
     }
 
     _handleClick(){
         const DIALOG = document.getElementById("flagInformation");
         const HANDLE = DIALOG.querySelector('.dialogTitle');
         const NAMEIMPUT = document.getElementById('name');
-        const SIZEINPUT = document.getElementById('size');
-
-        SIZEINPUT.value = this.capZone.size;
+        const RECTXINPUT = document.getElementById('capZoneSizeX');
+        const RECTYINPUT = document.getElementById('capZoneSizeY');
+        const TYPEINPUT = document.getElementById('capZoneType');
+        const RADIUSINPUT = document.getElementById('capZoneRadius');
+        const ROTATIONINPUT = document.getElementById('capZoneRotation');
+        const CAPSXINPUT = document.getElementById('capZoneCapsuleX');
+        const CAPSYINPUT = document.getElementById('capZoneCapsuleY');
+        const CAPSROTATIONINPUT = document.getElementById('capZoneCapsuleRotation');
+        
+        
+        RECTXINPUT.value = this.capZone.rectX;
+        RECTYINPUT.value = this.capZone.rectY;
+        CAPSXINPUT.value = this.capZone.capsX;
+        CAPSYINPUT.value = this.capZone.capsY;
+        ROTATIONINPUT.value = this.capZone.rotation;
+        CAPSROTATIONINPUT.value = this.capZone.capsRotation;
+        TYPEINPUT.value = this.capZone.type;
+        RADIUSINPUT.value = this.capZone.radius;
         NAMEIMPUT.value = this.name;
 
         this.dialogIsOpen = true;
@@ -140,7 +152,7 @@ export class Flag {
             if (!isDragging) return;
             DIALOG.style.left = `${e.clientX - offsetX}px`;
             DIALOG.style.top = `${e.clientY - offsetY}px`;
-            DIALOG.style.margin = '0'; // Override default centering
+            DIALOG.style.margin = '0';
         });
 
         document.addEventListener('mouseup', () => {
@@ -148,24 +160,74 @@ export class Flag {
             HANDLE.style.cursor = 'grab';
         });
 
-        const handleSizeChange = (e) => {
-            this.capZone.size = e.target.value;
-            this.capZone.circle.setRadius(e.target.value * App.minimap.gameToMapScale);
+        const refreshUIButtons = (type) => {
+            if (type === "circle") {
+                RADIUSINPUT.closest('.formGroup').style.display = 'block';
+                ROTATIONINPUT.closest('.formGroup').style.display = 'none';
+                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'none';
+                RECTXINPUT.closest('.formGroup').style.display = 'none';
+                RECTYINPUT.closest('.formGroup').style.display = 'none';
+                CAPSXINPUT.closest('.formGroup').style.display = 'none';
+                CAPSYINPUT.closest('.formGroup').style.display = 'none';
+            } else if (type === "rectangle") {
+                RADIUSINPUT.closest('.formGroup').style.display = 'none';
+                CAPSXINPUT.closest('.formGroup').style.display = 'none';
+                CAPSYINPUT.closest('.formGroup').style.display = 'none';
+                ROTATIONINPUT.closest('.formGroup').style.display = 'block';
+                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'none';
+                RECTXINPUT.closest('.formGroup').style.display = 'block';
+                RECTYINPUT.closest('.formGroup').style.display = 'block';
+            } else {
+                RECTXINPUT.closest('.formGroup').style.display = 'none';
+                RECTYINPUT.closest('.formGroup').style.display = 'none';
+                RADIUSINPUT.closest('.formGroup').style.display = 'none';
+                ROTATIONINPUT.closest('.formGroup').style.display = 'none';
+                CAPSXINPUT.closest('.formGroup').style.display = 'block';
+                CAPSYINPUT.closest('.formGroup').style.display = 'block';
+                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'block';
+            }
         };
 
         const handleNameChange = (e) => { this.setName(e.target.value) };
+        const handleSizeXChange = (e) => { this.capZone.setRectX(e.target.value) };
+        const handleSizeYChange = (e) => { this.capZone.setRectY(e.target.value) };
+        const handleCapsXChange = (e) => { this.capZone.setCapsX(e.target.value) };
+        const handleCapsYChange = (e) => { this.capZone.setCapsY(e.target.value) };
+        const handleRotationChange = (e) => { this.capZone.setRotation(e.target.value); };
+        const handleCapsRotationChange = (e) => { this.capZone.setCapsRotation(e.target.value); };
+        const handleRadiusChange = (e) => { this.capZone.setRadius(e.target.value); };
+        const handleTypeChange = (e) => { 
+            refreshUIButtons(e.target.value);
+            this.capZone.setType(e.target.value);
+        };
 
-        SIZEINPUT.addEventListener('input', handleSizeChange);
+        RECTXINPUT.addEventListener('input', handleSizeXChange);
+        RECTYINPUT.addEventListener('input', handleSizeYChange);
         NAMEIMPUT.addEventListener('input', handleNameChange);
+        ROTATIONINPUT.addEventListener('input', handleRotationChange);
+        TYPEINPUT.addEventListener('change', handleTypeChange);
+        RADIUSINPUT.addEventListener('input', handleRadiusChange);
+        CAPSXINPUT.addEventListener('input', handleCapsXChange);
+        CAPSYINPUT.addEventListener('input', handleCapsYChange);
+        CAPSROTATIONINPUT.addEventListener('input', handleCapsRotationChange);
+
 
         DIALOG.addEventListener("close", () => {
             this.dialogIsOpen = false;
             this.capZone.hide();
             this.nameText.setOpacity(0);
-            SIZEINPUT.removeEventListener('input', handleSizeChange);
+            RECTXINPUT.removeEventListener('input', handleSizeXChange);
+            RECTYINPUT.removeEventListener('input', handleSizeYChange);
             NAMEIMPUT.removeEventListener('input', handleNameChange);
+            ROTATIONINPUT.removeEventListener('input', handleRotationChange);
+            TYPEINPUT.removeEventListener('change', handleTypeChange);
+            RADIUSINPUT.removeEventListener('input', handleRadiusChange);
+            CAPSXINPUT.removeEventListener('input', handleCapsXChange);
+            CAPSYINPUT.removeEventListener('input', handleCapsYChange);
+            CAPSROTATIONINPUT.removeEventListener('input', handleCapsRotationChange);
         });
 
+        refreshUIButtons(this.capZone.type);
         DIALOG.showModal();
     }
 
@@ -178,15 +240,8 @@ export class Flag {
         this.nameText.setOpacity(1);
         this.capZone.show();
     }
-    _handleMouseOut(){ 
-        this.capZone.hide(); 
-    }
-    _handleDrag(event) {
-        this.nameText.setLatLng(event.latlng)
-        this.latlng = event.latlng;
-        this.capZone.circle.setLatLng(event.latlng)
-        this.updatePath();
-    }
+    _handleMouseOut(){ this.capZone.hide(); }
+    _handleDrag(event) { this.setLatLng(event.latlng, false)}
 
     setName(name){
         this.name = name;
@@ -198,17 +253,26 @@ export class Flag {
     }
 
 
+    setLatLng(latlng, redraw){
+        this.latlng = latlng;
+        this.nameText.setLatLng(latlng)
+        this.capZone.setLatLng(latlng)
+        this.updatePath();
+        if (redraw) this.flag.setLatLng(latlng)
+    }
+
+
     show() {
-        this.flag.addTo(this.map);
-        this.nameText.addTo(this.map);
-        this.polyline.addTo(this.map);
+        this.flag.addTo(this.map.layerGroup);
+        this.nameText.addTo(this.map.layerGroup);
+        this.polyline.addTo(this.map.layerGroup);
         this.capZone.show();
     }
 
     hide() {
-        this.flag.removeFrom(this.map);
-        this.nameText.removeFrom(this.map);
-        this.polyline.removeFrom(this.map);
+        this.flag.removeFrom(this.map.layerGroup);
+        this.nameText.removeFrom(this.map.layerGroup);
+        this.polyline.removeFrom(this.map.layerGroup);
         this.capZone.hide();
     }
 

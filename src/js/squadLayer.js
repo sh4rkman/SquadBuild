@@ -920,7 +920,7 @@ export default class SquadLayer {
             );
 
             if (containsCluster) {
-                lane.polyline.addTo(this.map); // show
+                lane.polyline.addTo(this.map.layerGroup); // show
             } else {
                 lane.polyline.remove(); // hide
             }

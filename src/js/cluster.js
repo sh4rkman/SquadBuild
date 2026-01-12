@@ -94,7 +94,7 @@ export class Cluster {
                 iconSize: [44, 22],
                 iconAnchor: [22, 11]
             })
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
 
         // Style the flag with it's own color
         this.flag.getElement().style.outline = `3px solid ${this.color}`;
@@ -112,7 +112,7 @@ export class Cluster {
                 shadowUrl: "../img/icons/markers/weapons/marker_shadow.webp",
                 shadowSize: [0, 0],
             })
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
 
     }
 
@@ -147,8 +147,14 @@ export class Cluster {
     _handleClick(){
         if (!this.isMain) return;
         const DIALOG = document.getElementById("mainInformation");
+        const TYPEINPUT = document.getElementById('protectionType');
+        const RADIUSINPUT = document.getElementById('protectionRadius');
         const ROTATIONINPUT = document.getElementById('protectionRotation');
-        const SIZEINPUT = document.getElementById('protectionSize');
+        const SIZEINPUTX = document.getElementById('protectionSizeX');
+        const SIZEINPUTY = document.getElementById('protectionSizeY');
+        const NODEPLOYINPUT = document.getElementById('noDeployRadius');
+
+        
         const HANDLE = DIALOG.querySelector('.dialogTitle');
         let isDragging = false;
         let offsetX, offsetY;
@@ -173,24 +179,65 @@ export class Cluster {
             HANDLE.style.cursor = 'grab';
         });
 
-        SIZEINPUT.value = this.protectionZone.size;
+        SIZEINPUTX.value = this.protectionZone.sizeX;
+        SIZEINPUTY.value = this.protectionZone.sizeY;
         ROTATIONINPUT.value = this.protectionZone.rotation;
+        TYPEINPUT.value = this.protectionZone.type;
+        RADIUSINPUT.value = this.protectionZone.radius;
+        NODEPLOYINPUT.value = this.protectionZone.noDeployRadius;
 
-        const handleSizeChange = (e) => { this.protectionZone.setSize(e.target.value); };
-        const handleRotationChange = (e) => { this.protectionZone.setRotation(e.target.value); };
+        const refreshUIButtons = (type) => {
+            if (type === "circle") {
+                RADIUSINPUT.closest('.formGroup').style.display = 'block';
+                ROTATIONINPUT.closest('.formGroup').style.display = 'none';
+                SIZEINPUTX.closest('.formGroup').style.display = 'none';
+                SIZEINPUTY.closest('.formGroup').style.display = 'none';
+                NODEPLOYINPUT.closest('.formGroup').style.display = 'block';
+            } else if (type === "rectangle") {
+                RADIUSINPUT.closest('.formGroup').style.display = 'none';
+                ROTATIONINPUT.closest('.formGroup').style.display = 'block';
+                SIZEINPUTX.closest('.formGroup').style.display = 'block';
+                SIZEINPUTY.closest('.formGroup').style.display = 'block';
+                NODEPLOYINPUT.closest('.formGroup').style.display = 'block';
+            }
+        };
 
-        SIZEINPUT.addEventListener('input', handleSizeChange);
+        const handleSizeXChange = (e) => { this.protectionZone.setRectX(e.target.valueAsNumber); };
+        const handleSizeYChange = (e) => { this.protectionZone.setRectY(e.target.valueAsNumber); };
+        const handleRotationChange = (e) => { this.protectionZone.setRotation(e.target.valueAsNumber); };
+        const handleRadiusChange = (e) => { this.protectionZone.setRadius(e.target.valueAsNumber); };
+        const handleNoDeployRadiusChange = (e) => { this.protectionZone.setNoDeployRadius(e.target.valueAsNumber); };
+        const handleTypeChange = (e) => { 
+            refreshUIButtons(e.target.value);
+            this.protectionZone.setType(e.target.value);
+        };
+
+                    
+        refreshUIButtons(this.protectionZone.type);
+
+        SIZEINPUTX.addEventListener('input', handleSizeXChange);
+        SIZEINPUTY.addEventListener('input', handleSizeYChange);
         ROTATIONINPUT.addEventListener('input', handleRotationChange);
+        TYPEINPUT.addEventListener('change', handleTypeChange);
+        RADIUSINPUT.addEventListener('input', handleRadiusChange);
+        NODEPLOYINPUT.addEventListener('input', handleNoDeployRadiusChange);
+        
 
         DIALOG.addEventListener("close", () => {
-            SIZEINPUT.removeEventListener('input', handleSizeChange);
+            SIZEINPUTX.removeEventListener('input', handleSizeXChange);
+            SIZEINPUTY.removeEventListener('input', handleSizeYChange);
             ROTATIONINPUT.removeEventListener('input', handleRotationChange);
+            TYPEINPUT.removeEventListener('change', handleTypeChange);
+            RADIUSINPUT.removeEventListener('input', handleRadiusChange);
+            NODEPLOYINPUT.removeEventListener('input', handleNoDeployRadiusChange);
             this.dialogIsOpen = false;
             this.protectionZone.hide();
         });
 
         DIALOG.showModal();
     }
+
+
     _handleDoubleClick(){ return false; }
     _handleContextMenu(){
         if (this.isMain) return;
@@ -221,6 +268,5 @@ export class Cluster {
         if (this.isMain) this.protectionZone.setLatlng(latlng);
         App.layer.updatePaths();
     }
-
 
 }

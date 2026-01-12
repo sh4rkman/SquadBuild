@@ -1,83 +1,121 @@
-import { Rectangle } from "leaflet";
+import { Circle, Rectangle } from "leaflet";
 import { App } from "../app.js";
 
 export class ProtectionZone {
 
-    constructor(map, cluster, latlng, size = 100, rotation = 0) {
+    constructor(map, cluster, latlng, rectX = 200, rectY = 200, radius = 250, rotation = 0, type = "circle", noDeployRadius = 100) {
         this.map = map;
         this.cluster = cluster;
         this.latlng = latlng;
-        this.size = size;
+        this.sizeX = rectX;
+        this.sizeY = rectY;
+        this.radius = radius;
         this.rotation = rotation;
-        this.init();
+        this.type = type;
+        this.noDeployRadius = noDeployRadius;
+        this.draw();
     }
 
-    init() {
-        const pzSize = this.size * App.minimap.gameToMapScale;
-        const bounds = [
-            [this.latlng.lat - pzSize, this.latlng.lng - pzSize], // Southwest corner
-            [this.latlng.lat + pzSize, this.latlng.lng + pzSize]  // Northeast corner
-        ];
-
-        this.protectionZone = new Rectangle(bounds, {
-            color: "firebrick",
-            dashArray: [5, 10],
-            opacity: 1,
-            weight: 2,
-        }).addTo(this.map);
-        this.rotateRectangle(this.protectionZone, this.rotation)
+    draw() {
+        if (this.protectionZone) {
+            this.protectionZone.removeFrom(this.map).remove();
+            this.noDeployZone.removeFrom(this.map).remove();
+            var redraw = true;
+        }
+        if (this.type === "rectangle") this.drawRectangle(redraw)
+        else if (this.type === "circle") this.drawCircle(redraw);
     }
 
     setLatlng(newLatLng) {
         this.latlng = newLatLng;
-        const halfSize = this.size * App.minimap.gameToMapScale;
-       
-        const newBounds = [
-            [newLatLng.lat - halfSize, newLatLng.lng - halfSize],
-            [newLatLng.lat + halfSize, newLatLng.lng + halfSize]
-        ];
-        
-        this.protectionZone.setBounds(newBounds);
-        this.rotateRectangle(this.protectionZone, this.rotation);
+        this.draw();
     }
 
     setRotation(rotation) {
         this.rotation = rotation;
-        const pzSize = this.size * App.minimap.gameToMapScale;
-        const bounds = [
-            [this.latlng.lat - pzSize, this.latlng.lng - pzSize], // Southwest corner
-            [this.latlng.lat + pzSize, this.latlng.lng + pzSize]  // Northeast corner
-        ];
-
-        if (this.protectionZone) this.protectionZone.removeFrom(this.map);
-
-        this.protectionZone = new Rectangle(bounds, {
-            color: "firebrick",
-            dashArray: [5, 10],
-            opacity: 1,
-            weight: 2,
-        }).addTo(this.map);
-        this.rotateRectangle(this.protectionZone, this.rotation)
+        this.draw();
     }
 
+    setRectX(sizeX) {
+        this.sizeX = sizeX;
+        this.draw();
+    }
 
-    setSize(size) {
-        this.size = size;
-        const pzSize = this.size * App.minimap.gameToMapScale;
-        const bounds = [
-            [this.latlng.lat - pzSize, this.latlng.lng - pzSize], // Southwest corner
-            [this.latlng.lat + pzSize, this.latlng.lng + pzSize]  // Northeast corner
+    setRectY(sizeY) {
+        this.sizeY = sizeY;
+        this.draw();
+    }
+
+    setType(type){
+        this.type = type;
+        this.draw();
+    }
+
+    setRadius(radius) {
+        this.radius = radius;
+        this.draw();
+    }
+
+    setNoDeployRadius(radius) {
+        this.noDeployRadius = radius;
+        this.draw();
+    }
+
+    drawRectangle(redraw){
+        const halfSizeX = this.sizeX * App.minimap.gameToMapScale;
+        const halfSizeY = this.sizeY * App.minimap.gameToMapScale;
+
+        const halfSizeNoDeploy = this.noDeployRadius * App.minimap.gameToMapScale;
+
+        this.bounds = [
+            [this.latlng.lat - halfSizeY, this.latlng.lng - halfSizeX],
+            [this.latlng.lat + halfSizeY, this.latlng.lng + halfSizeX]
         ];
 
-        if (this.protectionZone) this.protectionZone.removeFrom(this.map);
+        this.deployBounds = [
+            [this.latlng.lat - (halfSizeY + halfSizeNoDeploy), this.latlng.lng - (halfSizeX + halfSizeNoDeploy)],
+            [this.latlng.lat + (halfSizeY + halfSizeNoDeploy), this.latlng.lng + (halfSizeX + halfSizeNoDeploy)]
+        ];
 
-        this.protectionZone = new Rectangle(bounds, {
+        this.protectionZone = new Rectangle(this.bounds, {
+            color: "firebrick",
+            opacity: redraw ? 1 : 0,
+            fillOpacity: redraw ? 0.1 : 0,
+            weight: 2,
+        }).addTo(this.map.layerGroup);
+
+        this.noDeployZone = new Rectangle(this.deployBounds, {
             color: "firebrick",
             dashArray: [5, 10],
-            opacity: 1,
+            opacity: redraw ? 1 : 0,
+            fillOpacity: redraw ? 0.1 : 0,
             weight: 2,
-        }).addTo(this.map);
-        this.rotateRectangle(this.protectionZone, this.rotation)
+        }).addTo(this.map.layerGroup);
+
+        this.rotateRectangle(this.noDeployZone, this.rotation);
+        this.rotateRectangle(this.protectionZone, this.rotation);
+    }
+
+    drawCircle(redraw){
+        let scaledRadius = this.radius * App.minimap.gameToMapScale;
+        let scaledDeployRadius = (this.radius + this.noDeployRadius) * App.minimap.gameToMapScale;
+
+        this.protectionZone = new Circle(this.latlng, {
+            color: "firebrick",
+            radius: scaledRadius,
+            opacity: redraw ? 1 : 0,
+            fillOpacity: redraw ? 0.1 : 0,
+            weight: 2,
+        }).addTo(this.map.layerGroup);
+
+        this.noDeployZone = new Circle(this.latlng, {
+            color: "firebrick",
+            dashArray: [5, 10],
+            radius: scaledDeployRadius,
+            opacity: redraw ? 1 : 0,
+            fillOpacity: redraw ? 0.1 : 0,
+            weight: 2,
+        }).addTo(this.map.layerGroup);
     }
 
 
@@ -105,10 +143,12 @@ export class ProtectionZone {
 
     show() {
         this.protectionZone.setStyle({opacity: 1, fillOpacity: 0.1})
+        this.noDeployZone.setStyle({opacity: 1, fillOpacity: 0.1})
     }
 
     hide() {
         if (this.cluster.dialogIsOpen) return;
         this.protectionZone.setStyle({opacity: 0, fillOpacity: 0})
+        this.noDeployZone.setStyle({opacity: 0, fillOpacity: 0})
     }
 }

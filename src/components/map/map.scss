@@ -77,6 +77,7 @@
         z-index: 0;
         flex: 1;
         height: 100%;
+        cursor: crosshair;
         .leaflet-interactive {
             cursor: inherit;
             &.mapArrow, &.mapRectangle, &.mapCircle {
@@ -312,12 +313,14 @@
 }
 
 .menu-header {
+    @extend .unselectable;
     background: linear-gradient(to right, var(--lane-color), color-mix(in srgb, var(--lane-color) 70%, black));
     padding: 0.5rem 0.5rem 0.5rem 1em;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    
+    cursor: pointer;
+
     h2 {
         color: white;
         font-size: 1rem;
@@ -340,6 +343,7 @@
 }
 
 .menu-item {
+    @extend .unselectable;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -347,6 +351,8 @@
     //margin-bottom: 0.2rem;
     border-radius: 0.5rem;
     transition: background-color 0.2s;
+    cursor: pointer;
+    @extend .unselectable;
     
     &:hover {
         background-color: #f3f4f6;

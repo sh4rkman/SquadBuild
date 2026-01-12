@@ -1,19 +1,38 @@
 <dialog id="mainInformation" class="animate__animated animate__zoomIn">
     <form method="dialog">
-        <button class="closeModal">
+        <button class="closeModal" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
         </button>
     </form>
 
-    <h2 class="dialogTitle">Main Zone</h2>
+    <h2 class="dialogTitle">Protection Zone</h2>
 
     <div class="formGroup">
-        <label for="size">Protection Zone <em>(m)</em></label>
-        <input type="number" id="protectionSize" name="size" placeholder="size" required min="0" max="500" step="10">
+        <label for="protectionType">Type</label>
+        <select id="protectionType" name="protectionType" required>
+            <option value="circle">Circle</option>
+            <option value="rectangle">Rectangle</option>
+        </select>
     </div>
-        <div class="formGroup">
-        <label for="size">Protection Zone rotation <em>(m)</em></label>
-        <input type="number" id="protectionRotation" name="size" placeholder="size" required min="0" max="360" step="5">
+    <div class="formGroup">
+        <label for="size">Radius <em>(m)</em></label>
+        <input type="number" id="protectionRadius" name="size" placeholder="sizeX" required min="0" max="500" step="10">
+    </div>
+    <div class="formGroup">
+        <label for="size">Width <em>(m)</em></label>
+        <input type="number" id="protectionSizeX" name="size" placeholder="sizeX" required min="0" max="500" step="10">
+    </div>
+    <div class="formGroup">
+        <label for="size">Height <em>(m)</em></label>
+        <input type="number" id="protectionSizeY" name="size" placeholder="sizeY" required min="0" max="500" step="10">
+    </div>
+    <div class="formGroup">
+        <label for="size">Rotation <em>(m)</em></label>
+        <input type="number" id="protectionRotation" name="size" placeholder="Rotation" required min="-360" max="360" step="5">
+    </div>
+    <div class="formGroup">
+        <label for="size">No Deployement Radius <em>(m)</em></label>
+        <input type="number" id="noDeployRadius" name="size" placeholder="size" required min="0" max="500" step="10">
     </div>
 
 </dialog>

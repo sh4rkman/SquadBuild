@@ -66,6 +66,8 @@ export default class SquadCustomLayer {
     }
 
     checkForSnapping(cluster) {
+        const DIST_TO_SNAP = 50; // PX
+
         // Check each cluster on each lane with the same position if they are close
         for (const lane of this.lanes) {
             const otherCluster = lane.clusters[cluster.position];
@@ -74,16 +76,16 @@ export default class SquadCustomLayer {
             if (!otherCluster || cluster === otherCluster) continue;
             
             // Calculate distance using Pythagorean theorem
-            const dx = cluster.latlng.lat - otherCluster.latlng.lat;
-            const dy = cluster.latlng.lng - otherCluster.latlng.lng;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            console.log(`Distance: ${distance.toFixed(6)}`);
-            
-            if (distance < 15) {
-                console.log("FOUND ANOTHER CLUSTER TO MERGE WITH !");
-                return otherCluster.latlng;
-            }
+            // const dx = cluster.latlng.lat - otherCluster.latlng.lat;
+            // const dy = cluster.latlng.lng - otherCluster.latlng.lng;
+            // const distance = Math.sqrt(dx * dx + dy * dy);
+
+            const point1 = this.map.latLngToContainerPoint(otherCluster.latlng);
+            const point2 = this.map.latLngToContainerPoint(cluster.latlng);
+            const PIXEL_DISTANCE = point1.distanceTo(point2);
+
+            // return the Latlng to snap-on if it's close enough
+            if (PIXEL_DISTANCE < DIST_TO_SNAP) return otherCluster.latlng;
         }
         return false;
     }

@@ -623,26 +623,12 @@ export default class SquadSettings {
         this.applyMapFilter();
 
         // Apply cursor setting
-        if (this.cursor) {
-            $("#map").css("cursor", "default");
-        } else {
-            $("#map").css("cursor", "crosshair");
-        }
+        // if (this.cursor) {
+        //     $("#map").css("cursor", "default");
+        // } else {
+        //     $("#map").css("cursor", "crosshair");
+        // }
 
-        // Handle faction-dependent settings
-        if (!this.enableFactions) {
-            $("#hideLowRespawnSettings").prop("disabled", true);
-            $("#disableSoundsSettings").prop("disabled", true);
-            $("#defaultFactionsSettings").prop("disabled", true);
-        }
-
-        // Hide factions if disabled via environment
-        if (process.env.DISABLE_FACTIONS === "true") {
-            $(".factionSettings").hide();
-        }
-
-        // Load target image
-        $("#targetImg").attr("src", "/img/target.webp");
     }
 
     /**

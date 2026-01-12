@@ -11,9 +11,42 @@
         <label for="size">Name <em></em></label>
         <input type="text" id="name" name="flagname" placeholder="name" required>
     </div>
+
     <div class="formGroup">
-        <label for="size">Size <em>(m)</em></label>
-        <input type="number" id="size" name="size" placeholder="size" required min="0" max="200" step="5">
+        <label for="capZoneType">Type</label>
+        <select id="capZoneType" name="capZoneType" required>
+            <option value="circle">Circle</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="capsule">Capsule</option>
+        </select>
+    </div>
+    <div class="formGroup">
+        <label for="size">Radius <em>(m)</em></label>
+        <input type="number" id="capZoneRadius" name="size" placeholder="sizeX" required min="0" max="500" step="1">
+    </div>
+    <div class="formGroup">
+        <label for="size">Width <em>(m)</em></label>
+        <input type="number" id="capZoneSizeX" name="size" placeholder="sizeX" required min="0" max="500" step="1">
+    </div>
+    <div class="formGroup">
+        <label for="size">Height <em>(m)</em></label>
+        <input type="number" id="capZoneSizeY" name="size" placeholder="sizeY" required min="0" max="500" step="1">
+    </div>
+        <div class="formGroup">
+        <label for="size">Width <em>(m)</em></label>
+        <input type="number" id="capZoneCapsuleX" name="size" placeholder="sizeX" required min="0" max="500" step="1">
+    </div>
+    <div class="formGroup">
+        <label for="size">Height <em>(m)</em></label>
+        <input type="number" id="capZoneCapsuleY" name="size" placeholder="sizeY" required min="0" max="500" step="1">
+    </div>
+    <div class="formGroup">
+        <label for="size">Rotation <em>(°)</em></label>
+        <input type="number" id="capZoneCapsuleRotation" name="size" placeholder="sizeY" required min="-360" max="360" step="1">
+    </div>
+    <div class="formGroup">
+        <label for="size">Rotation <em>(°)</em></label>
+        <input type="number" id="capZoneRotation" name="size" placeholder="Rotation" required min="-360" max="360" step="1">
     </div>
 
 </dialog>

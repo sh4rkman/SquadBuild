@@ -32,7 +32,7 @@ export default class Lane {
                 minPixelDistance: 50,
                 scaling: this.map.mapToGameScale,
             }
-        }).addTo(this.map);
+        }).addTo(this.map.layerGroup);
 
         console.log("NEW LANE CREATED, LANE", this.number)
 
@@ -50,19 +50,12 @@ export default class Lane {
 
 
     removeCluster(clusterNumber) {
-        console.log("Clusters before removal :", this.clusters)
-        console.log("removing index :", clusterNumber)
         this.clusters[clusterNumber].delete();
         this.clusters.splice(clusterNumber, 1);
-
         this.updatePath()
-
-        console.log("2")
 
         // Recalc position for remaining clusters
         this.clusters.forEach((cluster, index) => {
-            console.log("remaining cluster:", cluster)
-            console.log("applying new pos:", index)
             cluster.position = index;
             cluster.updatePosition(index);
         });
@@ -77,7 +70,7 @@ export default class Lane {
         }
 
         // Make sure the polyline is added if cluster exist
-        if (!this.map.hasLayer(this.polyline)) this.polyline.addTo(this.map);
+        if (!this.map.hasLayer(this.polyline)) this.polyline.addTo(this.map.layerGroup);
 
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];
