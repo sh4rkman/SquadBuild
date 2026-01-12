@@ -32,7 +32,6 @@ export default class Lane {
                 scaling: this.map.mapToGameScale,
             }
         }).addTo(this.map.layerGroup);
-
     }
 
     addCluster(itemText) {

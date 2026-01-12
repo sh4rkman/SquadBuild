@@ -314,6 +314,7 @@ export class Flag {
 
     linkTo(laneId, clusterId) {
         this.unlink();
+        console.log(this.cluster)
         this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId].linkedFlags.push(this);
         this.linkedCluster =  this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId];
         this.polylineLink.setStyle({ color: this.linkedCluster.color });

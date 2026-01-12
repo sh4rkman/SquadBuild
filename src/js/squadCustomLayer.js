@@ -90,6 +90,7 @@ export default class SquadCustomLayer {
 
     clear() {
         this.lanes.forEach(lane => { lane.remove(); })
+        this.lanes.length = 0;
     }
 
 }

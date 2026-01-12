@@ -719,18 +719,18 @@ export default class SquadCalc {
         this.layer.main2.protectionZone.hide();
 
         // LANE-LOADING
-        data.lanes.forEach(lane => {
+        data.lanes?.forEach(lane => {
             let container = this.menu.addLane();
 
             // CLUSTER-LOADING
-            lane.clusters.forEach(cluster => {
+            lane.clusters?.forEach(cluster => {
                 if(cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
                 this.menu.addCluster(container);
                 let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale, lng: cluster.position.y * this.minimap.gameToMapScale};
                 this.layer.lanes[lane.id-1].clusters[cluster.id-1].setLatlng(latlng);
 
                 // FLAG-LOADING
-                cluster.flags.forEach(flag => {
+                cluster.flags?.forEach(flag => {
                     const menuItemWrapper = container.querySelector(`[data-item-id="${cluster.id-1}"]`);
                     const addSubflagBtn = menuItemWrapper?.querySelector('.add-subflag-btn');
                     this.menu.addFlag(addSubflagBtn);
@@ -746,18 +746,24 @@ export default class SquadCalc {
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
-                    
-                    if (flag.linkedCluster){
-                        this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].linkTo(
-                            flag.linkedCluster.lane, flag.linkedCluster.cluster
-                        );
-                    }
 
                 })
             })
         });
 
-        
+        // Now that everything is created, we can link flags from different lanes
+        data.lanes?.forEach(lane => {
+            lane.clusters?.forEach(cluster => {
+                cluster.flags?.forEach(flag => {
+                    if (flag.linkedCluster){
+                        this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].linkTo(
+                            flag.linkedCluster.lane, flag.linkedCluster.cluster
+                        );
+                    }
+                });
+            });
+        });
+       
     }
 
 }

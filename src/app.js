@@ -1,6 +1,4 @@
 // Node Modules
-// import "purecss/build/pure-min.css";
-// import "purecss/build/grids-responsive-min.css";
 import "select2/dist/css/select2.min.css";
 import "select2/dist/js/select2.min.js";
 import "animate.css";
@@ -12,13 +10,10 @@ import "./components/footer/footer.scss";
 
 import "./components/map/map.scss";
 import "./components/map/mapObjectives.scss";
-import "./components/map/mapButtons.scss";
 import "./components/map/mapLogo.scss";
 
 import "./components/dialogs/dialogs.scss";
-import "./components/dialogs/factions.scss";
 import "./components/dialogs/settings.scss";
-import "./components/dialogs/servers.scss";
 
 import "./components/shared/_tooltips.scss";
 import "./components/shared/_responsive.scss";
