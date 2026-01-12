@@ -73,17 +73,6 @@ export default async (env) => {
             client: {
                 webSocketURL: 'ws://0.0.0.0:80/ws',
             }
-            //   proxy: [
-            //     {
-            //         context: ['/api/'],
-            //         target: process.env.DEV_API_URL || 'https://beta.squadcalc.app',
-            //         changeOrigin: true,
-            //         ws: true,
-            //         onProxyReq: (proxyReq) => {
-            //             if (process.env.API_KEY) proxyReq.setHeader('X-API-Key', process.env.API_KEY);
-            //         }
-            //     }
-            //   ]
         },
         plugins: [
             new Dotenv(),
@@ -102,11 +91,6 @@ export default async (env) => {
                         from: path.resolve(__dirname, '../public'),
                         to: path.resolve(__dirname, '../dist'),
                     },
-                    // {
-                    //     // PWA ScreenShots
-                    //     from: "./src/img/github/",
-                    //     to: "../dist/img/pwa/",
-                    // },
                 ],
             }),
             new webpack.ProvidePlugin({

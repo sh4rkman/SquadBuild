@@ -34,14 +34,36 @@ export default class Lane {
     }
 
     addCluster(itemText) {
-        let startLatLng;
-        if (this.clusters.length === 0) startLatLng = this.layer.main1.latlng;
-        else startLatLng = this.clusters[this.clusters.length-1].latlng;
-        let endLatLng = this.layer.main2.latlng;
-        const center = {lat: (startLatLng.lat + endLatLng.lat) / 2, lng: (startLatLng.lng + endLatLng.lng) / 2};
-        this.clusters.push(new Cluster(this.map, this, center, false, itemText, this.clusters.length, this.color));
+        const totalSteps = 6;
+
+        // Start from last cluster OR main1
+        const startLatLng = this.clusters.length === 0 ? this.layer.main1.latlng : this.clusters[this.clusters.length - 1].latlng;
+        const endLatLng = this.layer.main2.latlng;
+        const remainingSteps = totalSteps - this.clusters.length;
+        const t = 1 / remainingSteps;
+
+        const center = {
+            lat: startLatLng.lat + (endLatLng.lat - startLatLng.lat) * t,
+            lng: startLatLng.lng + (endLatLng.lng - startLatLng.lng) * t
+        };
+
+        this.clusters.push(
+            new Cluster(
+                this.map,
+                this,
+                center,
+                false,
+                itemText,
+                this.clusters.length,
+                this.color
+            )
+        );
+
         this.updatePath();
     }
+
+
+
 
 
     removeCluster(clusterNumber) {

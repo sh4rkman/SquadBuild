@@ -144,17 +144,16 @@ export class Flag {
         
         const lanes = this.cluster.lane.layer.lanes;
         LINKINPUT.innerHTML = ""; // clear existing options
-        // ✅ Default placeholder
         const placeholder = document.createElement("option");
-        placeholder.textContent = "Pick a link";
-        placeholder.disabled = true;
+        placeholder.textContent = "Nothing";
+        placeholder.value = "";
+        placeholder.disabled = false;
         placeholder.selected = true;
         LINKINPUT.appendChild(placeholder);
 
         // ✅ Populate lanes and clusters
         lanes.forEach(lane => {
-            // can't link to the same lane
-            if (lane === this.cluster.lane) return;
+            if (lane === this.cluster.lane) return; // can't link to the same lane
 
             const group = document.createElement("optgroup");
             group.label = `Lane ${lane.number}`;
@@ -252,6 +251,11 @@ export class Flag {
 
         const handleNameChange = (e) => { this.setName(e.target.value); };
         const handleLink = (e) => { 
+            // "Nothing" default option
+            if (e.target.value === "") {
+                this.unlink();
+                return;
+            }
             const data = JSON.parse(e.target.value);  
             this.linkTo(data.lane, data.cluster);
         };

@@ -6,10 +6,10 @@
 
 footer {
     #footerButtons {
+        // display: flex;
         position: fixed;
         bottom: 0;
         right: 0;
-        display: flex;
         flex-direction: row-reverse;
         align-items: center;
         gap: 0.7em;
@@ -21,6 +21,7 @@ footer {
         max-width: 1em;
         min-width: 3.2em;
         pointer-events: none;
+        display: none;
         &.expanded {
             max-width: 20em;
             .legacyButton,

@@ -17,6 +17,16 @@ export default class VerticalMenu {
         
         // Initialize global add menu button
         this.addMenuBtn.addEventListener("click", () => { this.addLane(); });
+
+        // Collapse button
+        const toolBar = document.getElementById("toolBar");
+        const toggleBtn = document.getElementById("toggleMenu");
+
+        toggleBtn.addEventListener("click", () => {
+            toolBar.classList.toggle("collapsed");
+            toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
+            toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
+        });
     }
     
     
@@ -29,6 +39,7 @@ export default class VerticalMenu {
         //const collapseBtn = container.querySelector('.collapse-btn');
         const menuHeader = container.querySelector(".menu-header");
         
+
         // Collapse/Expand lane on header click (except remove button)
         if (menuHeader) {
             menuHeader.addEventListener("click", (e) => {
