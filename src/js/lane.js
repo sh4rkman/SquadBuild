@@ -1,27 +1,26 @@
 import { Polyline } from "leaflet";
 import { Cluster } from "./cluster.js";
 
+const COLORS = [
+    //"#ffffff", // white
+    "#ff5252", // red
+    "#4caf50", // green
+    "#2196f3", // blue
+    "#ff9800", // orange
+    "#9c27b0", // purple
+    "#00bcd4", // cyan
+    "#ffc107"  // yellow
+];
 
 export default class Lane {
-
-    static COLORS = [
-        //"#ffffff", // white
-        "#ff5252", // red
-        "#4caf50", // green
-        "#2196f3", // blue
-        "#ff9800", // orange
-        "#9c27b0", // purple
-        "#00bcd4", // cyan
-        "#ffc107"  // yellow
-    ]
 
     constructor(map, layer, number) {
         this.map = map;
         this.layer = layer;
         this.number = number;
-        this.color = Lane.COLORS[(number - 1) % Lane.COLORS.length];
+        this.color = COLORS[(number - 1) % COLORS.length];
 
-        this.clusters = []
+        this.clusters = [];
         this.polyline = new Polyline([], {
             color: this.color,
             opacity: 0.75,
@@ -48,7 +47,7 @@ export default class Lane {
     removeCluster(clusterNumber) {
         this.clusters[clusterNumber].delete();
         this.clusters.splice(clusterNumber, 1);
-        this.updatePath()
+        this.updatePath();
 
         // Recalc position for remaining clusters
         this.clusters.forEach((cluster, index) => {
@@ -71,7 +70,7 @@ export default class Lane {
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];
         this.polyline.setLatLngs(path);
-    };
+    }
 
 
     remove() {

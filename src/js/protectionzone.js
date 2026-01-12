@@ -17,12 +17,13 @@ export class ProtectionZone {
     }
 
     draw() {
+        var redraw = false;
         if (this.protectionZone) {
             this.protectionZone.removeFrom(this.map).remove();
             this.noDeployZone.removeFrom(this.map).remove();
-            var redraw = true;
+            redraw = true;
         }
-        if (this.type === "rectangle") this.drawRectangle(redraw)
+        if (this.type === "rectangle") this.drawRectangle(redraw);
         else if (this.type === "circle") this.drawCircle(redraw);
     }
 
@@ -142,13 +143,13 @@ export class ProtectionZone {
     }
 
     show() {
-        this.protectionZone.setStyle({opacity: 1, fillOpacity: 0.1})
-        this.noDeployZone.setStyle({opacity: 1, fillOpacity: 0.1})
+        this.protectionZone.setStyle({opacity: 1, fillOpacity: 0.1});
+        this.noDeployZone.setStyle({opacity: 1, fillOpacity: 0.1});
     }
 
     hide() {
         if (this.cluster.dialogIsOpen) return;
-        this.protectionZone.setStyle({opacity: 0, fillOpacity: 0})
-        this.noDeployZone.setStyle({opacity: 0, fillOpacity: 0})
+        this.protectionZone.setStyle({opacity: 0, fillOpacity: 0});
+        this.noDeployZone.setStyle({opacity: 0, fillOpacity: 0});
     }
 }

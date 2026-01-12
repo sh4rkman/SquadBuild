@@ -1,6 +1,5 @@
-import {ImageOverlay, Map, CRS, SVG, Util, LayerGroup, Popup, LatLngBounds, LatLng, Browser } from "leaflet";
+import {ImageOverlay, Map, CRS, SVG, Util, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
 import { App } from "../app.js";
-import { explode } from "./animations.js";
 import "./libs/leaflet-smoothWheelZoom.js";
 import "tippy.js/dist/tippy.css";
 import "./libs/leaflet-spin.js";
@@ -117,7 +116,7 @@ export const squadMinimap = Map.extend({
     /**
      * remove existing layer and replace it
      */
-    changeLayer: function(changemap = false) {
+    changeLayer: function() {
         const OLDLAYER = this.activeLayer;
 
         // Show spinner
@@ -177,7 +176,7 @@ export const squadMinimap = Map.extend({
      * If in Session, create a visual ping and send it to the session
      * @param {event} event
      */
-    _handleclick: function(event) {},
+    _handleclick: function() {},
 
     
     /**

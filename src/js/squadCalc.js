@@ -2,14 +2,13 @@ import { MAPS, initMapsProperties } from "./data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
 import { loadLanguage } from "./localization.js";
 import { checkApiHealth } from "./squadCalcAPI.js";
-import { LatLng } from "leaflet";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
 import SquadCustomLayer from "./squadCustomLayer.js";
 import "./menu.js";
-import VerticalMenu from "./menu.js"
-import LZString from 'lz-string';
+import VerticalMenu from "./menu.js";
+import LZString from "lz-string";
 
 /**
  * Main class for SquadCalc
@@ -38,7 +37,7 @@ export default class SquadCalc {
         this.UNIT2_SELECTOR = $(".dropbtn11");
         this.session = false;
         this.version = packageInfo.version;
-        const menusContainer = document.getElementById('menusContainer');
+        const menusContainer = document.getElementById("menusContainer");
         this.menu = new VerticalMenu(menusContainer);
     }
 
@@ -190,18 +189,6 @@ export default class SquadCalc {
             overlay.style.display = "none";
         });
 
-        $(document).on("click", "#servers", () => {
-            serverBrowserTooltips.disable();
-            if (!this.squadServersBrowser) {
-                this.squadServersBrowser = new SquadServersBrowser();
-                this.squadServersBrowser.init();
-            }
-            $("#serversInformation")[0].showModal();
-            
-            // Focus search input at the end
-            const searchInput = document.getElementById("serverSearch");
-            if (searchInput) searchInput.focus(); 
-        });
           
         window.addEventListener("drop", e => {
             e.preventDefault();
@@ -415,7 +402,7 @@ export default class SquadCalc {
             const isInDialog = (RECT.top <= event.clientY && event.clientY <= RECT.top + RECT.height &&
                             RECT.left <= event.clientX && event.clientX <= RECT.left + RECT.width);
             
-            const isCloseButton = event.target.closest('.closeModal');
+            const isCloseButton = event.target.closest(".closeModal");
             const isBackdrop = event.target === dialog;
             
             if (isCloseButton || (!isInDialog && isBackdrop)) {
@@ -453,12 +440,12 @@ export default class SquadCalc {
         const metadata = {
             "created": new Date().toISOString(),
             "squadcalcBuilderVersion": this.version,
-        }
+        };
 
         const activeMap = {
             "id": this.MAP_SELECTOR.val(),
             "name": this.minimap.activeMap.name
-        }
+        };
 
         const protectionZone1 = {
             "type": this.layer.main1.protectionZone.type
@@ -483,7 +470,7 @@ export default class SquadCalc {
                 "y": this.layer.main1.latlng.lng * SCALE,
             },
             "protectionZone": protectionZone1
-        }
+        };
 
         const protectionZone2 = {
             "type": this.layer.main2.protectionZone.type
@@ -508,7 +495,7 @@ export default class SquadCalc {
                 "y": this.layer.main2.latlng.lng * SCALE,
             },
             "protectionZone": protectionZone2
-        }
+        };
 
         const mains = [main1, main2];
         
@@ -580,7 +567,7 @@ export default class SquadCalc {
                     "y": this.layer.main2.latlng.lng * SCALE,
                 },
                 "protectionZone": protectionZone2
-             });
+            });
             lanes.push(laneData);
         });
         
@@ -615,7 +602,7 @@ export default class SquadCalc {
 
         // Create URL with compressed data as parameter
         const url = new URL(window.location.origin + window.location.pathname);
-        url.searchParams.set('data', compressed);
+        url.searchParams.set("data", compressed);
         
         // Copy to clipboard
         navigator.clipboard.writeText(url.toString());
@@ -624,7 +611,7 @@ export default class SquadCalc {
 
     loadMapStateFromURL() {
         const urlParams = new URLSearchParams(window.location.search);
-        const compressed = urlParams.get('data');
+        const compressed = urlParams.get("data");
         
         if (!compressed) return;
         
@@ -633,15 +620,15 @@ export default class SquadCalc {
             const data = JSON.parse(decompressed);
             
             // Restore your state here
-            console.log('Loaded data:', data);
+            console.log("Loaded data:", data);
             this.loadData(data);
             
             this.openToast("success", "Map loaded from URL", "");
             const url = new URL(window.location.href);
-            url.searchParams.delete('data');
-            history.replaceState(null, '', url.toString());
+            url.searchParams.delete("data");
+            history.replaceState(null, "", url.toString());
         } catch (error) {
-            console.error('Failed to load state from URL:', error);
+            console.error("Failed to load state from URL:", error);
             this.openToast("error", "Invalid map data in URL", "");
         }
     }
@@ -699,8 +686,8 @@ export default class SquadCalc {
         $(".dropbtn").val(data.activeMap.id).trigger($.Event("change", { broadcast: true }));
 
         // MAINS
-        let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale, lng: data.mains[0].position.y* this.minimap.gameToMapScale}
-        let main2LatLng = {lat: -data.mains[1].position.x * this.minimap.gameToMapScale, lng: data.mains[1].position.y* this.minimap.gameToMapScale}
+        let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale, lng: data.mains[0].position.y* this.minimap.gameToMapScale};
+        let main2LatLng = {lat: -data.mains[1].position.x * this.minimap.gameToMapScale, lng: data.mains[1].position.y* this.minimap.gameToMapScale};
         this.layer.main1.setLatlng(main1LatLng);
         this.layer.main1.protectionZone.setType(data.mains[0].protectionZone.type);
         this.layer.main1.protectionZone.setRadius(data.mains[0].protectionZone.radius || 250);
@@ -724,7 +711,7 @@ export default class SquadCalc {
 
             // CLUSTER-LOADING
             lane.clusters?.forEach(cluster => {
-                if(cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
+                if (cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
                 this.menu.addCluster(container);
                 let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale, lng: cluster.position.y * this.minimap.gameToMapScale};
                 this.layer.lanes[lane.id-1].clusters[cluster.id-1].setLatlng(latlng);
@@ -732,7 +719,7 @@ export default class SquadCalc {
                 // FLAG-LOADING
                 cluster.flags?.forEach(flag => {
                     const menuItemWrapper = container.querySelector(`[data-item-id="${cluster.id-1}"]`);
-                    const addSubflagBtn = menuItemWrapper?.querySelector('.add-subflag-btn');
+                    const addSubflagBtn = menuItemWrapper?.querySelector(".add-subflag-btn");
                     this.menu.addFlag(addSubflagBtn);
                     let latlng = {lat: -flag.position.x * this.minimap.gameToMapScale, lng: flag.position.y * this.minimap.gameToMapScale};
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setLatLng(latlng, true);
@@ -747,8 +734,8 @@ export default class SquadCalc {
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
 
-                })
-            })
+                });
+            });
         });
 
         // Now that everything is created, we can link flags from different lanes

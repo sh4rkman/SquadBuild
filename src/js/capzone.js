@@ -19,11 +19,12 @@ export class Capzone {
     }
 
     draw() {
+        var redraw = false;
         if (this.shape) {
             this.shape.removeFrom(this.map).remove();
             if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
             if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
-            var redraw = true;
+            redraw = true;
         }
 
         if (this.type === "circle") this.drawCircle(redraw);
@@ -76,7 +77,7 @@ export class Capzone {
             fillOpacity: redraw ? 0.1 : 0,
             weight: 2,
             className: "capZone"
-        }
+        };
 
         const halfSizeX = this.capsX * App.minimap.gameToMapScale;
         const halfSizeY = this.capsY * App.minimap.gameToMapScale;
@@ -103,8 +104,8 @@ export class Capzone {
 
         // Rotate everything
         this.rotateRectangle(this.shape, this.capsRotation);
-        this.rotateCircle(this.capsCircle1, this.capsRotation, this.shape.getCenter())
-        this.rotateCircle(this.capsCircle2, this.capsRotation, this.shape.getCenter())
+        this.rotateCircle(this.capsCircle1, this.capsRotation, this.shape.getCenter());
+        this.rotateCircle(this.capsCircle2, this.capsRotation, this.shape.getCenter());
 
     }
 
@@ -175,18 +176,18 @@ export class Capzone {
 
     show() {
         let style = {opacity: 0.5, fillOpacity: 0.1};
-        this.shape.setStyle(style)
-        if (this.capsCircle1) this.capsCircle1.setStyle(style)
-        if (this.capsCircle2) this.capsCircle2.setStyle(style)
+        this.shape.setStyle(style);
+        if (this.capsCircle1) this.capsCircle1.setStyle(style);
+        if (this.capsCircle2) this.capsCircle2.setStyle(style);
     }
 
     hide() {
         if (this.flag.dialogIsOpen) return;
         let style = {opacity: 0, fillOpacity: 0};
         this.flag.nameText.setOpacity(0);
-        this.shape.setStyle(style)
-        if (this.capsCircle1) this.capsCircle1.setStyle(style)
-        if (this.capsCircle2) this.capsCircle2.setStyle(style)
+        this.shape.setStyle(style);
+        if (this.capsCircle1) this.capsCircle1.setStyle(style);
+        if (this.capsCircle2) this.capsCircle2.setStyle(style);
     }
 
     delete(){

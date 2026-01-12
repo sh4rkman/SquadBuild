@@ -1,6 +1,6 @@
 import { App } from "../app.js";
 import { DivIcon, Marker, Polyline } from "leaflet";
-import { Capzone } from "./capzone.js"
+import { Capzone } from "./capzone.js";
 
 export class Flag {
 
@@ -18,12 +18,12 @@ export class Flag {
     init() {
 
         this.capZone = new Capzone(this.map, this, this.latlng, 50);
-        this.updateMarker(`flag main unselectable`, this.name);
+        this.updateMarker("flag main unselectable", this.name);
         this.polyline = new Polyline([this.latlng, this.cluster.latlng ], {
             color: this.color,
             opacity: 0.75,
             weight: 3,
-            dashArray: '5, 10',
+            dashArray: "5, 10",
             showMeasurements: true,
             measurementOptions: {
                 minPixelDistance: 50,
@@ -35,7 +35,7 @@ export class Flag {
             color: this.color,
             opacity: 0.75,
             weight: 3,
-            dashArray: '5, 10',
+            dashArray: "5, 10",
             showMeasurements: true,
             measurementOptions: {
                 minPixelDistance: 50,
@@ -59,7 +59,7 @@ export class Flag {
     updateMarker(className){
         let nameTextClassName = "objText";
 
-        if(this.flag) this.flag.removeFrom(this.map)
+        if (this.flag) this.flag.removeFrom(this.map);
         this.flag = new Marker(this.latlng, {
             interactive: true,
             draggable: true,
@@ -75,7 +75,7 @@ export class Flag {
         // Style the flag with it's own color
         this.flag.getElement().style.outline = `2px dashed ${this.color}`;
 
-        if(this.nameText) this.nameText.removeFrom(this.map).remove();
+        if (this.nameText) this.nameText.removeFrom(this.map).remove();
         this.nameText = new Marker(this.latlng, {
             interactive: false,
             keyboard: false,
@@ -111,9 +111,9 @@ export class Flag {
     }
 
     updatePath(){
-        this.polyline.setLatLngs([this.latlng, this.cluster.latlng])
+        this.polyline.setLatLngs([this.latlng, this.cluster.latlng]);
         if (this.linkedCluster) {
-            this.polylineLink.setLatLngs([this.latlng, this.linkedCluster.latlng]).addTo(this.map.layerGroup)
+            this.polylineLink.setLatLngs([this.latlng, this.linkedCluster.latlng]).addTo(this.map.layerGroup);
         } else {
             this.polylineLink.removeFrom(this.map.layerGroup);
         }
@@ -130,23 +130,23 @@ export class Flag {
 
     _handleClick(){
         const DIALOG = document.getElementById("flagInformation");
-        const HANDLE = DIALOG.querySelector('.dialogTitle');
-        const NAMEIMPUT = document.getElementById('name');
-        const RECTXINPUT = document.getElementById('capZoneSizeX');
-        const RECTYINPUT = document.getElementById('capZoneSizeY');
-        const TYPEINPUT = document.getElementById('capZoneType');
-        const RADIUSINPUT = document.getElementById('capZoneRadius');
-        const ROTATIONINPUT = document.getElementById('capZoneRotation');
-        const CAPSXINPUT = document.getElementById('capZoneCapsuleX');
-        const CAPSYINPUT = document.getElementById('capZoneCapsuleY');
-        const CAPSROTATIONINPUT = document.getElementById('capZoneCapsuleRotation');
-        const LINKINPUT = document.getElementById('flagLink');
+        const HANDLE = DIALOG.querySelector(".dialogTitle");
+        const NAMEIMPUT = document.getElementById("name");
+        const RECTXINPUT = document.getElementById("capZoneSizeX");
+        const RECTYINPUT = document.getElementById("capZoneSizeY");
+        const TYPEINPUT = document.getElementById("capZoneType");
+        const RADIUSINPUT = document.getElementById("capZoneRadius");
+        const ROTATIONINPUT = document.getElementById("capZoneRotation");
+        const CAPSXINPUT = document.getElementById("capZoneCapsuleX");
+        const CAPSYINPUT = document.getElementById("capZoneCapsuleY");
+        const CAPSROTATIONINPUT = document.getElementById("capZoneCapsuleRotation");
+        const LINKINPUT = document.getElementById("flagLink");
         
         const lanes = this.cluster.lane.layer.lanes;
-        LINKINPUT.innerHTML = ''; // clear existing options
+        LINKINPUT.innerHTML = ""; // clear existing options
         // ✅ Default placeholder
-        const placeholder = document.createElement('option');
-        placeholder.textContent = 'Pick a link';
+        const placeholder = document.createElement("option");
+        placeholder.textContent = "Pick a link";
         placeholder.disabled = true;
         placeholder.selected = true;
         LINKINPUT.appendChild(placeholder);
@@ -156,11 +156,11 @@ export class Flag {
             // can't link to the same lane
             if (lane === this.cluster.lane) return;
 
-            const group = document.createElement('optgroup');
+            const group = document.createElement("optgroup");
             group.label = `Lane ${lane.number}`;
 
             lane.clusters.forEach(cluster => {
-                const option = document.createElement('option');
+                const option = document.createElement("option");
 
                 // store lane + cluster in value
                 option.value = JSON.stringify({ lane: lane.number, cluster: cluster.position });
@@ -169,7 +169,7 @@ export class Flag {
                 // if this is the current cluster, disable it
                 if (cluster === this.cluster) {
                     option.disabled = true;
-                    option.textContent += ' (current)';
+                    option.textContent += " (current)";
                 }
 
                 // Pre-select the already linked cluster
@@ -203,62 +203,62 @@ export class Flag {
         let isDragging = false;
         let offsetX, offsetY;
 
-        HANDLE.addEventListener('mousedown', (e) => {
+        HANDLE.addEventListener("mousedown", (e) => {
             isDragging = true;
             offsetX = e.clientX - DIALOG.offsetLeft;
             offsetY = e.clientY - DIALOG.offsetTop;
-            HANDLE.style.cursor = 'grabbing';
+            HANDLE.style.cursor = "grabbing";
         });
 
-        document.addEventListener('mousemove', (e) => {
+        document.addEventListener("mousemove", (e) => {
             if (!isDragging) return;
             DIALOG.style.left = `${e.clientX - offsetX}px`;
             DIALOG.style.top = `${e.clientY - offsetY}px`;
-            DIALOG.style.margin = '0';
+            DIALOG.style.margin = "0";
         });
 
-        document.addEventListener('mouseup', () => {
+        document.addEventListener("mouseup", () => {
             isDragging = false;
-            HANDLE.style.cursor = 'grab';
+            HANDLE.style.cursor = "grab";
         });
 
         const refreshUIButtons = (type) => {
             if (type === "circle") {
-                RADIUSINPUT.closest('.formGroup').style.display = 'block';
-                ROTATIONINPUT.closest('.formGroup').style.display = 'none';
-                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'none';
-                RECTXINPUT.closest('.formGroup').style.display = 'none';
-                RECTYINPUT.closest('.formGroup').style.display = 'none';
-                CAPSXINPUT.closest('.formGroup').style.display = 'none';
-                CAPSYINPUT.closest('.formGroup').style.display = 'none';
+                RADIUSINPUT.closest(".formGroup").style.display = "block";
+                ROTATIONINPUT.closest(".formGroup").style.display = "none";
+                CAPSROTATIONINPUT.closest(".formGroup").style.display = "none";
+                RECTXINPUT.closest(".formGroup").style.display = "none";
+                RECTYINPUT.closest(".formGroup").style.display = "none";
+                CAPSXINPUT.closest(".formGroup").style.display = "none";
+                CAPSYINPUT.closest(".formGroup").style.display = "none";
             } else if (type === "rectangle") {
-                RADIUSINPUT.closest('.formGroup').style.display = 'none';
-                CAPSXINPUT.closest('.formGroup').style.display = 'none';
-                CAPSYINPUT.closest('.formGroup').style.display = 'none';
-                ROTATIONINPUT.closest('.formGroup').style.display = 'block';
-                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'none';
-                RECTXINPUT.closest('.formGroup').style.display = 'block';
-                RECTYINPUT.closest('.formGroup').style.display = 'block';
+                RADIUSINPUT.closest(".formGroup").style.display = "none";
+                CAPSXINPUT.closest(".formGroup").style.display = "none";
+                CAPSYINPUT.closest(".formGroup").style.display = "none";
+                ROTATIONINPUT.closest(".formGroup").style.display = "block";
+                CAPSROTATIONINPUT.closest(".formGroup").style.display = "none";
+                RECTXINPUT.closest(".formGroup").style.display = "block";
+                RECTYINPUT.closest(".formGroup").style.display = "block";
             } else {
-                RECTXINPUT.closest('.formGroup').style.display = 'none';
-                RECTYINPUT.closest('.formGroup').style.display = 'none';
-                RADIUSINPUT.closest('.formGroup').style.display = 'none';
-                ROTATIONINPUT.closest('.formGroup').style.display = 'none';
-                CAPSXINPUT.closest('.formGroup').style.display = 'block';
-                CAPSYINPUT.closest('.formGroup').style.display = 'block';
-                CAPSROTATIONINPUT.closest('.formGroup').style.display = 'block';
+                RECTXINPUT.closest(".formGroup").style.display = "none";
+                RECTYINPUT.closest(".formGroup").style.display = "none";
+                RADIUSINPUT.closest(".formGroup").style.display = "none";
+                ROTATIONINPUT.closest(".formGroup").style.display = "none";
+                CAPSXINPUT.closest(".formGroup").style.display = "block";
+                CAPSYINPUT.closest(".formGroup").style.display = "block";
+                CAPSROTATIONINPUT.closest(".formGroup").style.display = "block";
             }
         };
 
-        const handleNameChange = (e) => { this.setName(e.target.value) };
+        const handleNameChange = (e) => { this.setName(e.target.value); };
         const handleLink = (e) => { 
             const data = JSON.parse(e.target.value);  
             this.linkTo(data.lane, data.cluster);
         };
-        const handleSizeXChange = (e) => { this.capZone.setRectX(e.target.value) };
-        const handleSizeYChange = (e) => { this.capZone.setRectY(e.target.value) };
-        const handleCapsXChange = (e) => { this.capZone.setCapsX(e.target.value) };
-        const handleCapsYChange = (e) => { this.capZone.setCapsY(e.target.value) };
+        const handleSizeXChange = (e) => { this.capZone.setRectX(e.target.value); };
+        const handleSizeYChange = (e) => { this.capZone.setRectY(e.target.value); };
+        const handleCapsXChange = (e) => { this.capZone.setCapsX(e.target.value); };
+        const handleCapsYChange = (e) => { this.capZone.setCapsY(e.target.value); };
         const handleRotationChange = (e) => { this.capZone.setRotation(e.target.value); };
         const handleCapsRotationChange = (e) => { this.capZone.setCapsRotation(e.target.value); };
         const handleRadiusChange = (e) => { this.capZone.setRadius(e.target.value); };
@@ -267,32 +267,32 @@ export class Flag {
             this.capZone.setType(e.target.value);
         };
 
-        LINKINPUT.addEventListener('input', handleLink);
-        RECTXINPUT.addEventListener('input', handleSizeXChange);
-        RECTYINPUT.addEventListener('input', handleSizeYChange);
-        NAMEIMPUT.addEventListener('input', handleNameChange);
-        ROTATIONINPUT.addEventListener('input', handleRotationChange);
-        TYPEINPUT.addEventListener('change', handleTypeChange);
-        RADIUSINPUT.addEventListener('input', handleRadiusChange);
-        CAPSXINPUT.addEventListener('input', handleCapsXChange);
-        CAPSYINPUT.addEventListener('input', handleCapsYChange);
-        CAPSROTATIONINPUT.addEventListener('input', handleCapsRotationChange);
+        LINKINPUT.addEventListener("input", handleLink);
+        RECTXINPUT.addEventListener("input", handleSizeXChange);
+        RECTYINPUT.addEventListener("input", handleSizeYChange);
+        NAMEIMPUT.addEventListener("input", handleNameChange);
+        ROTATIONINPUT.addEventListener("input", handleRotationChange);
+        TYPEINPUT.addEventListener("change", handleTypeChange);
+        RADIUSINPUT.addEventListener("input", handleRadiusChange);
+        CAPSXINPUT.addEventListener("input", handleCapsXChange);
+        CAPSYINPUT.addEventListener("input", handleCapsYChange);
+        CAPSROTATIONINPUT.addEventListener("input", handleCapsRotationChange);
 
 
         DIALOG.addEventListener("close", () => {
             this.dialogIsOpen = false;
             this.capZone.hide();
             this.nameText.setOpacity(0);
-            LINKINPUT.removeEventListener('input', handleLink);
-            RECTXINPUT.removeEventListener('input', handleSizeXChange);
-            RECTYINPUT.removeEventListener('input', handleSizeYChange);
-            NAMEIMPUT.removeEventListener('input', handleNameChange);
-            ROTATIONINPUT.removeEventListener('input', handleRotationChange);
-            TYPEINPUT.removeEventListener('change', handleTypeChange);
-            RADIUSINPUT.removeEventListener('input', handleRadiusChange);
-            CAPSXINPUT.removeEventListener('input', handleCapsXChange);
-            CAPSYINPUT.removeEventListener('input', handleCapsYChange);
-            CAPSROTATIONINPUT.removeEventListener('input', handleCapsRotationChange);
+            LINKINPUT.removeEventListener("input", handleLink);
+            RECTXINPUT.removeEventListener("input", handleSizeXChange);
+            RECTYINPUT.removeEventListener("input", handleSizeYChange);
+            NAMEIMPUT.removeEventListener("input", handleNameChange);
+            ROTATIONINPUT.removeEventListener("input", handleRotationChange);
+            TYPEINPUT.removeEventListener("change", handleTypeChange);
+            RADIUSINPUT.removeEventListener("input", handleRadiusChange);
+            CAPSXINPUT.removeEventListener("input", handleCapsXChange);
+            CAPSYINPUT.removeEventListener("input", handleCapsYChange);
+            CAPSROTATIONINPUT.removeEventListener("input", handleCapsRotationChange);
         });
 
         refreshUIButtons(this.capZone.type);
@@ -309,12 +309,11 @@ export class Flag {
         this.capZone.show();
     }
     _handleMouseOut(){ this.capZone.hide(); }
-    _handleDrag(event) { this.setLatLng(event.latlng, false)}
+    _handleDrag(event) { this.setLatLng(event.latlng, false);}
 
 
     linkTo(laneId, clusterId) {
         this.unlink();
-        console.log(this.cluster)
         this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId].linkedFlags.push(this);
         this.linkedCluster =  this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId];
         this.polylineLink.setStyle({ color: this.linkedCluster.color });
@@ -338,10 +337,10 @@ export class Flag {
 
     setLatLng(latlng, redraw){
         this.latlng = latlng;
-        this.nameText.setLatLng(latlng)
-        this.capZone.setLatLng(latlng)
+        this.nameText.setLatLng(latlng);
+        this.capZone.setLatLng(latlng);
         this.updatePath();
-        if (redraw) this.flag.setLatLng(latlng)
+        if (redraw) this.flag.setLatLng(latlng);
     }
 
 

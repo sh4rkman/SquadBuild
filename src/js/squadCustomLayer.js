@@ -1,5 +1,5 @@
 
-import Lane from "./lane.js"
+import Lane from "./lane.js";
 import { Cluster } from "./cluster.js";
 
 export default class SquadCustomLayer {
@@ -47,7 +47,7 @@ export default class SquadCustomLayer {
         this.lanes.forEach(lane => {
             lane.clusters.forEach(cluster => {
                 cluster.flags.forEach(flag => {
-                    flag.hide()
+                    flag.hide();
                 });
             });
         });
@@ -57,7 +57,7 @@ export default class SquadCustomLayer {
         this.lanes.forEach(lane => {
             lane.clusters.forEach(cluster => {
                 cluster.flags.forEach(flag => {
-                    flag.show()
+                    flag.show();
                 });
             });
         });
@@ -89,7 +89,7 @@ export default class SquadCustomLayer {
     }
 
     clear() {
-        this.lanes.forEach(lane => { lane.remove(); })
+        this.lanes.forEach(lane => { lane.remove(); });
         this.lanes.length = 0;
     }
 

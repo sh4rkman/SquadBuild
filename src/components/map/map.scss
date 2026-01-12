@@ -6,7 +6,7 @@
 }
 
 .circles {
-    pointer-events: none!important;
+    pointer-events: none !important;
 }
 
 @mixin popup-base-styles {
@@ -30,44 +30,41 @@
         transition: none;
     }
 }
+
 #toolBar {
     background-color: #363636;
     width: 250px;
     flex-shrink: 0;
     height: 100%;
     overflow-y: auto;
-    #download, #load, #save {
+    #download,
+    #load,
+    #save {
         width: 100%;
         height: 35px;
         cursor: pointer;
-        &:hover{
-            //font-size: 1.1em;
-        }
         &#download {
             background-color: rgb(184, 62, 62);
-            
             margin-bottom: 2em;
-            &:hover{
+            &:hover {
                 background-color: firebrick;
             }
         }
-
         &#save {
             background-color: rgb(6, 107, 28);
-            &:hover{
+            &:hover {
                 background-color: rgb(5, 82, 22);
             }
         }
-
-        &#load{
-            
+        &#load {
             background-color: #858585;
-            &:hover{
+            &:hover {
                 background-color: #666;
             }
         }
     }
 }
+
 #map_ui {
     display: flex;
     height: 100vh;
@@ -80,7 +77,9 @@
         cursor: crosshair;
         .leaflet-interactive {
             cursor: inherit;
-            &.mapArrow, &.mapRectangle, &.mapCircle {
+            &.mapArrow,
+            &.mapRectangle,
+            &.mapCircle {
                 cursor: pointer;
             }
         }
@@ -94,10 +93,13 @@
             font-size: 0.65em;
             letter-spacing: 0.05em;
         }
-        .kpPopup, .posPopUpTarget, .posPopUpWeapon {
+        .kpPopup,
+        .posPopUpTarget,
+        .posPopUpWeapon {
             @include popup-base-styles;
         }
-        .calcPopup, .calcPopup2 {
+        .calcPopup,
+        .calcPopup2 {
             @include variables.text-outline;
             @extend .unselectable;
             margin: 0;
@@ -145,7 +147,8 @@
             font-family: variables.$mainFont, Times, "Times New Roman", serif;
         }
         .capZone {
-            transition: opacity 0.25s ease-in-out, fill-opacity 0.25s ease-in-out;
+            transition: opacity 0.25s ease-in-out,
+                fill-opacity 0.25s ease-in-out;
         }
         .leaflet-measure-path-measurement {
             @include variables.light-text-outline;
@@ -180,7 +183,7 @@
                 opacity: 0;
             }
             &.white::after {
-                box-shadow: inset 0 0 25px 5px #E1E3E4, 0 0 10px -1px #C5C5C5;
+                box-shadow: inset 0 0 25px 5px #e1e3e4, 0 0 10px -1px #c5c5c5;
             }
             &.cyan::after {
                 box-shadow: inset 0 0 25px 5px #1960b1, 0 0 10px -1px #11447e;
@@ -202,7 +205,7 @@
                 opacity: 0;
             }
             &.white::after {
-                box-shadow: inset 0 0 25px 5px #E1E3E4, 0 0 10px -1px #C5C5C5;
+                box-shadow: inset 0 0 25px 5px #e1e3e4, 0 0 10px -1px #c5c5c5;
             }
             &.cyan::after {
                 box-shadow: inset 0 0 25px -1px #1960b1, 0 0 10px -1px #11447e;
@@ -252,7 +255,6 @@
     }
 }
 
-
 @keyframes visualclick-pulsate-touch {
     from {
         transform: scale(1);
@@ -260,12 +262,13 @@
     }
     to {
         transform: scale(0.2);
-        opacity: 0.0;
+        opacity: 0;
     }
 }
 
-
-.leaflet-pane.leaflet-ie10-visual-click-pane-pane { z-index: 300; }
+.leaflet-pane.leaflet-ie10-visual-click-pane-pane {
+    z-index: 300;
+}
 
 .tippy-box {
     cursor: auto;
@@ -273,7 +276,7 @@
 }
 
 .hexagon-shape {
-    cursor: pointer!important;
+    cursor: pointer !important;
     transition: fill-opacity 0.15s ease, stroke-opacity 0.15s ease;
 }
 
@@ -286,14 +289,6 @@
     stroke-opacity: 0;
 }
 
-
-
-
-
-
-
-
-
 #menusContainer {
     display: flex;
     flex-direction: column;
@@ -303,10 +298,8 @@
 .menu-container {
     width: 100%;
     background: white;
-    //border-radius: 0.5rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     overflow: hidden;
-    
     &:first-child {
         margin-top: 1em;
     }
@@ -314,24 +307,27 @@
 
 .menu-header {
     @extend .unselectable;
-    background: linear-gradient(to right, var(--lane-color), color-mix(in srgb, var(--lane-color) 70%, black));
+    background: linear-gradient(
+        to right,
+        var(--lane-color),
+        color-mix(in srgb, var(--lane-color) 70%, black)
+    );
     padding: 0.5rem 0.5rem 0.5rem 1em;
     display: flex;
+    gap: 0.5rem;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
-
     h2 {
         color: white;
         font-size: 1rem;
         font-weight: bold;
+        flex: 1;
         margin: 0;
     }
-    
     .remove-btn {
         opacity: 1;
         color: white;
-        
         &:hover {
             color: #a30000;
         }
@@ -347,21 +343,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    //padding: 0.2rem;
-    //margin-bottom: 0.2rem;
-    border-radius: 0.5rem;
+    border-radius: 4px;
     transition: background-color 0.2s;
     cursor: pointer;
-    @extend .unselectable;
-    
+    padding: 4px 8px;
+    background: #fff;
     &:hover {
         background-color: #f3f4f6;
-        
         .remove-btn {
             opacity: 1;
         }
     }
-    
     .item-label {
         font-size: 0.85em;
         color: #1f2937;
@@ -377,7 +369,6 @@
     cursor: pointer;
     transition: opacity 0.2s, color 0.2s;
     padding: 0.25rem;
-    
     &:hover {
         color: #b91c1c;
     }
@@ -389,7 +380,6 @@
     padding: 0.5rem;
     margin-top: 0.5rem;
     border-top: 1px solid #e5e7eb;
-    
     input {
         flex: 1;
         padding: 0.5rem 0.75rem;
@@ -397,7 +387,6 @@
         border-radius: 0.5rem;
         font-size: 0.875rem;
         color: black;
-        
         &:focus {
             outline: none;
             border-color: #2563eb;
@@ -415,7 +404,6 @@
     cursor: pointer;
     transition: background-color 0.2s;
     font-size: 0.875rem;
-    
     &:hover {
         background: #1d4ed8;
     }
@@ -429,7 +417,6 @@
     border-radius: 0.5rem;
     cursor: pointer;
     transition: background-color 0.2s;
-    
     &:hover {
         background: #9ca3af;
     }
@@ -449,7 +436,6 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    
     &:hover {
         border-color: #2563eb;
         color: #2563eb;
@@ -460,20 +446,6 @@
     margin-top: 1rem;
     width: 100%;
 }
-
-// .cancel-menu-btn {
-//     padding: 0.5rem 0.75rem;
-//     background: #d1d5db;
-//     color: #374151;
-//     border: none;
-//     border-radius: 0.5rem;
-//     cursor: pointer;
-//     transition: background-color 0.2s;
-    
-//     &:hover {
-//         background: #9ca3af;
-//     }
-// }
 
 .add-menu-btn {
     width: 80%;
@@ -489,7 +461,6 @@
     justify-content: center;
     gap: 0.5rem;
     margin: auto;
-    
     &:hover {
         border-color: #9333ea;
         color: #9333ea;
@@ -504,14 +475,7 @@
     margin-bottom: 8px;
 }
 
-.menu-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 8px;
-    background: #fff;
-    border-radius: 4px;
-}
+
 
 .button-group {
     display: flex;
@@ -547,7 +511,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 8px;
+    padding: 0 8px;
     background: #f8f8f8;
     border-radius: 3px;
     margin-bottom: 4px;
@@ -559,29 +523,18 @@
     color: #666;
 }
 
-.menu-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
 .collapse-btn {
     background: none;
     border: none;
     cursor: pointer;
     padding: 0.25rem;
     font-size: 0.875rem;
-    color: #ffffff;
+    color: #fff;
     transition: color 0.2s;
     min-width: 20px;
-    
     &:hover {
         color: #374151;
     }
-}
-
-.menu-header h2 {
-    flex: 1;
 }
 
 .left-group {
@@ -599,7 +552,6 @@
     color: #6b7280;
     transition: color 0.2s;
     min-width: 16px;
-    
     &:hover {
         color: #374151;
     }
@@ -613,7 +565,6 @@
     display: none;
 }
 
-/* Smooth transitions */
 .menu-content,
 .subflags-container {
     transition: all 0.2s ease-in-out;

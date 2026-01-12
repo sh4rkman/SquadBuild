@@ -7,51 +7,51 @@ export default class VerticalMenu {
         this.laneCounter = 0;
         
         // Get global add menu elements
-        this.addMenuSection = document.querySelector('.add-menu-section');
-        this.addMenuForm = document.querySelector('.add-menu-form');
-        this.addMenuBtn = document.querySelector('.add-menu-btn');
+        this.addMenuSection = document.querySelector(".add-menu-section");
+        this.addMenuForm = document.querySelector(".add-menu-form");
+        this.addMenuBtn = document.querySelector(".add-menu-btn");
         
         // Initialize all existing menus
-        const allMenus = this.menusContainer.querySelectorAll('.menu-container');
+        const allMenus = this.menusContainer.querySelectorAll(".menu-container");
         allMenus.forEach(menuContainer => { this.initializeMenu(menuContainer); });
         
         // Initialize global add menu button
-        this.addMenuBtn.addEventListener('click', () => { this.addLane(); });
+        this.addMenuBtn.addEventListener("click", () => { this.addLane(); });
     }
     
     
     initializeMenu(container) {
         //const menuContent = container.querySelector('.menu-content');
-        const menuItems = container.querySelector('.menu-items');
-        const addSection = container.querySelector('.add-section');
-        const addItemBtn = container.querySelector('.add-item-btn');
-        const headerRemoveBtn = container.querySelector('.menu-header .remove-btn');
+        const menuItems = container.querySelector(".menu-items");
+        const addSection = container.querySelector(".add-section");
+        const addItemBtn = container.querySelector(".add-item-btn");
+        const headerRemoveBtn = container.querySelector(".menu-header .remove-btn");
         //const collapseBtn = container.querySelector('.collapse-btn');
-        const menuHeader = container.querySelector('.menu-header');
+        const menuHeader = container.querySelector(".menu-header");
         
         // Collapse/Expand lane on header click (except remove button)
         if (menuHeader) {
-            menuHeader.addEventListener('click', (e) => {
+            menuHeader.addEventListener("click", (e) => {
                 // Don't collapse if clicking the remove button
-                if (e.target.closest('.remove-btn')) return;
+                if (e.target.closest(".remove-btn")) return;
                 
                 this.toggleLaneCollapse(container);
             });
         }
         
-        addItemBtn.addEventListener('click', () => {
+        addItemBtn.addEventListener("click", () => {
             this.addCluster(container, addSection, addItemBtn);
         });
         
     
         
         // Event delegation for all buttons
-        menuItems.addEventListener('click', (e) => {
+        menuItems.addEventListener("click", (e) => {
             const target = e.target;
             
             // Check if it's a remove button
-            if (target.classList.contains('remove-btn')) {
-                const subflagItem = target.closest('.subflag-item');
+            if (target.classList.contains("remove-btn")) {
+                const subflagItem = target.closest(".subflag-item");
                 if (subflagItem) {
                     this.removeFlag(target);
                 } else {
@@ -61,28 +61,28 @@ export default class VerticalMenu {
             }
             
             // Check if it's an add subflag button
-            if (target.classList.contains('add-subflag-btn') || target.closest('.add-subflag-btn')) {
-                const btn = target.classList.contains('add-subflag-btn') ? target : target.closest('.add-subflag-btn');
+            if (target.classList.contains("add-subflag-btn") || target.closest(".add-subflag-btn")) {
+                const btn = target.classList.contains("add-subflag-btn") ? target : target.closest(".add-subflag-btn");
                 this.addFlag(btn);
                 return; // Don't toggle collapse if clicking add
             }
             
             // Check if clicking on menu-item (cluster) - toggle collapse
-            const menuItem = target.closest('.menu-item');
+            const menuItem = target.closest(".menu-item");
             if (menuItem) {
-                const menuItemWrapper = menuItem.closest('.menu-item-wrapper');
+                const menuItemWrapper = menuItem.closest(".menu-item-wrapper");
                 if (menuItemWrapper) {
-                    this.toggleFlagCollapse(menuItemWrapper.querySelector('.collapse-flag-btn'));
+                    this.toggleFlagCollapse(menuItemWrapper.querySelector(".collapse-flag-btn"));
                 }
             }
         });
         
         if (headerRemoveBtn) {
-            headerRemoveBtn.addEventListener('click', () => {
+            headerRemoveBtn.addEventListener("click", () => {
                 App.layer.removeLane(container.dataset.laneId);
                 this.laneCounter--;
                 container.remove();
-                const remainingItems = document.querySelectorAll('.menu-container');
+                const remainingItems = document.querySelectorAll(".menu-container");
                 remainingItems.forEach((item, index) => {
                     item.dataset.laneId = index;
                 });
@@ -91,84 +91,84 @@ export default class VerticalMenu {
     }
     
     toggleLaneCollapse(container) {
-        const menuContent = container.querySelector('.menu-content');
-        const collapseBtn = container.querySelector('.collapse-btn');
-        const isCollapsed = container.classList.toggle('collapsed');
+        const menuContent = container.querySelector(".menu-content");
+        const collapseBtn = container.querySelector(".collapse-btn");
+        const isCollapsed = container.classList.toggle("collapsed");
         
         if (isCollapsed) {
-            menuContent.style.display = 'none';
-            collapseBtn.textContent = '▶';
+            menuContent.style.display = "none";
+            collapseBtn.textContent = "▶";
         } else {
-            menuContent.style.display = 'block';
-            collapseBtn.textContent = '▼';
+            menuContent.style.display = "block";
+            collapseBtn.textContent = "▼";
         }
     }
     
     toggleFlagCollapse(button) {
-        const menuItemWrapper = button.closest('.menu-item-wrapper');
+        const menuItemWrapper = button.closest(".menu-item-wrapper");
         if (!menuItemWrapper) return;
         
-        const subflagsContainer = menuItemWrapper.querySelector('.subflags-container');
-        const isCollapsed = menuItemWrapper.classList.toggle('flag-collapsed');
+        const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
+        const isCollapsed = menuItemWrapper.classList.toggle("flag-collapsed");
         
         if (isCollapsed) {
-            subflagsContainer.style.display = 'none';
-            button.textContent = '▶';
+            subflagsContainer.style.display = "none";
+            button.textContent = "▶";
         } else {
-            subflagsContainer.style.display = 'block';
-            button.textContent = '▼';
+            subflagsContainer.style.display = "block";
+            button.textContent = "▼";
         }
     }
 
     
     addCluster(container) {
-        const laneNumber = container.getAttribute('data-lane-id');
+        const laneNumber = container.getAttribute("data-lane-id");
         const flagNumber = App.layer.lanes[laneNumber].clusters.length;
         const itemText = `Cluster ${flagNumber + 1}`;
 
         App.layer.addCluster(laneNumber, "");
 
         if (itemText) {
-            const menuItems = container.querySelector('.menu-items');
+            const menuItems = container.querySelector(".menu-items");
             
             // Create the main menu item wrapper
-            const menuItemWrapper = document.createElement('div');
-            menuItemWrapper.className = 'menu-item-wrapper';
-            menuItemWrapper.setAttribute('data-item-id', flagNumber);
+            const menuItemWrapper = document.createElement("div");
+            menuItemWrapper.className = "menu-item-wrapper";
+            menuItemWrapper.setAttribute("data-item-id", flagNumber);
             
             // Create the flag item (main item)
-            const flagItem = document.createElement('div');
-            flagItem.className = 'menu-item';
+            const flagItem = document.createElement("div");
+            flagItem.className = "menu-item";
             
-            const leftGroup = document.createElement('div');
-            leftGroup.className = 'left-group';
+            const leftGroup = document.createElement("div");
+            leftGroup.className = "left-group";
             
             // Add collapse button for flags (only visible when there are subflags)
-            const collapseFlagBtn = document.createElement('button');
-            collapseFlagBtn.className = 'collapse-flag-btn';
-            collapseFlagBtn.textContent = '▼';
-            collapseFlagBtn.title = 'Collapse/Expand subflags';
-            collapseFlagBtn.style.visibility = 'hidden'; // Hidden until subflags are added
+            const collapseFlagBtn = document.createElement("button");
+            collapseFlagBtn.className = "collapse-flag-btn";
+            collapseFlagBtn.textContent = "▼";
+            collapseFlagBtn.title = "Collapse/Expand subflags";
+            collapseFlagBtn.style.visibility = "hidden"; // Hidden until subflags are added
             
-            const span = document.createElement('span');
-            span.className = 'item-label';
+            const span = document.createElement("span");
+            span.className = "item-label";
             span.textContent = itemText;
             
             leftGroup.appendChild(collapseFlagBtn);
             leftGroup.appendChild(span);
             
-            const buttonGroup = document.createElement('div');
-            buttonGroup.className = 'button-group';
+            const buttonGroup = document.createElement("div");
+            buttonGroup.className = "button-group";
             
-            const addSubflagBtn = document.createElement('button');
-            addSubflagBtn.className = 'add-subflag-btn';
-            addSubflagBtn.textContent = '+';
-            addSubflagBtn.title = 'Add flag';
+            const addSubflagBtn = document.createElement("button");
+            addSubflagBtn.className = "add-subflag-btn";
+            addSubflagBtn.textContent = "+";
+            addSubflagBtn.title = "Add flag";
             
-            const removeBtn = document.createElement('button');
-            removeBtn.className = 'remove-btn';
-            removeBtn.textContent = '✕';
-            removeBtn.title = 'Remove Cluster';
+            const removeBtn = document.createElement("button");
+            removeBtn.className = "remove-btn";
+            removeBtn.textContent = "✕";
+            removeBtn.title = "Remove Cluster";
             
             buttonGroup.appendChild(addSubflagBtn);
             buttonGroup.appendChild(removeBtn);
@@ -177,8 +177,8 @@ export default class VerticalMenu {
             flagItem.appendChild(buttonGroup);
             
             // Create subflags container
-            const subflagsContainer = document.createElement('div');
-            subflagsContainer.className = 'subflags-container';
+            const subflagsContainer = document.createElement("div");
+            subflagsContainer.className = "subflags-container";
             
             // Append flag and subflags container to wrapper
             menuItemWrapper.appendChild(flagItem);
@@ -190,38 +190,38 @@ export default class VerticalMenu {
     }
     
     addFlag(button) {
-        const menuItemWrapper = button.closest('.menu-item-wrapper');
+        const menuItemWrapper = button.closest(".menu-item-wrapper");
         if (!menuItemWrapper) return;
         
-        const subflagsContainer = menuItemWrapper.querySelector('.subflags-container');
-        const collapseFlagBtn = menuItemWrapper.querySelector('.collapse-flag-btn');
+        const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
+        const collapseFlagBtn = menuItemWrapper.querySelector(".collapse-flag-btn");
         const clusterNumber = menuItemWrapper.dataset.itemId;
-        const menuContainer = button.closest('.menu-container');
+        const menuContainer = button.closest(".menu-container");
         const laneNumber = menuContainer.dataset.laneId;
         
         // Count existing subflags
-        const subflagCount = subflagsContainer.querySelectorAll('.subflag-item').length;
+        const subflagCount = subflagsContainer.querySelectorAll(".subflag-item").length;
         const subflagText = `Flag ${subflagCount + 1}`;
         
         // Show collapse button when first subflag is added
-        if (subflagCount === 0) collapseFlagBtn.style.visibility = 'visible';
+        if (subflagCount === 0) collapseFlagBtn.style.visibility = "visible";
         
-        const subflagItem = document.createElement('div');
-        subflagItem.className = 'subflag-item';
-        subflagItem.setAttribute('data-subflag-id', subflagCount);
+        const subflagItem = document.createElement("div");
+        subflagItem.className = "subflag-item";
+        subflagItem.setAttribute("data-subflag-id", subflagCount);
 
         //console.debug(`Lane: ${laneNumber}, Cluster${clusterNumber}, Flag:${subflagCount}`);
         // Add flag on the map
         App.layer.lanes[laneNumber].clusters[clusterNumber].createFlag(subflagCount);
         
-        const span = document.createElement('span');
-        span.className = 'subflag-label';
+        const span = document.createElement("span");
+        span.className = "subflag-label";
         span.textContent = subflagText;
 
-        const removeBtn = document.createElement('button');
-        removeBtn.className = 'remove-btn';
-        removeBtn.textContent = '✕';
-        removeBtn.title = 'Remove Flag';
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-btn";
+        removeBtn.textContent = "✕";
+        removeBtn.title = "Remove Flag";
         
         subflagItem.appendChild(span);
         subflagItem.appendChild(removeBtn);
@@ -230,28 +230,28 @@ export default class VerticalMenu {
     }
     
     removeFlag(button) {
-        const subflagItem = button.closest('.subflag-item');
+        const subflagItem = button.closest(".subflag-item");
         if (!subflagItem) return;
         
-        const menuItemWrapper = button.closest('.menu-item-wrapper');
+        const menuItemWrapper = button.closest(".menu-item-wrapper");
         const flagNumber = subflagItem.dataset.subflagId;
         const clusterNumber = menuItemWrapper.dataset.itemId;
-        const menuContainer = button.closest('.menu-container');
+        const menuContainer = button.closest(".menu-container");
         const laneNumber = menuContainer.dataset.laneId;
         
         // Remove Flag from the map
         // console.debug(`Lane: ${laneNumber}, Cluster${clusterNumber}, Flag:${flagNumber}`);
-        App.layer.lanes[laneNumber].clusters[clusterNumber].removeFlag(flagNumber)
+        App.layer.lanes[laneNumber].clusters[clusterNumber].removeFlag(flagNumber);
 
         subflagItem.remove();
         
-        const subflagsContainer = menuItemWrapper.querySelector('.subflags-container');
-        const remainingSubflags = subflagsContainer.querySelectorAll('.subflag-item');
+        const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
+        const remainingSubflags = subflagsContainer.querySelectorAll(".subflag-item");
         
         // Hide collapse button if no subflags remain
         if (remainingSubflags.length === 0) {
-            const collapseFlagBtn = menuItemWrapper.querySelector('.collapse-flag-btn');
-            collapseFlagBtn.style.visibility = 'hidden';
+            const collapseFlagBtn = menuItemWrapper.querySelector(".collapse-flag-btn");
+            collapseFlagBtn.style.visibility = "hidden";
         }
         
         // Re-number remaining Flags
@@ -262,55 +262,55 @@ export default class VerticalMenu {
         const menuName = `Lane ${this.laneCounter + 1}`;
         const color = App.layer.createLane();
 
-        const menuContainer = document.createElement('div');
-        menuContainer.style.setProperty('--lane-color', color);
-        menuContainer.className = 'menu-container';
-        menuContainer.setAttribute('data-lane-id', this.laneCounter);
+        const menuContainer = document.createElement("div");
+        menuContainer.style.setProperty("--lane-color", color);
+        menuContainer.className = "menu-container";
+        menuContainer.setAttribute("data-lane-id", this.laneCounter);
         
-        const menuHeader = document.createElement('div');
-        menuHeader.className = 'menu-header';
+        const menuHeader = document.createElement("div");
+        menuHeader.className = "menu-header";
         
         // Add collapse button for lane
-        const collapseBtn = document.createElement('button');
-        collapseBtn.className = 'collapse-btn';
-        collapseBtn.textContent = '▼';
-        collapseBtn.title = 'Collapse/Expand lane';
+        const collapseBtn = document.createElement("button");
+        collapseBtn.className = "collapse-btn";
+        collapseBtn.textContent = "▼";
+        collapseBtn.title = "Collapse/Expand lane";
         
-        const title = document.createElement('h2');
+        const title = document.createElement("h2");
         title.textContent = menuName;
         
-        const removeBtn = document.createElement('button');
-        removeBtn.className = 'remove-btn';
-        removeBtn.textContent = '✕';
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-btn";
+        removeBtn.textContent = "✕";
         
         menuHeader.appendChild(collapseBtn);
         menuHeader.appendChild(title);
         menuHeader.appendChild(removeBtn);
         
-        const menuContent = document.createElement('div');
-        menuContent.className = 'menu-content';
+        const menuContent = document.createElement("div");
+        menuContent.className = "menu-content";
         
-        const menuItems = document.createElement('div');
-        menuItems.className = 'menu-items';
-        
-       
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.className = 'new-item-input';
-        input.placeholder = 'New item...';
-        
-        const addItemConfirmBtn = document.createElement('button');
-        addItemConfirmBtn.className = 'add-item-confirm-btn';
-        addItemConfirmBtn.textContent = 'Add';
-        
-        const cancelBtnNew = document.createElement('button');
-        cancelBtnNew.className = 'cancel-btn';
-        cancelBtnNew.textContent = '✕';
+        const menuItems = document.createElement("div");
+        menuItems.className = "menu-items";
         
        
-        const addItemBtnNew = document.createElement('button');
-        addItemBtnNew.className = 'add-item-btn';
-        addItemBtnNew.innerHTML = '<span>+</span><span>Add Cluster</span>';
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "new-item-input";
+        input.placeholder = "New item...";
+        
+        const addItemConfirmBtn = document.createElement("button");
+        addItemConfirmBtn.className = "add-item-confirm-btn";
+        addItemConfirmBtn.textContent = "Add";
+        
+        const cancelBtnNew = document.createElement("button");
+        cancelBtnNew.className = "cancel-btn";
+        cancelBtnNew.textContent = "✕";
+        
+       
+        const addItemBtnNew = document.createElement("button");
+        addItemBtnNew.className = "add-item-btn";
+        addItemBtnNew.innerHTML = "<span>+</span><span>Add Cluster</span>";
         
         menuContent.appendChild(menuItems);
         menuContent.appendChild(addItemBtnNew);
@@ -322,15 +322,15 @@ export default class VerticalMenu {
         
         this.initializeMenu(menuContainer);
         this.laneCounter++;
-        return menuContainer
+        return menuContainer;
     }
     
     removeCluster(button) {
-        const menuItemWrapper = button.closest('.menu-item-wrapper');
+        const menuItemWrapper = button.closest(".menu-item-wrapper");
         if (!menuItemWrapper) return;
 
         const clusterNumber = menuItemWrapper.dataset.itemId;
-        const menuContainer = button.closest('.menu-container');
+        const menuContainer = button.closest(".menu-container");
         const laneNumber = menuContainer.dataset.laneId;
 
         App.layer.removeCluster(laneNumber, clusterNumber);
@@ -338,32 +338,24 @@ export default class VerticalMenu {
         menuItemWrapper.remove();
 
         // Re-number the remaining Clusters
-        const remainingItems = menuContainer.querySelectorAll('.menu-item-wrapper');
+        const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
         remainingItems.forEach((item, index) => { 
             item.dataset.itemId = index;
-            const label = item.querySelector('.item-label');
+            const label = item.querySelector(".item-label");
             label.textContent = `Cluster ${index + 1}`;
         });
     }
 
 
     setNameFlagFromDOM(laneId, clusterId, flagId, name){
-
-        console.log(name)
-        
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
         if (!menuContainer) return;
-        
         const menuItemWrapper = menuContainer.querySelector(`[data-item-id="${clusterId}"]`);
         if (!menuItemWrapper) return;
-        
         const subflagItem = menuItemWrapper.querySelector(`[data-subflag-id="${flagId}"]`);
         if (!subflagItem) return;
-        
-        const label = subflagItem.querySelector('.subflag-label');
-        if (label) {
-            label.textContent = name;
-        }
+        const label = subflagItem.querySelector(".subflag-label");
+        if (label) label.textContent = name;
     }
 
 
@@ -378,10 +370,10 @@ export default class VerticalMenu {
         menuItemWrapper.remove();
         
         // Re-number the remaining clusters
-        const remainingItems = menuContainer.querySelectorAll('.menu-item-wrapper');
+        const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
         remainingItems.forEach((item, index) => {
             item.dataset.itemId = index;
-            const label = item.querySelector('.item-label');
+            const label = item.querySelector(".item-label");
             label.textContent = `Cluster ${index + 1}`;
         });
     }
@@ -398,13 +390,13 @@ export default class VerticalMenu {
         const subflagItem = menuItemWrapper.querySelector(`[data-subflag-id="${flagId}"]`);
         if (!subflagItem) return;
         
-        const subflagsContainer = menuItemWrapper.querySelector('.subflags-container');
-        const remainingSubflags = subflagsContainer.querySelectorAll('.subflag-item');
+        const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
+        const remainingSubflags = subflagsContainer.querySelectorAll(".subflag-item");
         
         // Hide collapse button if no subflags remain
         if (remainingSubflags.length === 0) {
-            const collapseFlagBtn = menuItemWrapper.querySelector('.collapse-flag-btn');
-            collapseFlagBtn.style.visibility = 'hidden';
+            const collapseFlagBtn = menuItemWrapper.querySelector(".collapse-flag-btn");
+            collapseFlagBtn.style.visibility = "hidden";
         }
         
         // Re-number remaining flags
@@ -420,7 +412,7 @@ export default class VerticalMenu {
         }
 
         // Clear DOM
-        this.menusContainer.innerHTML = '';
+        this.menusContainer.innerHTML = "";
 
         // Reset counters
         this.laneCounter = 0;

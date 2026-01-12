@@ -4,15 +4,6 @@
 $flag-opacity: 0.8;
 $flag-circle-opacity: 0.2;
 
-// // Mixins for repeated styles
-// @mixin flag-color($bg-color, $outline-color) {
-//     background-color: rgba($bg-color, $flag-opacity); 
-//     &.circleFlag {
-//         outline: solid $outline-color 3px;
-//         background-color: rgba($bg-color, $flag-circle-opacity);
-//     }
-// }
-
 .objText {
     @include variables.light-text-outline;
     font-size: var(--font-size-objtext);
@@ -20,10 +11,6 @@ $flag-circle-opacity: 0.2;
     letter-spacing: 0.02em;
     align-content: center;
     display: grid;
-    // &.main {
-    //     //text-transform: uppercase;
-    //     //border: solid red 1px;
-    // }
 }
 
 #map_ui #map .leaflet-pane .leaflet-marker-pane .flag {
@@ -31,69 +18,27 @@ $flag-circle-opacity: 0.2;
     background-color: rgba(255, 255, 255, 1);
     font-size: 0.9em;
     border: solid rgba(0, 0, 0, 0.5) 1px;
-    //box-shadow: 0 8px 12px rgba(0, 0, 0, 0.75);
     transition: opacity 0.25s ease-in-out;
     font-family: variables.$mainFont, Verdana, Geneva, Tahoma, sans-serif;
     border-radius: 2px;
     cursor: inherit;
     align-content: center;
     display: grid;
-    width: 38px!important;
-    height: 18px!important;
+    width: 38px !important;
+    height: 18px !important;
     &.circleFlag {
         border-radius: 15px;
-        margin-left: -15px!important;
-        margin-top: -15px!important;
-        width: 30px!important;
-        height: 30px!important;
+        margin-left: -15px !important;
+        margin-top: -15px !important;
+        width: 30px !important;
+        height: 30px !important;
         align-content: center;
         display: grid;
         letter-spacing: 0;
-        // &.circleFlagSmall {
-        //     font-size: 0.9em;
-        //     margin-left: -10px!important;
-        //     margin-top: -10px!important;
-        //     width: 20px!important;
-        //     height: 20px!important;
-        //     background-color: rgba(255, 255, 255, 0.4)!important;
-        // }
     }
     &:active {
         cursor: inherit;
     }
-    // &.flag2 { @include flag-color(rgb(0, 255, 0), rgb(68, 255, 68)); }
-    // &.flag3 { @include flag-color(rgb(0, 0, 255), rgb(0, 0, 255)); }
-    // &.flag4 { @include flag-color(rgb(255, 255, 0), rgb(255, 255, 0)); }
-    // &.flag5 { @include flag-color(rgb(43, 255, 255), rgb(43, 255, 255)); }
-    // &.flag6 { @include flag-color(rgb(200, 48, 102), rgb(200, 48, 102)); }
-    // &.flag7 { @include flag-color(rgb(255, 105, 0), rgb(255, 105, 0)); }
-    // &.selected {
-    //     font-size: 1.3em;
-    //     background-color: rgba(0, 128, 0, 0.9);
-    //     overflow: hidden;
-    //     display: block;
-    //     &::before {
-    //         content: "✔";
-    //         color: rgb(255, 255, 255);
-    //         position: relative;
-    //         font-size: 2em;
-    //         top: 0.2em;
-    //         right: 0.2em;
-    //         line-height: 0%;
-    //     }
-    //     &.circleFlag {
-    //         display: grid;
-    //         &::before {
-    //             content: "";
-    //         }
-    //         &.main {
-    //             background-color: rgba(0, 128, 0, 1);
-    //         }
-    //         &:hover {
-    //             box-shadow: 0 2px 12px rgba(0, 0, 0, 1);
-    //         }
-    //     }
-    // }
     &.main {
         overflow: hidden;
         background-size: contain;
@@ -102,16 +47,9 @@ $flag-circle-opacity: 0.2;
         border: none;
         outline: 2px rgb(58, 58, 58) solid;
         &.circleFlag {
-            background-size: cover; 
+            background-size: cover;
         }
     }
-    // &.main.selectable {
-    //         background-color: rgb(197, 0, 0);
-    //         outline: 3px rgb(143, 0, 0) solid!important;
-    //     &:focus {
-    //         outline: 3px rgb(143, 0, 0) solid!important;
-    //     }
-    // }
     &.main.unselectable {
         background-color: rgba(255, 255, 255, 0.6);
         outline: solid 3px rgb(104, 104, 104);
@@ -120,38 +58,10 @@ $flag-circle-opacity: 0.2;
             outline: solid 3px rgb(104, 104, 104);
         }
     }
-    // &.main.selected {
-    //     background-color: rgba(0, 128, 0, 0.9);
-    //     outline: 3px rgb(0, 90, 0) solid !important; 
-    //     &::before {
-    //         content: "";
-    //     }
-    // }
-    // &.selected, &.next, &.main {
-    //     cursor: pointer;
-    //     pointer-events: all;
-    //     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.7);
-    //     &:hover {
-    //         outline-width: 3px;
-    //         box-shadow: 0 2px 12px rgba(0, 0, 0, 1);
-    //     }
-    // }
-    // &.next {
-    //     background-color: rgba(197, 0, 0);
-    //     &.circleFlag {
-    //         background-color: rgba(197, 0, 0);
-    //         outline-color: rgb(143, 0, 0);
-    //         outline-width: 3px;
-    //         letter-spacing: 0;
-    //     }
-    // }
 }
 
-
-
-
-
-#flagInformation, #mainInformation {
+#flagInformation,
+#mainInformation {
     padding: 0 1em;
     max-width: 300px;
     text-align: center;
@@ -161,19 +71,19 @@ $flag-circle-opacity: 0.2;
     .formGroup {
         margin-bottom: 15px;
     }
-
     label {
         display: block;
         margin-bottom: 8px;
-        color: #ffffff;
+        color: #fff;
         font-size: 12px;
         text-align: center;
     }
-
-    select, input[type="number"], input[type="text"] {
+    select,
+    input[type="number"],
+    input[type="text"] {
         color: #111;
         width: 50%;
-        padding: 10px 10px;
+        padding: 10px;
         border: 2px solid #e0e0e0;
         border-radius: 8px;
         font-size: 14px;
@@ -181,23 +91,16 @@ $flag-circle-opacity: 0.2;
         background: white;
         text-transform: none;
     }
-
     input[type="text"] {
         width: 90%;
     }
-
-    select:focus, input[type="number"]:focus {
+    select:focus,
+    input[type="number"]:focus {
         color: black;
         outline: none;
         border-color: #667eea;
     }
-
-
-
     select {
         cursor: pointer;
     }
 }
-
-
-        

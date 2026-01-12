@@ -1,5 +1,3 @@
-import { animateCSS } from "./animations.js";
-
 /**
  * Centralized settings management for SquadCalc.
  * Handles loading, saving, and UI binding for all user preferences.
@@ -184,10 +182,6 @@ export default class SquadSettings {
                         $("#hideLowRespawnSettings").prop("disabled", false);
                         $("#disableSoundsSettings").prop("disabled", false);
                         $("#defaultFactionsSettings").prop("disabled", false);
-                        if (this.app.minimap.layer) {
-                            this.app.minimap.layer.factions = new SquadFactions(this.app.minimap.layer);
-                            $("#factionsTab").show();
-                        }
                     }
                 }
             },
@@ -598,7 +592,6 @@ export default class SquadSettings {
             const checkbox = $(this).closest("tr").find("input[type='checkbox']");
             if (checkbox.prop("disabled")) return;
             checkbox.prop("checked", !checkbox.prop("checked")).trigger("change");
-            animateCSS($(this).closest("td"), "headShake");
         });
     }
 
