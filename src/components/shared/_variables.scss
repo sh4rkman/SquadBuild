@@ -31,8 +31,7 @@ button,
 input,
 select,
 textarea,
-caption,
-.pure-g [class*="pure-u"] {
+caption {
     color: $mainTxtColor;
     font-family: $mainFont, Times, "Times New Roman", serif;
     letter-spacing: 0.1em;

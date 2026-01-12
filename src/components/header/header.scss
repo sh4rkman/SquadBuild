@@ -17,32 +17,6 @@ header {
     &.ui {
         position: fixed;
     }
-    .weaponSelector {
-        z-index: 4;
-        padding-top: 1em;
-        pointer-events: none;
-        .select2-results__options {
-            font-weight: 600;
-            line-height: 0.9em;
-            font-size: 0.85em;
-        }
-        #weaponSelector {
-            .select2-results__options {
-                max-height: 350px; 
-            }
-        } 
-        .select2-results__group {
-            color: rgba(255, 255, 255, .7);
-            padding-top: 10px;
-            font-weight: 900;
-            text-align: left;
-            padding-left: 15px;
-            font-size: 1.1em;
-        }
-        #ammoSelector {
-            padding-top: 1em;
-        }
-    }
     .mapSelector {
         padding-top: 1em;
         z-index: 5;
