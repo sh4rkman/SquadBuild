@@ -13,7 +13,7 @@ $flag-circle-opacity: 0.2;
     display: grid;
 }
 
-#map_ui #map .leaflet-pane .leaflet-marker-pane .flag {
+main #map .leaflet-pane .leaflet-marker-pane .flag {
     @include variables.light-text-outline;
     background-color: rgba(255, 255, 255, 1);
     font-size: 0.9em;

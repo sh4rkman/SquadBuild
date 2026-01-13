@@ -1,4 +1,5 @@
 import { App } from "../app.js";
+import i18next from "i18next";
 
 export default class VerticalMenu {
     constructor(menusContainer) {
@@ -135,7 +136,7 @@ export default class VerticalMenu {
     addCluster(container) {
         const laneNumber = container.getAttribute("data-lane-id");
         const flagNumber = App.layer.lanes[laneNumber].clusters.length;
-        const itemText = `Cluster ${flagNumber + 1}`;
+        const itemText = `${i18next.t("menu.cluster")} ${flagNumber + 1}`;
 
         App.layer.addCluster(laneNumber, "");
 
@@ -212,7 +213,7 @@ export default class VerticalMenu {
         
         // Count existing subflags
         const subflagCount = subflagsContainer.querySelectorAll(".subflag-item").length;
-        const subflagText = `Flag ${subflagCount + 1}`;
+        const subflagText = `${i18next.t("menu.flag")} ${subflagCount + 1}`;
         
         // Show collapse button when first subflag is added
         if (subflagCount === 0) collapseFlagBtn.style.visibility = "visible";
@@ -270,7 +271,7 @@ export default class VerticalMenu {
     }
     
     addLane() {
-        const menuName = `Lane ${this.laneCounter + 1}`;
+        const menuName = `${i18next.t("menu.lane")} ${this.laneCounter + 1}`;
         const color = App.layer.createLane();
 
         const menuContainer = document.createElement("div");
@@ -321,7 +322,7 @@ export default class VerticalMenu {
        
         const addItemBtnNew = document.createElement("button");
         addItemBtnNew.className = "add-item-btn";
-        addItemBtnNew.innerHTML = "<span>+</span><span>Add Cluster</span>";
+        addItemBtnNew.innerHTML = `<span>+</span><span>${i18next.t("menu.add")} ${i18next.t("menu.cluster")}</span>`;
         
         menuContent.appendChild(menuItems);
         menuContent.appendChild(addItemBtnNew);
@@ -353,7 +354,7 @@ export default class VerticalMenu {
         remainingItems.forEach((item, index) => { 
             item.dataset.itemId = index;
             const label = item.querySelector(".item-label");
-            label.textContent = `Cluster ${index + 1}`;
+            label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
         });
     }
 
@@ -385,7 +386,7 @@ export default class VerticalMenu {
         remainingItems.forEach((item, index) => {
             item.dataset.itemId = index;
             const label = item.querySelector(".item-label");
-            label.textContent = `Cluster ${index + 1}`;
+            label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
         });
     }
 

@@ -1,7 +1,6 @@
 import { MAPS, initMapsProperties } from "./data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
-import { loadLanguage } from "./localization.js";
-import { checkApiHealth } from "./squadCalcAPI.js";
+import { loadLanguage } from "./i18n/i18n.js";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
@@ -22,7 +21,6 @@ export default class SquadCalc {
     constructor(options) {
         this.supportedLanguages = options.supportedLanguages;
         this.MAPSIZE = options.mapSize;
-        this.gravity = options.gravity;
         this.debug = options.debug;
         this.userSettings = new SquadSettings(this);
         this.activeWeapon = "";
@@ -35,14 +33,14 @@ export default class SquadCalc {
     }
 
     init() {
-        loadLanguage(this.supportedLanguages);
+
         initMapsProperties();
         this.userSettings.init();
         this.loadMapSelector();
         this.loadMinimap();
         this.loadUI();
         this.loadTheme();
-        //checkApiHealth();
+        loadLanguage(this.supportedLanguages);
         this.layer = new SquadCustomLayer(this.minimap);
         this.loadMapStateFromURL();
         console.log(`SquadLayerCreator v${this.version} Loaded!`);
@@ -253,10 +251,8 @@ export default class SquadCalc {
             toast.classList = [type];
             toast.style.animation = "open 0.3s cubic-bezier(.47,.02,.44,2) forwards";
         
-            toast.querySelector("h4").setAttribute("data-i18n", `tooltips:${title}`);
-            toast.querySelector("h4").innerHTML = i18next.t(`tooltips:${title}`);
-            toast.querySelector("p").setAttribute("data-i18n", `tooltips:${text}`);
-            toast.querySelector("p").innerHTML = i18next.t(`tooltips:${text}`);
+            toast.querySelector("h4").innerHTML = i18next.t(`toast.${title}`);
+            toast.querySelector("p").innerHTML = i18next.t(`toast.${text}`);
         
             // Start a new countdown
             countdown = setTimeout(() => {
@@ -378,7 +374,7 @@ export default class SquadCalc {
             return;
         }
 
-        $("#map_ui").addClass("hidden");
+        $("main").addClass("hidden");
         $("#classic_ui").removeClass("hidden");
         $("header").removeClass("ui");
         //$(".btn-delete").hide();
@@ -412,7 +408,7 @@ export default class SquadCalc {
 
     loadMapUIMode(){
         $("#classic_ui").addClass("hidden");
-        $("#map_ui").removeClass("hidden");
+        $("main").removeClass("hidden");
         $("header").addClass("ui");
 
         const LEGACYICONSVG = $("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'><path d='M32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l576 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32zm0 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l576 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 416zM7 167c-9.4 9.4-9.4 24.6 0 33.9l55 55L7 311c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l55-55 55 55c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-55-55 55-55c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-55 55L41 167c-9.4-9.4-24.6-9.4-33.9 0zM265 167c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l55 55-55 55c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l55-55 55 55c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-55-55 55-55c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-55 55-55-55zM455 167c-9.4 9.4-9.4 24.6 0 33.9l55 55-55 55c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l55-55 55 55c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-55-55 55-55c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-55 55-55-55c-9.4-9.4-24.6-9.4-33.9 0z'/></svg>");

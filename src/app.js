@@ -37,7 +37,6 @@ var options = {
         ["fr", "FR"],
         ["de", "DE"]
     ],
-    gravity: 9.78,
     mapSize: 256,
     debug: false,
 };

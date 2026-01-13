@@ -1,6 +1,6 @@
 import i18next from "i18next";
-import HttpApi from "i18next-http-backend";
-import { App } from "../app.js";
+import enCommon from "./locales/en/common.json";
+import enMaps from "./locales/en/maps.json";
 
 /**
  * Update every label with the correct localization text
@@ -8,27 +8,28 @@ import { App } from "../app.js";
 export function loadLanguage(LANGUAGES) {
     const LANG_SELECTOR = $(".dropbtn4");
 
-    i18next.use(HttpApi).init({
-        fallbackLng: false,
+    i18next.init({
+        fallbackLng: "en",
         ns: [
-            "tooltips",
             "settings",
             "maps",
-            "weapons",
             "common",
-            "factions",
-            "units",
-            "vehicles",
         ],
+        resources: {
+            en: {
+                common: enCommon,
+                maps: enMaps,
+            }
+        },
+        interpolation: {
+            escapeValue: false,
+        },
+        defaultNS: "common",
         debug: false,
-        backend: {
-            loadPath: "./locales/{{lng}}/{{ns}}.json",
-        }
     }, function(err) {
         if (err) return console.error(err);
         getLanguage(LANGUAGES);
     });
-
 
     LANG_SELECTOR.select2({
         dropdownCssClass: "dropbtn4",
@@ -36,11 +37,9 @@ export function loadLanguage(LANGUAGES) {
         minimumResultsForSearch: -1,
     });
 
-    LANGUAGES.forEach(function(lng) {
-        LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`);
-    });
+    LANGUAGES.forEach(function(lng) { LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`); });
 
-    $(document).on("change", ".dropbtn4", function() { 
+    $(document).on("change", ".dropbtn4", function() {
         i18next.changeLanguage(this.value, updateContent);
         localStorage.setItem("settings-language", this.value);
         $("html").attr("lang", this.value);
@@ -68,12 +67,14 @@ function getLanguage(LANGUAGES){
     }
 
     $(".dropbtn4").val(language).trigger("change");
+    updateContent()
 }
 
 /**
  * Update every label with the correct localization text
  */
 function updateContent() {
+
     document.querySelectorAll("[data-i18n], [data-i18n-placeholder], [data-i18n-title], [data-i18n-content], [data-i18n-label], [data-i18n-aria-label], [data-i18n-alt]").forEach(element => {
         if (element.hasAttribute("data-i18n")) {
             const rawKey = element.getAttribute("data-i18n");
@@ -81,7 +82,6 @@ function updateContent() {
             const key = rest.join(":"); // in case ":" appears in the key
             element.textContent = i18next.t(key, { ns: namespace });
         }
-    
         Array.from(element.attributes).forEach(attribute => {
             if (attribute.name.startsWith("data-i18n-")) {
                 const rawKey = attribute.value;
@@ -93,9 +93,7 @@ function updateContent() {
             }
         });
     });
-
-    if (App.minimap.layer) App.minimap.layer.polyline.updateMeasurements();
-   
+  
     $(".dropbtn").select2("destroy").select2({
         dropdownCssClass: "dropbtn",
         dropdownParent: $("#mapSelector"),

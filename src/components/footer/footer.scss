@@ -225,20 +225,7 @@ $toastDistanceFromBottom: 40px;
     }
 }
 
-#timer {
-    width: 0%;
-    height: 4px;
-    background: var(--primary);
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    border-top-right-radius: 5px;
-    box-shadow: 0 0 8px var(--primary);
-}
 
-.timer-animation {
-    animation: countdown 5s linear forwards;
-}
 
 @keyframes countdown {
     from {
@@ -337,12 +324,12 @@ $toastDistanceFromBottom: 40px;
     transform: translate(-50%, calc(-50% - 4px));
 }
 
-main button {
-    padding: 0.6em 1.5em;
-    font-size: 18px;
-    border-radius: 5px;
-    cursor: pointer;
-}
+// main button {
+//     padding: 0.6em 1.5em;
+//     font-size: 18px;
+//     border-radius: 5px;
+//     cursor: pointer;
+// }
 
 #successBtn { 
     border: 1px solid #2DD743; 
