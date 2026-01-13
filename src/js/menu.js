@@ -2,6 +2,7 @@ import { App } from "../app.js";
 import i18next from "i18next";
 
 export default class VerticalMenu {
+
     constructor(menusContainer) {
         this.menusContainer = menusContainer;
         this.itemIdCounter = 0;
@@ -22,12 +23,21 @@ export default class VerticalMenu {
         // Collapse button
         const toolBar = document.getElementById("toolBar");
         const toggleBtn = document.getElementById("toggleMenu");
+        const mapWrapper = document.getElementById("mapWrapper");
 
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");
             toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
             toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
         });
+
+        mapWrapper.addEventListener("click", (e) => {
+            if (e.target.closest(".mapSelector")) return;
+            toolBar.classList.toggle("collapsed");
+            toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
+            toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
+        });
+
     }
     
     
@@ -40,13 +50,11 @@ export default class VerticalMenu {
         //const collapseBtn = container.querySelector('.collapse-btn');
         const menuHeader = container.querySelector(".menu-header");
         
-
         // Collapse/Expand lane on header click (except remove button)
         if (menuHeader) {
             menuHeader.addEventListener("click", (e) => {
                 // Don't collapse if clicking the remove button
                 if (e.target.closest(".remove-btn")) return;
-                
                 this.toggleLaneCollapse(container);
             });
         }
@@ -213,7 +221,7 @@ export default class VerticalMenu {
         
         // Count existing subflags
         const subflagCount = subflagsContainer.querySelectorAll(".subflag-item").length;
-        const subflagText = `${i18next.t("menu.flag")} ${subflagCount + 1}`;
+        const subflagText = `${i18next.t("flag")} ${subflagCount + 1}`;
         
         // Show collapse button when first subflag is added
         if (subflagCount === 0) collapseFlagBtn.style.visibility = "visible";

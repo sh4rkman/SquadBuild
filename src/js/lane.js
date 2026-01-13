@@ -2,7 +2,6 @@ import { Polyline } from "leaflet";
 import { Cluster } from "./cluster.js";
 
 const COLORS = [
-    //"#ffffff", // white
     "#ff5252", // red
     "#4caf50", // green
     "#2196f3", // blue
@@ -31,6 +30,8 @@ export default class Lane {
                 scaling: this.map.mapToGameScale,
             }
         }).addTo(this.map.layerGroup);
+
+        this.updatePath();
     }
 
     addCluster(itemText) {
@@ -47,18 +48,7 @@ export default class Lane {
             lng: startLatLng.lng + (endLatLng.lng - startLatLng.lng) * t
         };
 
-        this.clusters.push(
-            new Cluster(
-                this.map,
-                this,
-                center,
-                false,
-                itemText,
-                this.clusters.length,
-                this.color
-            )
-        );
-
+        this.clusters.push(new Cluster(this.map, this, center, false, itemText, this.clusters.length, this.color));
         this.updatePath();
     }
 
@@ -77,17 +67,12 @@ export default class Lane {
 
 
     updatePath() {
-        // If no cluster, hide polyline
-        if (this.clusters.length === 0) {
-            if (this.map.hasLayer(this.polyline)) this.map.removeLayer(this.polyline);
-            return;
-        }
-
         // Make sure the polyline is added if cluster exist
         if (!this.map.hasLayer(this.polyline)) this.polyline.addTo(this.map.layerGroup);
 
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];
+        console.log(path)
         this.polyline.setLatLngs(path);
     }
 

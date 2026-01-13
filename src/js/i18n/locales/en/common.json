@@ -5,6 +5,7 @@
     "desc": "A Complete Mortar Calculator and map lane finder for SQUAD !",
     "dropTxt": "DROP A SAVE FILE HERE",
     "dropSubTxt": "current map will be erased",
+    "flag": "Flag",
     "menu" : {
         "buttons": {
             "download": "DOWNLOAD",
@@ -13,7 +14,6 @@
         },
         "lane": "Lane",
         "cluster": "Cluster",
-        "flag": "Flag",
         "add": "Add",
         "addLane": "$t(menu.add) $t(menu.lane)"
     },
@@ -27,16 +27,11 @@
         "connectedTo": "Connected !",
         "error": "Error!",
         "apiError": "API isn't connected..",
-        "apiError_layers": "Can't fetch layers from API",
-        "deleteTargets": "Delete every targets and markers",
-        "save": "Save",
         "copied": "Added to clipboard 📋",
-        "shareSession": "Click here to copy link to clipboard and share it with your friends !",
         "fileNotSupported": "File not supported",
         "mapSaved": "Map saved to file",
         "dragToImport": "You can drag&drop this file later to load it",
         "importSuccess": "Map imported successfully",
-        "download": "Save the map to file",
-        "clickToCopy": "Click to copy `CreateSquad` command"
+        "download": "Save the map to file"
     }
 }

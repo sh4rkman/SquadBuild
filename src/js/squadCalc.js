@@ -221,7 +221,7 @@ export default class SquadCalc {
         });
 
         $("#save").on("click", () => {
-            this.saveMapStateToBrowser();
+            this.saveMapStatetoURL();
         });
 
 
@@ -238,8 +238,10 @@ export default class SquadCalc {
             clearTimeout(countdown);
         };
         
-        this.openToast = (type, title, text) => {
+        this.openToast = (type, title, text = "") => {
             const toast = document.querySelector("#toast");
+            let i18nText;
+
             clearTimeout(countdown);
         
             // Reset timer animation by forcing reflow
@@ -250,9 +252,12 @@ export default class SquadCalc {
         
             toast.classList = [type];
             toast.style.animation = "open 0.3s cubic-bezier(.47,.02,.44,2) forwards";
+
+            if (text === "" || text === null) i18nText = "";
+            else i18nText = `toast.${text}`;
         
             toast.querySelector("h4").innerHTML = i18next.t(`toast.${title}`);
-            toast.querySelector("p").innerHTML = i18next.t(`toast.${text}`);
+            toast.querySelector("p").innerHTML = i18next.t(i18nText);
         
             // Start a new countdown
             countdown = setTimeout(() => {
@@ -585,18 +590,50 @@ export default class SquadCalc {
         this.openToast("success", "mapSaved", "dragToImport");
     }
 
-    saveMapStateToBrowser() {
-        const data = this.getAppState();
-        let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
 
-        // Create URL with compressed data as parameter
+    saveMapStatetoURL() {
+        const data = this.getAppState();
+        const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
+
         const url = new URL(window.location.origin + window.location.pathname);
         url.searchParams.set("data", compressed);
-        
-        // Copy to clipboard
-        navigator.clipboard.writeText(url.toString());
-        this.openToast("success", "linkCopied", "");
+        const text = url.toString();
+
+        // Modern API
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    this.openToast("success", "copied", "");
+                })
+                .catch(() => {
+                    this.fallbackCopy(text);
+                });
+        } else {
+            this.fallbackCopy(text);
+        }
     }
+
+
+    fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            this.openToast("success", "copied", "");
+        } catch {
+            this.openToast("error", "copyFailed", "");
+        }
+
+        document.body.removeChild(textarea);
+    }
+
 
     loadMapStateFromURL() {
         const urlParams = new URLSearchParams(window.location.search);

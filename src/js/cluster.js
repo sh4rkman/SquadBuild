@@ -2,6 +2,7 @@ import { DivIcon, Marker } from "leaflet";
 import { App } from "../app.js";
 import { Flag } from "./flag.js";
 import { ProtectionZone } from "./protectionzone.js";
+import i18next from "i18next";
 
 export class Cluster {
 
@@ -42,16 +43,10 @@ export class Cluster {
 
 
     createFlag(id) {
-        // Random angle between 0 and 360 degrees
-        const angle = Math.random() * 360;
-        
-        // Random distance between 5 and 15 units (adjust to your needs)
-        const distance = 5 + Math.random() * 10;
-        
-        // Convert angle to radians
+        const angle = Math.random() * 360; // Random angle between 0 and 360 degrees
+        const distance = 5 + Math.random() * 10; // Random distance between 5 and 15 units
         const angleRad = angle * (Math.PI / 180);
         
-        // Calculate offset
         const latOffset = distance * Math.cos(angleRad);
         const lngOffset = distance * Math.sin(angleRad);
         
@@ -60,7 +55,7 @@ export class Cluster {
             lng: this.latlng.lng + lngOffset
         };
         
-        this.flags.push(new Flag(this.map, this, flagLatLng, `Flag ${id+1}`, id, this.color));
+        this.flags.push(new Flag(this.map, this, flagLatLng, `${i18next.t("flag")} ${id+1}`, id, this.color));
     }
 
     removeFlag(id) {
@@ -157,9 +152,8 @@ export class Cluster {
         const SIZEINPUTX = document.getElementById("protectionSizeX");
         const SIZEINPUTY = document.getElementById("protectionSizeY");
         const NODEPLOYINPUT = document.getElementById("noDeployRadius");
-
-        
         const HANDLE = DIALOG.querySelector(".dialogTitle");
+
         let isDragging = false;
         let offsetX, offsetY;
         this.dialogIsOpen = true;

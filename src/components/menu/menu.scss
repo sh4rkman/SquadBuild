@@ -22,15 +22,17 @@
     &.collapsed {
         width: 45px;
         #mapWrapper {
-            .mapSelector {
-            display: none;
-            }
-        }
-        #mapWrapper {
             display: flex;
             align-items: center;
             justify-content: center;
             height: 35px;
+            &:hover {
+                cursor: pointer;
+                background-color: #5e5e5e;
+            }
+            .mapSelector {
+                display: none;
+            }
             svg{
                 fill: white;
                 display: block;
@@ -54,9 +56,6 @@
         }
         .select2-container {
             pointer-events: none;
-        }
-        .mapSelector {
-            opacity: 0;
         }
         #menusContainer, .add-menu-section {
             display: none;
@@ -91,6 +90,9 @@
             &:hover {
                 background-color: firebrick;
             }
+        }
+        &#load {
+            display:none;
         }
         &#save {
             background-color: rgb(6, 107, 28);

@@ -67,7 +67,7 @@ function getLanguage(LANGUAGES){
     }
 
     $(".dropbtn4").val(language).trigger("change");
-    updateContent()
+    updateContent();
 }
 
 /**
