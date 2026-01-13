@@ -28,13 +28,6 @@ export default class SquadCalc {
         this.activeWeapon = "";
         this.hasMouse = matchMedia("(pointer:fine)").matches;
         this.MAP_SELECTOR = $(".dropbtn");
-        this.WEAPON_SELECTOR = $(".dropbtn2");
-        this.SHELL_SELECTOR = $(".dropbtn3");
-        this.LAYER_SELECTOR = $(".dropbtn5");
-        this.FACTION1_SELECTOR = $(".dropbtn8");
-        this.FACTION2_SELECTOR = $(".dropbtn10");
-        this.UNIT1_SELECTOR = $(".dropbtn9");
-        this.UNIT2_SELECTOR = $(".dropbtn11");
         this.session = false;
         this.version = packageInfo.version;
         const menusContainer = document.getElementById("menusContainer");
@@ -49,7 +42,7 @@ export default class SquadCalc {
         this.loadMinimap();
         this.loadUI();
         this.loadTheme();
-        checkApiHealth();
+        //checkApiHealth();
         this.layer = new SquadCustomLayer(this.minimap);
         this.loadMapStateFromURL();
         console.log(`SquadLayerCreator v${this.version} Loaded!`);
@@ -606,7 +599,7 @@ export default class SquadCalc {
         
         // Copy to clipboard
         navigator.clipboard.writeText(url.toString());
-        this.openToast("success", "Map saved to clipboard", "");
+        this.openToast("success", "linkCopied", "");
     }
 
     loadMapStateFromURL() {

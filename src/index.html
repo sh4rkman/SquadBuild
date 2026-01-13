@@ -28,19 +28,17 @@
             <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Oswald:wght@700&family=Roboto:wght@600&display=swap" rel="stylesheet">
 
             <!-- FUCK IE / REGISTER SW -->
-            <script>
-                if (navigator.appName.indexOf("Internet Explorer") != -1 || navigator.userAgent.match(/Trident.*rv[ :]*11\./)) {
-                    window.location = "https://choosebrowser.com/";
-                }
+            <script type="module">
+                if (!window.fetch || !('Promise' in window)) window.location.href = "https://choosebrowser.com/";
 
                 if ("serviceWorker" in navigator) {
                     try {
-                        navigator.serviceWorker.register("sw.js");
+                        const registrations = await navigator.serviceWorker.getRegistrations();
+                        for (const registration of registrations) await registration.unregister();
                     } catch (error) {
-                        console.error(`Registration failed with ${error}`);
+                        console.error(`Unregistration failed with ${error}`);
                     }
                 }
-                
             </script>
 
         </head>
@@ -48,11 +46,9 @@
         <body style="visibility: hidden;">
 
             
-            <!-- HEADER / LOADER -->
-            <%= require('html-loader!./components/header/header.html').default %>
-
-            <!-- LEGACY/MAP MODE -->
+            <!-- MAP MODE -->
             <%= require('html-loader!./components/map/map.html').default %>
+            <%= require('html-loader!./components/menu/menu.html').default %>
 
             <!-- DIALOGS -->
             <%= require('html-loader!./components/dialogs/flagSettings.html').default %>

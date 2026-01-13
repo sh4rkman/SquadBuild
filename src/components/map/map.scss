@@ -33,81 +33,6 @@
 
 
 
-#toolBar.collapsed {
-    width: 45px;
-    #download, #save {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        span {
-            display: none;
-        }
-        svg{
-            fill: white;
-            display: block;
-            width: 20px;
-            height: 20px;
-        }
-    }
-    #menusContainer, .add-menu-section {
-        display: none;
-    }
-}
-
-.toggleBtn {
-    width: 45px;
-    height: 45px;
-    cursor: pointer;
-    border: none;
-    background-color: #363636;
-    color: white;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.toggleBtn:hover {
-    background-color: #555;
-}
-
-#toolBar {
-    background-color: #363636;
-    width: 250px;
-    flex-shrink: 0;
-    height: 100%;
-    overflow-y: auto;
-    #download,
-    #save {
-        width: 100%;
-        height: 35px;
-        cursor: pointer;
-        svg {
-            display: none;
-        }
-        &#download {
-            background-color: rgb(184, 62, 62);
-            margin-bottom: 2em;
-            &:hover {
-                background-color: firebrick;
-            }
-        }
-        &#save {
-            background-color: rgb(6, 107, 28);
-            &:hover {
-                background-color: rgb(5, 82, 22);
-            }
-        }
-        &#load {
-            background-color: #858585;
-            &:hover {
-                background-color: #666;
-            }
-        }
-    }
-}
-
 #map_ui {
     display: flex;
     height: 100vh;
@@ -135,46 +60,6 @@
         .subkp {
             font-size: 0.65em;
             letter-spacing: 0.05em;
-        }
-        .kpPopup,
-        .posPopUpTarget,
-        .posPopUpWeapon {
-            @include popup-base-styles;
-        }
-        .calcPopup,
-        .calcPopup2 {
-            @include variables.text-outline;
-            @extend .unselectable;
-            margin: 0;
-            padding: 0;
-            font-family: variables.$mainFont, Times, "Times New Roman", serif;
-            pointer-events: none;
-            font-size: var(--font-size-calc-popup);
-            height: 45px;
-            .bearingUiCalc {
-                font-size: 0.7em;
-            }
-            .leaflet-popup-tip,
-            .leaflet-popup-content-wrapper {
-                pointer-events: none;
-                background: transparent;
-                box-shadow: none;
-                color: variables.$mainTxtColor;
-            }
-            .leaflet-popup-content {
-                margin: 0;
-                line-height: 1;
-            }
-            &.calcPopup {
-                .leaflet-popup-content-wrapper {
-                    text-align: right;
-                }
-            }
-            &.calcPopup2 {
-                .leaflet-popup-content-wrapper {
-                    text-align: left;
-                }
-            }
         }
         .deployables {
             background-size: contain;

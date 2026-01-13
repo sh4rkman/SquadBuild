@@ -62,10 +62,7 @@ export default class Lane {
         this.updatePath();
     }
 
-
-
-
-
+    
     removeCluster(clusterNumber) {
         this.clusters[clusterNumber].delete();
         this.clusters.splice(clusterNumber, 1);
