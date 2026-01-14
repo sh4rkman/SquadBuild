@@ -17,30 +17,15 @@
             <meta property="og:url" content="https://squadcalc.app">
             <meta name="twitter:card" content="https://i.imgur.com/MIYQv6D.png">
 
-            <!-- FAVICON / MANIFEST -->
-            <link rel="icon" type="image/png" sizes="32x32" href="/img/favicons/icon_32x32.png">
-            <link rel="apple-touch-icon" href="/img/favicons/apple-touch-icon.png">
-            <link rel="manifest" href="/manifest.json">
+            <!-- FAVICON -->
+            <link rel="icon" type="image/png" sizes="32x32" href="/favicons/icon_32x32.png">
+            <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
 
             <!-- FONT/ICON -->
             <link rel="preconnect" href="https://fonts.googleapis.com">
             <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
             <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Oswald:wght@700&family=Roboto:wght@600&display=swap" rel="stylesheet">
-
-            <!-- FUCK IE / REGISTER SW -->
-            <script type="module">
-                if (!window.fetch || !('Promise' in window)) window.location.href = "https://choosebrowser.com/";
-
-                if ("serviceWorker" in navigator) {
-                    try {
-                        const registrations = await navigator.serviceWorker.getRegistrations();
-                        for (const registration of registrations) await registration.unregister();
-                    } catch (error) {
-                        console.error(`Unregistration failed with ${error}`);
-                    }
-                }
-            </script>
-
+        
         </head>
 
         <body style="visibility: hidden;">
