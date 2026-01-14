@@ -72,7 +72,6 @@ export default class Lane {
 
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];
-        console.log(path)
         this.polyline.setLatLngs(path);
     }
 

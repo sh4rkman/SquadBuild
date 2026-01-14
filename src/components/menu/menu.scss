@@ -11,6 +11,7 @@
     flex-shrink: 0;
     height: 100%;
     overflow: hidden auto;
+    transition: width 0.25s ease;
     button {
         display: flex;
         align-items: center;
@@ -91,9 +92,6 @@
                 background-color: firebrick;
             }
         }
-        &#load {
-            display:none;
-        }
         &#save {
             background-color: rgb(6, 107, 28);
             &:hover {
@@ -101,6 +99,7 @@
             }
         }
         &#load {
+            display:none;
             background-color: #858585;
             &:hover {
                 background-color: #666;
@@ -108,7 +107,7 @@
         }
     }
     .mapSelector {
-        margin: 1em 0;
+        margin: 0.3em 0;
         pointer-events: none;
         position: relative;
         .select2-container--disabled {
@@ -156,10 +155,12 @@
         font-size: 0.8em;
         pointer-events: all;
         background-color: transparent;
-        border-bottom: 1px solid variables.$mainTxtColor;
         min-width: 200px;
         padding-bottom: 0;
         text-transform: uppercase;
+    }
+    .select2-container--open .select2-dropdown--below {
+        border: solid 1px grey;
     }
     .select2-container--default {
         .select2-results__option--highlighted[aria-selected] {
@@ -233,13 +234,21 @@
         margin: 0;
     }
     .remove-btn {
+        cursor: pointer;
         opacity: 1;
-        color: white;
+        background: none;
+        padding: 4px 6px;
+        transition: background-color ease 200ms;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 10px;
         &:hover {
-            color: #a30000;
+            background: white;
+            color: firebrick;
         }
     }
 }
+
 
 .menu-content {
     padding: 0.2rem;
@@ -269,17 +278,6 @@
     }
 }
 
-.remove-btn {
-    background: none;
-    border: none;
-    color: #ef4444;
-    cursor: pointer;
-    transition: opacity 0.2s, color 0.2s;
-    padding: 0.25rem;
-    &:hover {
-        color: #b91c1c;
-    }
-}
 
 .add-section {
     display: flex;
@@ -387,47 +385,54 @@
 .button-group {
     display: flex;
     gap: 4px;
+    .add-subflag-btn,
+    .remove-btn {
+        color: black;
+        background: none;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        cursor: pointer;
+        padding: 2px 6px;
+        font-size: 10px;
+        &:hover {
+            background: #f0f0f0;
+            color: firebrick;
+        }
+    }
 }
 
-.add-subflag-btn,
-.edit-btn,
-.remove-btn {
-    color: black;
-    background: none;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    cursor: pointer;
-    padding: 2px 6px;
-    font-size: 14px;
-}
-
-.add-subflag-btn:hover,
-.edit-btn:hover,
-.remove-btn:hover {
-    background: #f0f0f0;
-}
 
 .subflags-container {
     margin-left: 24px;
     margin-top: 4px;
     border-left: 2px solid #e0e0e0;
     padding-left: 8px;
-}
-
-.subflag-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 8px;
-    background: #f8f8f8;
-    border-radius: 3px;
-    margin-bottom: 4px;
-    font-size: 10px;
-}
-
-.subflag-label {
-    flex: 3;
-    color: #666;
+    .subflag-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 8px;
+        background: #f8f8f8;
+        border-radius: 3px;
+        margin-bottom: 4px;
+        font-size: 10px;
+        .remove-btn {
+            color: black;
+            background: none;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            cursor: pointer;
+            padding: 2px 4px;
+            font-size: 8px;
+            &:hover {
+                color: firebrick;
+            }
+        }
+    }
+    .subflag-label {
+        flex: 3;
+        color: #666;
+    }
 }
 
 .collapse-btn {

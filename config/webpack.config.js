@@ -22,7 +22,6 @@ export default async (env) => {
     const DEV_SERVER_AUTO_OPEN = (process.env.DEV_SERVER_AUTO_OPEN || "true").toLowerCase() === "true";
     const SEARCH_ENGINES = (process.env.SEARCH_ENGINES || "false").toLowerCase() === "true";
     
-
     // Run checks on .env file
     preChecks(dotenv, env, DEV_SERVER_AUTO_OPEN, SEARCH_ENGINES);
 
