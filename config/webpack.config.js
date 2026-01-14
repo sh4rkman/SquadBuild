@@ -32,7 +32,7 @@ export default async (env) => {
         entry: {
             main: './src/app.js',
         },
-        stats: { warnings: false },
+        stats: 'minimal',
         mode: env.WEBPACK_BUILD ? 'production' : 'development',
         devtool: env.WEBPACK_BUILD ? false : 'inline-source-map',
         output: {
@@ -46,9 +46,7 @@ export default async (env) => {
             rules: [
                 {
                     test: /\.(sc|sa|c)ss$/i,
-                    use: [
-                        'style-loader', { loader: 'css-loader', options: { url: false } }, 'sass-loader',
-                    ],
+                    use: ['style-loader', { loader: 'css-loader', options: { url: false } }, 'sass-loader'],
                 },
                 {
                     test: /\.(html)$/,
@@ -58,20 +56,18 @@ export default async (env) => {
                 { test: /\.(png|svg|jpg|jpeg|gif|webp)$/i, type: 'asset/resource', },
             ],
         },
+        infrastructureLogging: { level: 'none'},
         devServer: {
             port: process.env.DEV_SERVER_PORT || 3000,
             open: DEV_SERVER_AUTO_OPEN,
             allowedHosts: "all",
-            historyApiFallback: {
-                disableDotRule: true,
-            },
+            watchFiles: ["src/**/*.html"],
+            historyApiFallback: { disableDotRule: true },
             static: {
                 directory: path.join(__dirname, '../public'),
                 publicPath: '/',
             },
-            client: {
-                webSocketURL: 'ws://0.0.0.0:80/ws',
-            }
+            client: { webSocketURL: 'ws://0.0.0.0:80/ws' }
         },
         plugins: [
             new Dotenv(),
