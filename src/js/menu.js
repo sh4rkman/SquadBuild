@@ -426,10 +426,12 @@ export default class VerticalMenu {
         
         const subflagItem = menuItemWrapper.querySelector(`[data-subflag-id="${flagId}"]`);
         if (!subflagItem) return;
+
+        subflagItem.remove()
         
         const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
         const remainingSubflags = subflagsContainer.querySelectorAll(".subflag-item");
-        
+
         // Hide collapse button if no subflags remain
         if (remainingSubflags.length === 0) {
             const collapseFlagBtn = menuItemWrapper.querySelector(".collapse-flag-btn");
