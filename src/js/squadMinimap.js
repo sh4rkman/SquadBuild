@@ -1,4 +1,4 @@
-import {ImageOverlay, Map, CRS, SVG, Util, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
+import {ImageOverlay, Map, CRS, SVG, Util, LatLng, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
 import { App } from "../app.js";
 import "./libs/leaflet-smoothWheelZoom.js";
 import "tippy.js/dist/tippy.css";
@@ -169,6 +169,87 @@ export const squadMinimap = Map.extend({
         // Reset map view
         this.setView([-this.pixelSize/2, this.pixelSize/2], 2);
     },
+
+
+    /**
+     * Force a given event to stay inside the map bounds
+     * @param {event} [event] - event
+     * @returns {event} - same event with corrected Latlng 
+     */
+    keepOnMap(event, ring) {
+        const latlng = event.latlng;
+
+        // Even is inside the authorized zone, return as if
+        if (this._pointInPolygon(latlng, App.layer.borders.polygon, ring)) return event;
+
+        // Else find the closest point
+        const closest = this._closestPointOnPolygon(latlng, App.layer.borders.polygon, ring);
+        event.latlng = closest;
+        return event;
+    },
+
+
+
+
+    _pointInPolygon(latlng, polygon, ring) {
+        const rings = polygon.getLatLngs()[ring];
+        const x = latlng.lng;
+        const y = latlng.lat;
+
+        let inside = false;
+        for (let i = 0, j = rings.length - 1; i < rings.length; j = i++) {
+            const xi = rings[i].lng, yi = rings[i].lat;
+            const xj = rings[j].lng, yj = rings[j].lat;
+            const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+            if (intersect) inside = !inside;
+        }
+        return inside;
+    },
+
+
+    _closestPointOnPolygon(latlng, polygon, ring) {
+        const rings = polygon.getLatLngs()[ring];
+        let minDist = Infinity;
+        let closest = latlng;
+
+        for (let i = 0; i < rings.length; i++) {
+            const a = rings[i];
+            const b = rings[(i + 1) % rings.length];
+            const p = this._closestPointOnSegment(latlng, a, b);
+            const d = this._sqDist(latlng, p);
+            if (d < minDist) {
+                minDist = d;
+                closest = p;
+            }
+        }
+
+        return closest;
+    },
+
+
+    _closestPointOnSegment(p, a, b) {
+        const ax = a.lng, ay = a.lat;
+        const bx = b.lng, by = b.lat;
+        const px = p.lng, py = p.lat;
+        const dx = bx - ax;
+        const dy = by - ay;
+
+        if (dx === 0 && dy === 0) return a;
+        const t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy);
+        const clamped = Math.max(0, Math.min(1, t));
+
+        return new LatLng(
+            ay + clamped * dy,
+            ax + clamped * dx
+        );
+    },
+
+    _sqDist(a, b) {
+        const dx = a.lng - b.lng;
+        const dy = a.lat - b.lat;
+        return dx * dx + dy * dy;
+    },
+
 
 
     /**

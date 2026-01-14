@@ -224,7 +224,9 @@ export default class SquadCalc {
             this.saveMapStatetoURL();
         });
 
-
+        $("#verify").on("click", () => {
+            this.layer.verify();
+        });
 
         this.changeFontSize();
 
@@ -427,9 +429,12 @@ export default class SquadCalc {
     }
 
     getAppState() {
-        const lanes = [];
-        
         const SCALE = this.minimap.mapToGameScale;
+        const lanes = [];
+
+        const borders = [];
+        this.layer.borders.bounds.forEach(bound => { borders.push(bound._latlng); });
+        borders.push(this.layer.borders.bounds[0]._latlng);
 
         const metadata = {
             "created": new Date().toISOString(),
@@ -565,7 +570,7 @@ export default class SquadCalc {
             lanes.push(laneData);
         });
         
-        return { activeMap, mains, lanes, metadata};
+        return { activeMap, borders, mains, lanes, metadata};
     }
 
     saveMapStateToFile() {
@@ -776,7 +781,13 @@ export default class SquadCalc {
                 });
             });
         });
-       
+
+        // Load the borders
+        this.layer.createBorders();
+        this.layer.borders.bounds.forEach((bound, i) => {
+            bound.moveTo({lat: data.borders[i].lat, lng: data.borders[i].lng});
+        });
+
     }
 
 }

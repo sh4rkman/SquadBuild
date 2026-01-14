@@ -2,6 +2,7 @@
 import Lane from "./lane.js";
 import { App } from "../app.js";
 import { Cluster } from "./cluster.js";
+import { Borders } from "./borders.js";
 import i18next from "i18next";
 
 export default class SquadCustomLayer {
@@ -10,7 +11,9 @@ export default class SquadCustomLayer {
         this.map = map;
         this.lanes = [];
         this.createMains(this.map);
+        this.createBorders();
     }
+
 
 
     createMains() {
@@ -18,6 +21,11 @@ export default class SquadCustomLayer {
         this.main1 = new Cluster(this.map, null, { lat: -200, lng: 200 }, true, `${i18next.t("map.team1")} ${i18next.t("map.main")}`, "");
         this.main2 = new Cluster(this.map, null, { lat: -75, lng: 75 }, true, `${i18next.t("map.team2")} ${i18next.t("map.main")}`, "");
     }
+
+    createBorders(){
+        this.borders = new Borders(this.map);
+    }
+
 
     addCluster(laneNumber, itemText) {       
         this.lanes[laneNumber].addCluster(itemText);
@@ -92,6 +100,25 @@ export default class SquadCustomLayer {
             if (PIXEL_DISTANCE < DIST_TO_SNAP) return otherCluster.latlng;
         }
         return false;
+    }
+
+    verify() {
+        if (this.checkClusterLengths()) console.error("SOMES LANES HAVE DIFFERENT # OF CLUSTERS");
+        this.checkClusterFlags();
+    }
+
+    checkClusterLengths() {
+        if (!this.lanes) return true;
+
+        const expectedLength = this.lanes[0].clusters.length;
+
+        return this.lanes.every(
+            lane => lane.clusters.length != expectedLength
+        );
+    }
+
+    checkClusterFlags(){
+
     }
 
     clear() {
