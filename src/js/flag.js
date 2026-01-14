@@ -112,10 +112,11 @@ export class Flag {
 
     updatePath(){
         this.polyline.setLatLngs([this.latlng, this.cluster.latlng]);
-        if (this.linkedCluster) {
-            this.polylineLink.setLatLngs([this.latlng, this.linkedCluster.latlng]).addTo(this.map.layerGroup);
+        if (this.linkedCluster && this.polylineLink) {
+            this.polylineLink.setLatLngs([this.latlng, this.linkedCluster.latlng]);
+            this.polylineLink.addTo(this.map.layerGroup);
         } else {
-            this.polylineLink.removeFrom(this.map.layerGroup);
+            this.polylineLink?.removeFrom(this.map.layerGroup);
         }
         
     }
@@ -313,11 +314,16 @@ export class Flag {
         this.capZone.show();
     }
     _handleMouseOut(){ this.capZone.hide(); }
-    _handleDrag(event) { this.setLatLng(event.latlng, false);}
+
+    _handleDrag(event) {
+        event = this.map.keepOnMap(event, 1);
+        this.setLatLng(event.latlng);
+        this.flag.setLatLng(event.latlng);
+    }
 
 
     linkTo(laneId, clusterId) {
-        this.unlink();
+        //this.unlink();
         this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId].linkedFlags.push(this);
         this.linkedCluster =  this.cluster.lane.layer.lanes[laneId-1].clusters[clusterId];
         this.polylineLink.setStyle({ color: this.linkedCluster.color });

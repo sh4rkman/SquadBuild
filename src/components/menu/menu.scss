@@ -7,7 +7,7 @@
 
 #toolBar {
     background-color: #363636;
-    width: 250px;
+    width: 300px;
     flex-shrink: 0;
     height: 100%;
     overflow: hidden auto;
@@ -96,6 +96,13 @@
             background-color: rgb(6, 107, 28);
             &:hover {
                 background-color: rgb(5, 82, 22);
+            }
+        }
+        &#verify {
+            display:none;
+            background-color: #c47500;
+            &:hover {
+                background-color: #a06000;
             }
         }
         &#load {
@@ -246,6 +253,10 @@
             background: white;
             color: firebrick;
         }
+    }
+    .showHide-btn {
+        cursor: pointer;
+        background: none;
     }
 }
 

@@ -71,6 +71,15 @@ export class Cluster {
         });
     }
 
+    show(){
+        this.flag.addTo(this.map.layerGroup);
+        this.flags.forEach(flag => { flag.show(); });
+    }
+
+    hide() {
+        this.flag.removeFrom(this.map.layerGroup);
+        this.flags.forEach(flag => { flag.hide(); });
+    }
 
     updateMarker(className){
 
@@ -249,6 +258,7 @@ export class Cluster {
         if (this.protectionZone) this.protectionZone.hide();
     }
     _handleDrag(event) {
+        event = this.map.keepOnMap(event, 1);
         this.setLatlng(event.latlng);
     }
     _handleDragEnd() {

@@ -8,6 +8,7 @@
     "flag": "Flag",
     "menu" : {
         "buttons": {
+            "verify": "VERIFY",
             "download": "DOWNLOAD",
             "copyLink": "COPY LINK",
             "load": "LOAD"

@@ -1,5 +1,6 @@
 import { Polyline } from "leaflet";
 import { Cluster } from "./cluster.js";
+import "./libs/leaflet-measure-path.js";
 
 const COLORS = [
     "#ff5252", // red
@@ -8,7 +9,12 @@ const COLORS = [
     "#ff9800", // orange
     "#9c27b0", // purple
     "#00bcd4", // cyan
-    "#ffc107"  // yellow
+    "#ffc107",  // yellow
+    "#3cdbc0", //  "best hex"
+    "#3f51b5", // indigo
+    "#8bc34a", // light green
+    "#795548", // brown
+    "#607d8b"  // blue grey
 ];
 
 export default class Lane {
@@ -32,6 +38,19 @@ export default class Lane {
         }).addTo(this.map.layerGroup);
 
         this.updatePath();
+    }
+
+
+    show() {
+        this.polyline.setStyle({ opacity: 0.75 });
+        this.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
+        this.clusters.forEach(cluster => { cluster.show(); });
+    }
+
+    hide() {
+        this.polyline.setStyle({ opacity: 0 });
+        this.polyline.hideMeasurements();
+        this.clusters.forEach(cluster => {cluster.hide();});
     }
 
 

@@ -47,6 +47,7 @@ export default class VerticalMenu {
         const addSection = container.querySelector(".add-section");
         const addItemBtn = container.querySelector(".add-item-btn");
         const headerRemoveBtn = container.querySelector(".menu-header .remove-btn");
+        const headerShowHideBtn = container.querySelector(".menu-header .showHide-btn");
         //const collapseBtn = container.querySelector('.collapse-btn');
         const menuHeader = container.querySelector(".menu-header");
         
@@ -54,7 +55,7 @@ export default class VerticalMenu {
         if (menuHeader) {
             menuHeader.addEventListener("click", (e) => {
                 // Don't collapse if clicking the remove button
-                if (e.target.closest(".remove-btn")) return;
+                if (e.target.closest(".remove-btn") || e.target.closest(".showHide-btn")) return;
                 this.toggleLaneCollapse(container);
             });
         }
@@ -77,7 +78,7 @@ export default class VerticalMenu {
                 } else {
                     this.removeCluster(target);
                 }
-                return; // Don't toggle collapse if clicking remove
+                return;
             }
             
             // Check if it's an add subflag button
@@ -108,6 +109,28 @@ export default class VerticalMenu {
                 });
             });
         }
+
+        if (headerShowHideBtn) {
+            headerShowHideBtn.dataset.visible = "true";
+            headerShowHideBtn.textContent = "👁️";
+
+            headerShowHideBtn.addEventListener("click", () => {
+                const laneId = container.dataset.laneId;
+                const isVisible = headerShowHideBtn.dataset.visible === "true";
+
+                if (isVisible) {
+                    App.layer.lanes[laneId].hide();
+                    headerShowHideBtn.textContent = "🚫";
+                } else {
+                    App.layer.lanes[laneId].show();
+                    headerShowHideBtn.textContent = "👁️";
+                }
+
+                headerShowHideBtn.dataset.visible = String(!isVisible);
+                headerShowHideBtn.setAttribute("aria-pressed", String(!isVisible));
+            });
+        }
+        
     }
     
     toggleLaneCollapse(container) {
@@ -302,9 +325,14 @@ export default class VerticalMenu {
         const removeBtn = document.createElement("button");
         removeBtn.className = "remove-btn";
         removeBtn.textContent = "✕";
+
+        const showHideBtn = document.createElement("button");
+        showHideBtn.className = "showHide-btn";
+        showHideBtn.textContent = "👁️";
         
         menuHeader.appendChild(collapseBtn);
         menuHeader.appendChild(title);
+        menuHeader.appendChild(showHideBtn);
         menuHeader.appendChild(removeBtn);
         
         const menuContent = document.createElement("div");
@@ -321,12 +349,7 @@ export default class VerticalMenu {
         
         const addItemConfirmBtn = document.createElement("button");
         addItemConfirmBtn.className = "add-item-confirm-btn";
-        addItemConfirmBtn.textContent = "Add";
-        
-        const cancelBtnNew = document.createElement("button");
-        cancelBtnNew.className = "cancel-btn";
-        cancelBtnNew.textContent = "✕";
-        
+        addItemConfirmBtn.textContent = "Add";    
        
         const addItemBtnNew = document.createElement("button");
         addItemBtnNew.className = "add-item-btn";
@@ -427,7 +450,7 @@ export default class VerticalMenu {
         const subflagItem = menuItemWrapper.querySelector(`[data-subflag-id="${flagId}"]`);
         if (!subflagItem) return;
 
-        subflagItem.remove()
+        subflagItem.remove();
         
         const subflagsContainer = menuItemWrapper.querySelector(".subflags-container");
         const remainingSubflags = subflagsContainer.querySelectorAll(".subflag-item");
