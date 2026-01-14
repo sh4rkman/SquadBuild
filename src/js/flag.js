@@ -24,11 +24,6 @@ export class Flag {
             opacity: 0.75,
             weight: 3,
             dashArray: "5, 10",
-            showMeasurements: true,
-            measurementOptions: {
-                minPixelDistance: 50,
-                scaling: this.map.mapToGameScale,
-            }
         }).addTo(this.map.layerGroup);
 
         this.polylineLink = new Polyline([], {
@@ -36,11 +31,6 @@ export class Flag {
             opacity: 0.75,
             weight: 3,
             dashArray: "5, 10",
-            showMeasurements: true,
-            measurementOptions: {
-                minPixelDistance: 50,
-                scaling: this.map.mapToGameScale,
-            }
         }).addTo(this.map.layerGroup);
     }
 
