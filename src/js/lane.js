@@ -34,8 +34,9 @@ export default class Lane {
         this.updatePath();
     }
 
+
     addCluster(itemText) {
-        const totalSteps = 6;
+        const totalSteps = 8;
 
         // Start from last cluster OR main1
         const startLatLng = this.clusters.length === 0 ? this.layer.main1.latlng : this.clusters[this.clusters.length - 1].latlng;

@@ -345,6 +345,11 @@
         border-color: #2563eb;
         color: #2563eb;
     }
+    &:disabled {
+        cursor: not-allowed;
+        border-color: #d1d5db;
+        color: #d1d5db;
+    }
 }
 
 .add-menu-section {

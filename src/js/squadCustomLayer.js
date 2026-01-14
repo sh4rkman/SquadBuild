@@ -1,5 +1,6 @@
 
 import Lane from "./lane.js";
+import { App } from "../app.js";
 import { Cluster } from "./cluster.js";
 import i18next from "i18next";
 
@@ -18,11 +19,15 @@ export default class SquadCustomLayer {
         this.main2 = new Cluster(this.map, null, { lat: -75, lng: 75 }, true, `${i18next.t("map.team2")} ${i18next.t("map.main")}`, "");
     }
 
-    addCluster(laneNumber, itemText) {
+    addCluster(laneNumber, itemText) {       
         this.lanes[laneNumber].addCluster(itemText);
+        if (this.lanes[laneNumber].clusters.length === 7) {
+            App.menu.disableAddClusterFromDom(laneNumber);
+        }
     }
 
     removeCluster(laneNumber, clusterNumber) {
+        App.menu.enableAddClusterFromDom(laneNumber);
         this.lanes[laneNumber].removeCluster(clusterNumber);
     }
 

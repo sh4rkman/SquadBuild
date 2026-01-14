@@ -23,7 +23,7 @@ export class Cluster {
     init() {
         this.updateMarker("flag circleFlag main unselectable");
         if (this.isMain) this.initZones();
-        if (this.isMain) this.flag.getElement().style.backgroundImage = "url('/img/flags/circles/main.webp')";
+        if (this.isMain) this.flag.getElement().style.backgroundImage = "url('/main.webp')";
     }
 
     initHandlers(){

@@ -379,6 +379,23 @@ export default class VerticalMenu {
     }
 
 
+    disableAddClusterFromDom(laneId){
+        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
+        if (!menuContainer) return;
+        const addBtn = menuContainer.querySelector(".add-item-btn");
+        if (!addBtn) return;
+        addBtn.disabled = true;
+    }
+
+
+    enableAddClusterFromDom(laneId){
+        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
+        if (!menuContainer) return;
+        const addBtn = menuContainer.querySelector(".add-item-btn");
+        if (!addBtn) return;
+        addBtn.disabled = false;
+    }
+
     // Call this from the map when a cluster is deleted
     removeClusterFromDOM(laneId, clusterId) {
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
