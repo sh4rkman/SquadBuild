@@ -35,7 +35,6 @@
             "error": "Error!",
             "fileNotSupported": "File not supported",
             "copyFailed": "Failed to copy to clipboard 😐",
-            "foundErrors": "Layer contains errors",
             "noLanes": "The layer doesn't have any lane",
             "diffLaneLength": "Lanes don't have the same length",
             "emptyLanes": "Some lanes are empty",

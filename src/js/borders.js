@@ -57,6 +57,11 @@ export class Borders {
         this.polygon.setLatLngs([this.MAPBOUNDS, borderPath]);
     }
 
+    reset() {
+        this.bounds.forEach(bound => { bound.remove(); })
+        this.polygon.removeFrom(this.map.layerGroup);
+    }
+
 }
 
 
@@ -84,6 +89,10 @@ export const Bound = Marker.extend({
         event = this.map.keepOnMap(event, 0);
         this.setLatLng(event.latlng);
         this.borders.redraw();
+    },
+
+    remove() {
+        this.remove();
     }
     
 });

@@ -108,8 +108,11 @@ export const squadMinimap = Map.extend({
         // load map
         this.changeLayer(true);
 
-        // Create Mains
-        if (App.layer) App.layer.createMains();
+        // Create Mains/borders
+        if (App.layer) {
+            App.layer.createMains();
+            App.layer.createBorders();
+        }
     },
 
 
