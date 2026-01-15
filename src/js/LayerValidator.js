@@ -5,7 +5,6 @@ export default class LayerValidator {
 
     constructor(layer) {
         this.data = layer;
-        console.log("validator")
     }
 
     verify(silent) {
@@ -18,14 +17,10 @@ export default class LayerValidator {
         this.checkTooSmallClusters();
         this.checkNoFlags();
         
-        if (silent) return this.errors
+        if (silent) return this.errors;
 
         if (this.errors.length === 0) App.openToast("success", i18next.t("toast.success.noErrors"));
         else App.openToast("error", this.errors[0]);
-
-        this.errors.forEach(err => {
-            console.log(err)
-        })
     }
 
 
@@ -34,14 +29,14 @@ export default class LayerValidator {
         if (this.data.lanes.length === 0) this.errors.push(i18next.t("toast.error.noLanes"));
     }
 
-        // Check if any lane is empty
+    // Check if any lane is empty
     checkNoClustersInLanes() {
         this.data.lanes.forEach((lane, index) => {
             if (lane.clusters.length === 0) {
                 this.errors.push(`Lane ${index + 1} is empty`);
                 App.menu.setErrorFromDOM("Lane is empty", index);
             } else {
-                App.menu.removeErrorFromDOM(index)
+                App.menu.removeErrorFromDOM(index);
             }
         });
     }
@@ -82,16 +77,16 @@ export default class LayerValidator {
         const linkedTargets = new Set();
 
         // Collect linked clusters (normalize indices)
-        this.data.lanes.forEach((lane, laneIndex) => {
-            lane.clusters.forEach((cluster, clusterIndex) => {
-            cluster.flags.forEach(flag => {
-                if (flag.linkedCluster) {
-                    const linkedLaneIndex = flag.linkedCluster.lane.number-1;
-                    const linkedClusterIndex = flag.linkedCluster.position;
-                    const key = `${linkedLaneIndex}:${linkedClusterIndex}`;
-                    linkedTargets.add(key);
-                }
-            });
+        this.data.lanes.forEach((lane,) => {
+            lane.clusters.forEach((cluster,) => {
+                cluster.flags.forEach(flag => {
+                    if (flag.linkedCluster) {
+                        const linkedLaneIndex = flag.linkedCluster.lane.number-1;
+                        const linkedClusterIndex = flag.linkedCluster.position;
+                        const key = `${linkedLaneIndex}:${linkedClusterIndex}`;
+                        linkedTargets.add(key);
+                    }
+                });
             });
         });
 
@@ -99,9 +94,6 @@ export default class LayerValidator {
         this.data.lanes.forEach((lane, laneIndex) => {
             lane.clusters.forEach((cluster, clusterIndex) => {
                 const key = `${laneIndex}:${clusterIndex}`;
-
-                console.log("linkedTargets", linkedTargets)
-                console.log(key)
                 const hasLocalFlags = cluster.flags.length > 0;
                 const hasLinkedFlag = linkedTargets.has(key);
 
@@ -109,7 +101,7 @@ export default class LayerValidator {
                     this.errors.push(`Lane ${laneIndex + 1}, Cluster ${clusterIndex + 1} has no flags`);
                     App.menu.setErrorFromDOM("Cluster is empty", laneIndex, clusterIndex);
                 } else {
-                    App.menu.removeErrorFromDOM(laneIndex, clusterIndex)
+                    App.menu.removeErrorFromDOM(laneIndex, clusterIndex);
                 }
             });
         });

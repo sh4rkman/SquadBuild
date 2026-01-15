@@ -449,18 +449,18 @@ export default class VerticalMenu {
         });
     }
 
-        // Call this from the map when a cluster is deleted
+    // Call this from the map when a cluster is deleted
     setErrorFromDOM(errorMsg, laneId, clusterId = null, flagId = null) {
 
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
         if (!menuContainer) return;
-        menuContainer.classList.add('has-error');
+        menuContainer.classList.add("has-error");
 
         // Add a tooltip on ⚠️
-        const laneErrorBtn = menuContainer.querySelector('.error-btn');
+        const laneErrorBtn = menuContainer.querySelector(".error-btn");
         if (!laneErrorBtn) return;
         laneErrorBtn.title = errorMsg;
-        laneErrorBtn.setAttribute('aria-label', errorMsg);
+        laneErrorBtn.setAttribute("aria-label", errorMsg);
 
 
         if (!clusterId) return;
@@ -469,10 +469,10 @@ export default class VerticalMenu {
         if (!menuItemWrapper) return;
         
         // Add a tooltip on ⚠️
-        const clusterErrorBtn = menuContainer.querySelector('.error-btn');
+        const clusterErrorBtn = menuContainer.querySelector(".error-btn");
         if (!clusterErrorBtn) return;
         clusterErrorBtn.title = errorMsg;
-        clusterErrorBtn.setAttribute('aria-label', errorMsg);
+        clusterErrorBtn.setAttribute("aria-label", errorMsg);
         
         // Re-number the remaining clusters
         // const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
@@ -486,7 +486,7 @@ export default class VerticalMenu {
     removeErrorFromDOM(laneId, clusterId = null, flagId = null) {
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
         if (!menuContainer) return;
-        menuContainer.classList.remove('has-error');
+        menuContainer.classList.remove("has-error");
     }
 
     // Call this from the map when a flag is deleted

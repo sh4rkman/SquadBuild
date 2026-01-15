@@ -760,11 +760,7 @@ export default class SquadCalc {
             });
         });
 
-        // Load the borders
-        this.layer.createBorders();
-        this.layer.borders.bounds.forEach((bound, i) => {
-            bound.moveTo({lat: data.borders[i].lat, lng: data.borders[i].lng});
-        });
+        this.layer.borders.loadFromData(data.borders);
 
     }
 
