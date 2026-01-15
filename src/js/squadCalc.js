@@ -200,7 +200,7 @@ export default class SquadCalc {
 
                 } catch (err) {
                     console.debug("Not valid JSON", err);
-                    this.openToast("error", "fileNotSupported", "");
+                    this.openToast("error", i18next.t("toast.error.fileNotSupported"), "");
                 }
             };
           
@@ -242,53 +242,25 @@ export default class SquadCalc {
         
         this.openToast = (type, title, text = "") => {
             const toast = document.querySelector("#toast");
-            let i18nText;
 
             clearTimeout(countdown);
         
             // Reset timer animation by forcing reflow
             const timer = document.querySelector("#timer");
             timer.classList.remove("timer-animation");
-            void timer.offsetWidth; // Trigger reflow
+            void timer.offsetWidth;
             timer.classList.add("timer-animation");
         
             toast.classList = [type];
             toast.style.animation = "open 0.3s cubic-bezier(.47,.02,.44,2) forwards";
-
-            if (text === "" || text === null) i18nText = "";
-            else i18nText = `toast.${text}`;
         
-            toast.querySelector("h4").innerHTML = i18next.t(`toast.${title}`);
-            toast.querySelector("p").innerHTML = i18next.t(i18nText);
+            toast.querySelector("h4").innerHTML = title;
+            toast.querySelector("p").innerHTML = text;
         
             // Start a new countdown
-            countdown = setTimeout(() => {
-                closeToast();
-            }, 5000);
+            countdown = setTimeout(() => { closeToast(); }, 5000);
         };
-
-        // Global click listener for toast
-        document.querySelector("#toast").addEventListener("click", (event) => {
-            const toast = document.querySelector("#toast");
-            const title = toast.querySelector("h4").getAttribute("data-i18n");  // Get data-i18n attribute
-            
-            // close current toast
-            closeToast();
-
-            if (title === "tooltips:sessionCreated" && event.target.tagName !== "BUTTON") {
-                const url = new URL(window.location.href);
-                const map = url.searchParams.get("map");
-                const session = url.searchParams.get("session");
-        
-                const params = new URLSearchParams();
-                if (map) params.set("map", map);
-                if (session) params.set("session", session);
-                const newUrl = `${url.origin}/?${params.toString()}`;
-                navigator.clipboard.writeText(newUrl);
-                this.openToast("success", "copied", "");
-            }
-        });
-      
+     
         flagInformation.addEventListener("close", function(){
             
             // Remove listeners when closing weapon information to avoid stacking
@@ -592,7 +564,7 @@ export default class SquadCalc {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        this.openToast("success", "mapSaved", "dragToImport");
+        this.openToast("success", i18next.t("toast.success.mapSaved"), i18next.t("toast.success.dragToImport"));
     }
 
 
@@ -608,7 +580,7 @@ export default class SquadCalc {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text)
                 .then(() => {
-                    this.openToast("success", "copied", "");
+                    this.openToast("success", i18next.t("toast.success.copied"), "");
                 })
                 .catch(() => {
                     this.fallbackCopy(text);
@@ -631,9 +603,9 @@ export default class SquadCalc {
 
         try {
             document.execCommand("copy");
-            this.openToast("success", "copied", "");
+            this.openToast("success", i18next.t("toast.success.copied"), "");
         } catch {
-            this.openToast("error", "copyFailed", "");
+            this.openToast("error", i18next.t("toast.error.copyFailed"), "");
         }
 
         document.body.removeChild(textarea);

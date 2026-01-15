@@ -24,15 +24,23 @@
         "main": "Main"
     },
     "toast": {
-        "mapUpdated": "Map Updated",
-        "connectedTo": "Connected !",
-        "error": "Error!",
-        "apiError": "API isn't connected..",
-        "copied": "Added to clipboard 📋",
-        "fileNotSupported": "File not supported",
-        "mapSaved": "Map saved to file",
-        "dragToImport": "You can drag&drop this file later to load it",
-        "importSuccess": "Map imported successfully",
-        "download": "Save the map to file"
+        "success" : {
+            "copied": "Added to clipboard 📋",
+            "noErrors": "No error in the layer! 👌",
+            "mapSaved": "Map saved to file",
+            "importSuccess": "Map imported successfully",
+            "dragToImport": "You can drop-in this file later to load it"
+        },
+        "error": {
+            "error": "Error!",
+            "fileNotSupported": "File not supported",
+            "copyFailed": "Failed to copy to clipboard 😐",
+            "foundErrors": "Layer contains errors",
+            "noLanes": "The layer doesn't have any lane",
+            "diffLaneLength": "Lanes don't have the same length",
+            "emptyLanes": "Some lanes are empty",
+            "shortLanes": "Some lanes are too short (min: 3)",
+            "noflags": "Some clusters don't have any flags"
+        }
     }
 }
