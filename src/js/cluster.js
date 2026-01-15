@@ -140,6 +140,7 @@ export class Cluster {
         }));
     }
 
+
     delete(){
         this.nameText.removeFrom(this.layerGroup).remove();
         this.flag.removeFrom(this.layerGroup).remove();
@@ -252,10 +253,12 @@ export class Cluster {
         App.layer.removeCluster(this.lane.number-1, this.position);
     }
     _handleMouseOver(){
-        if (this.protectionZone) this.protectionZone.show();
+        this.protectionZone?.show();
+        this.lane?.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
     }
     _handleMouseOut(){
-        if (this.protectionZone) this.protectionZone.hide();
+        this.protectionZone?.hide();
+        this.lane?.polyline.hideMeasurements();
     }
     _handleDrag(event) {
         event = this.map.keepOnMap(event, 1);

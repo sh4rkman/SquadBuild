@@ -30,20 +30,26 @@ export default class Lane {
             color: this.color,
             opacity: 0.75,
             weight: 10,
-            showMeasurements: true,
-            measurementOptions: {
-                minPixelDistance: 50,
-                scaling: this.map.mapToGameScale,
-            }
+            showMeasurements: false,
         }).addTo(this.map.layerGroup);
 
+        this.polyline.on("pointerover", this._handleMouseOver, this);
+        this.polyline.on("pointerout", this._handleMouseOut, this);
+
         this.updatePath();
+    }
+
+    _handleMouseOver(){
+        this.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
+    }
+
+    _handleMouseOut(){
+        this.polyline.hideMeasurements();
     }
 
 
     show() {
         this.polyline.setStyle({ opacity: 0.75 });
-        this.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
         this.clusters.forEach(cluster => { cluster.show(); });
     }
 
