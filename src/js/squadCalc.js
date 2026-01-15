@@ -225,7 +225,7 @@ export default class SquadCalc {
         });
 
         $("#verify").on("click", () => {
-            this.layer.verify();
+            this.layer.LayerValidator.verify();
         });
 
         this.changeFontSize();
@@ -408,14 +408,14 @@ export default class SquadCalc {
         this.layer.borders.bounds.forEach(bound => { borders.push(bound._latlng); });
         borders.push(this.layer.borders.bounds[0]._latlng);
 
-        this.layer.verify(true);
+        this.layer.LayerValidator.verify(true);
 
         const metadata = {
             "created": new Date().toISOString(),
             "squadcalcBuilderVersion": this.version,
             "errors": {
-                "number": this.layer.errors.length,
-                "list": this.layer.errors
+                "number": this.layer.LayerValidator.errors.length,
+                "list": this.layer.LayerValidator.errors
             }
         };
 

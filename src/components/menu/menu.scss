@@ -13,7 +13,6 @@
     overflow: hidden auto;
     transition: width 0.25s ease;
     button {
-        display: flex;
         align-items: center;
         justify-content: center;
     }
@@ -101,6 +100,7 @@
         }
         &#verify {
             background-color: #c47500;
+            display: none;
             &:hover {
                 background-color: #a06000;
             }
@@ -208,86 +208,117 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-}
+    .menu-container {
+        width: 100%;
+        background: white;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        &:first-child {
+            margin-top: 1em;
+        }
+        &.has-error {
 
-.menu-container {
-    width: 100%;
-    background: white;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
-    &:first-child {
-        margin-top: 1em;
-    }
-}
-
-.menu-header {
-    @extend .unselectable;
-    background: linear-gradient(
-        to right,
-        var(--lane-color),
-        color-mix(in srgb, var(--lane-color) 70%, black)
-    );
-    padding: 0.5rem 0.5rem 0.5rem 1em;
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    h2 {
-        color: white;
-        font-size: 1rem;
-        font-weight: bold;
-        flex: 1;
-        margin: 0;
-    }
-    .remove-btn {
-        cursor: pointer;
-        opacity: 1;
-        background: none;
-        padding: 4px 6px;
-        transition: background-color ease 200ms;
-        border: 1px solid #ccc;
-        border-radius: 3px;
-        font-size: 10px;
-        &:hover {
-            background: white;
-            color: firebrick;
+            // .menu-header {
+            //     background: red;
+            // }
+            
+            .menu-header .error-btn {
+                display: flex;
+            }
+            .menu-item .error-btn {
+                height: 20px;
+                line-height: 1;
+                display: flex;
+                background: none;
+            }
+        }
+        .menu-header {
+            @extend .unselectable;
+            background: linear-gradient(
+                to right,
+                var(--lane-color),
+                color-mix(in srgb, var(--lane-color) 70%, black)
+            );
+            padding: 0.5rem 0.5rem 0.5rem 1em;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            h2 {
+                color: white;
+                font-size: 1rem;
+                font-weight: bold;
+                flex: 1;
+                margin: 0;
+            }
+            .remove-btn {
+                cursor: pointer;
+                opacity: 1;
+                background: none;
+                padding: 4px 6px;
+                transition: background-color ease 200ms;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+                font-size: 10px;
+                &:hover {
+                    background: white;
+                    color: firebrick;
+                }
+            }
+            .showHide-btn, .error-btn {
+                cursor: pointer;
+                background: none;
+                font-size: 1em;
+            }
+            .error-btn {
+                display:none;
+            }
         }
     }
-    .showHide-btn {
-        cursor: pointer;
-        background: none;
-    }
 }
+
+
+
+
 
 
 .menu-content {
     padding: 0.2rem;
-}
-
-.menu-item {
-    @extend .unselectable;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-    cursor: pointer;
-    padding: 4px 8px;
-    background: #fff;
-    &:hover {
-        background-color: #f3f4f6;
-        .remove-btn {
-            opacity: 1;
+    .menu-items .menu-item-wrapper {
+        margin-bottom: 8px;
+        .menu-item {
+            @extend .unselectable;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            padding: 4px 8px;
+            background: #fff;
+            .error-btn {
+                display: none;
+            }
+            &:hover {
+                background-color: #f3f4f6;
+                .remove-btn {
+                    opacity: 1;
+                }
+            }
+            .item-label {
+                font-size: 0.85em;
+                color: #1f2937;
+                flex: 1;
+                text-align: center;
+            }
         }
     }
-    .item-label {
-        font-size: 0.85em;
-        color: #1f2937;
-        flex: 1;
-        text-align: center;
-    }
 }
+
+
+
+
 
 
 .add-section {
@@ -392,9 +423,7 @@
     display: none;
 }
 
-.menu-item-wrapper {
-    margin-bottom: 8px;
-}
+
 
 
 

@@ -203,6 +203,10 @@ export default class VerticalMenu {
             const buttonGroup = document.createElement("div");
             buttonGroup.className = "button-group";
             
+            const errorBtn = document.createElement("button");
+            errorBtn.className = "error-btn";
+            errorBtn.textContent = "⚠️";
+
             const addSubflagBtn = document.createElement("button");
             addSubflagBtn.className = "add-subflag-btn";
             addSubflagBtn.textContent = "+";
@@ -213,6 +217,8 @@ export default class VerticalMenu {
             removeBtn.textContent = "✕";
             removeBtn.title = "Remove Cluster";
             
+            
+            buttonGroup.appendChild(errorBtn);
             buttonGroup.appendChild(addSubflagBtn);
             buttonGroup.appendChild(removeBtn);
             
@@ -319,6 +325,10 @@ export default class VerticalMenu {
         collapseBtn.textContent = "▼";
         collapseBtn.title = "Collapse/Expand lane";
         
+        const errorBtn = document.createElement("button");
+        errorBtn.className = "error-btn";
+        errorBtn.textContent = "⚠️";
+
         const title = document.createElement("h2");
         title.textContent = menuName;
         
@@ -331,8 +341,9 @@ export default class VerticalMenu {
         showHideBtn.textContent = "👁️";
         
         menuHeader.appendChild(collapseBtn);
-        menuHeader.appendChild(title);
         menuHeader.appendChild(showHideBtn);
+        menuHeader.appendChild(title);
+        menuHeader.appendChild(errorBtn);
         menuHeader.appendChild(removeBtn);
         
         const menuContent = document.createElement("div");
@@ -342,10 +353,10 @@ export default class VerticalMenu {
         menuItems.className = "menu-items";
         
        
-        const input = document.createElement("input");
-        input.type = "text";
-        input.className = "new-item-input";
-        input.placeholder = "New item...";
+        // const input = document.createElement("input");
+        // input.type = "text";
+        // input.className = "new-item-input";
+        // input.placeholder = "New item...";
         
         const addItemConfirmBtn = document.createElement("button");
         addItemConfirmBtn.className = "add-item-confirm-btn";
@@ -436,6 +447,46 @@ export default class VerticalMenu {
             const label = item.querySelector(".item-label");
             label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
         });
+    }
+
+        // Call this from the map when a cluster is deleted
+    setErrorFromDOM(errorMsg, laneId, clusterId = null, flagId = null) {
+
+        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
+        if (!menuContainer) return;
+        menuContainer.classList.add('has-error');
+
+        // Add a tooltip on ⚠️
+        const laneErrorBtn = menuContainer.querySelector('.error-btn');
+        if (!laneErrorBtn) return;
+        laneErrorBtn.title = errorMsg;
+        laneErrorBtn.setAttribute('aria-label', errorMsg);
+
+
+        if (!clusterId) return;
+
+        const menuItemWrapper = menuContainer.querySelector(`[data-item-id="${clusterId}"]`);
+        if (!menuItemWrapper) return;
+        
+        // Add a tooltip on ⚠️
+        const clusterErrorBtn = menuContainer.querySelector('.error-btn');
+        if (!clusterErrorBtn) return;
+        clusterErrorBtn.title = errorMsg;
+        clusterErrorBtn.setAttribute('aria-label', errorMsg);
+        
+        // Re-number the remaining clusters
+        // const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
+        // remainingItems.forEach((item, index) => {
+        //     item.dataset.itemId = index;
+        //     const label = item.querySelector(".item-label");
+        //     label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
+        // });
+    }
+
+    removeErrorFromDOM(laneId, clusterId = null, flagId = null) {
+        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
+        if (!menuContainer) return;
+        menuContainer.classList.remove('has-error');
     }
 
     // Call this from the map when a flag is deleted
