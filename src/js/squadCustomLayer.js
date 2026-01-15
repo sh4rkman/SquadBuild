@@ -104,7 +104,7 @@ export default class SquadCustomLayer {
     }
 
 
-    verify() {
+    verify(silent = false) {
         this.errors = []; // clear existing errors
         
         // Collect all specific error messages
@@ -114,17 +114,17 @@ export default class SquadCustomLayer {
         this.checkTooSmallClusters();
         //this.checkNoFlags(); <- this needs to check for linked flags as well
         
+        if (silent) return this.errors
+
         if (this.errors.length === 0) App.openToast("success", i18next.t("toast.success.noErrors"));
         else App.openToast("error", this.errors[0]);
-
-        console.log(`${this.errors.length} errors in the layer`);
-        this.errors.forEach(error => { console.log(`  -> ${error}`); });
+        
     }
 
     // Check if there are any lanes
     checkNoLanes() {
         if (this.lanes.length === 0) {
-            this.errors.push("No lanes found");
+            this.errors.push(i18next.t("toast.error.noLanes"));
             return false;
         }
         return true;
@@ -144,34 +144,8 @@ export default class SquadCustomLayer {
         
         // If all lanes have the same length, no error
         if (lengthCounts.size === 1) return true;
-        
-        // If only one lane is different
-        if (lengthCounts.size === 2) {
-            const entries = Array.from(lengthCounts.entries());
-            const [length1, count1] = entries[0];
-            const [length2, count2] = entries[1];
-            
-            // Find which length appears only once (the outlier)
-            if (count1 === 1) {
-                const laneIndex = this.lanes.findIndex(lane => lane.clusters.length === length1);
-                const comparison = length1 < length2 ? "shorter" : "longer";
-                this.errors.push(`Lane ${laneIndex + 1} is ${comparison} (${length1} clusters) than the others (${length2} clusters)`);
-            } else if (count2 === 1) {
-                const laneIndex = this.lanes.findIndex(lane => lane.clusters.length === length2);
-                const comparison = length2 < length1 ? "shorter" : "longer";
-                this.errors.push(`Lane ${laneIndex + 1} is ${comparison} (${length2} clusters) than the others (${length1} clusters)`);
-            } else {
-                // Two different lengths but neither is a single outlier
-                this.errors.push(`Lanes have different lengths: ${count1} lane(s) with ${length1} clusters, ${count2} lane(s) with ${length2} clusters`);
-            }
-        } else {
-            // Multiple different lengths
-            const lengthSummary = Array.from(lengthCounts.entries())
-                .map(([length, count]) => `${count} lane(s) with ${length} clusters`)
-                .join(", ");
-            this.errors.push(`Lanes have different lengths: ${lengthSummary}`);
-        }
-        
+
+        this.errors.push(i18next.t("toast.error.diffLaneLength"));
         return false;
     }
 
