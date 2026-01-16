@@ -57,11 +57,14 @@
         .select2-container {
             pointer-events: none;
         }
-        // #menusContainer, .add-menu-section {
-        //     //display: none;
-        // }
         #menusContainer .menu-container .menu-header {
             padding: 0.5rem 0.4rem;;
+        }
+        .menu-header {
+            pointer-events: none;
+            .showHide-btn {
+                pointer-events: all;
+            }
         }
         .add-menu-section, .menu-content, .collapse-btn, .remove-btn, h2 {
             display: none;
