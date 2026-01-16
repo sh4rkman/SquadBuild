@@ -207,25 +207,16 @@ export default class SquadCalc {
             reader.readAsText(file);
         });
 
-        $(".btn-delete").on("click", () => {
-            this.minimap.deleteTargets();
-            this.minimap.deleteMarkers();
-            this.minimap.deleteArrows();
-            this.minimap.deleteRectangles();
-            this.minimap.deleteCircles();
-            this.minimap.deletePolylines();
-        });
+        $("#mapLayerMenu").find("button.layers").on("click", (event) => {
 
-        $("#download").on("click", () => {
-            this.saveMapStateToFile();
-        });
-
-        $("#save").on("click", () => {
-            this.saveMapStatetoURL();
-        });
-
-        $("#verify").on("click", () => {
-            this.layer.LayerValidator.verify();
+            if ($(event.currentTarget).hasClass("active")) { return; }
+            const VAL = $(event.currentTarget).attr("value");
+            $("#mapLayerMenu").find(".layers").removeClass("active");
+            $(".btn-"+VAL).addClass("active");
+            this.updateUrlParams({ type: VAL === "basemap" ? null : VAL });
+            localStorage.setItem("settings-map-mode", VAL);
+            this.userSettings.layerMode = VAL;
+            this.minimap.changeLayer();
         });
 
         this.changeFontSize();

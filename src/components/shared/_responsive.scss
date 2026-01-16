@@ -217,35 +217,22 @@
 @media screen and (width >= 48em) {
     /* On big screen, fix map&weapon Selectors on top corners */
     header {
-        .weaponSelector {
-            // fix to top left corner
-            left: 1em;
-            position: fixed;
-            width: auto;
-            .select2-container {
-                float: left;
-                font-size: 1em;
-            }
-            #ammoSelector {
-                padding-top: 3em;
-            }
-        }
-        .mapSelector {
-            // fix to top right corner
-            position: fixed;
-            left: 1em;
-            top: 0;
-            margin-top: 0;
-            width: auto;
-            .select2-container {
-                float: right;
-                font-size: 1em;
-                padding-bottom: 0.3em;
-            }
-            #layerSelector {
-                padding-top: 3em;
-            }
-        }
+        // .mapSelector {
+        //     // fix to top right corner
+        //     position: fixed;
+        //     left: 1em;
+        //     top: 0;
+        //     margin-top: 0;
+        //     width: auto;
+        //     .select2-container {
+        //         float: right;
+        //         font-size: 1em;
+        //         padding-bottom: 0.3em;
+        //     }
+        //     #layerSelector {
+        //         padding-top: 3em;
+        //     }
+        // }
     }
     #loader, #background {
         span {
@@ -257,21 +244,9 @@
             }
         }
     }
-    #classic_ui {
-        padding-top: 3em;
-        .coord {
-            img {
-                height: 45px;
-            }
-        }
-    }
-    #factionsDialog #factionVehicles .vehicle-card.selected .image a {
-        font-size: 1em;
-    }
-
+    
     @media (height >= 40em) {
         #mapLayerMenu{
-            left: 2%;
             .btn {
                 font-size: 1.4em;
                 width: 44px;

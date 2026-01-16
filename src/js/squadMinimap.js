@@ -121,11 +121,12 @@ export const squadMinimap = Map.extend({
      */
     changeLayer: function() {
         const OLDLAYER = this.activeLayer;
+        const LAYERMODE = $("#mapLayerMenu .active").attr("value");
 
         // Show spinner
         this.spin(true, this.spinOptions);
 
-        let imagePath = `${this.activeMap.mapURL}basemap`;
+        let imagePath = `${this.activeMap.mapURL}${LAYERMODE}`;
 
         // Use ImageOverlay for standard images
         imagePath = `${process.env.API_URL}${imagePath}.webp`;

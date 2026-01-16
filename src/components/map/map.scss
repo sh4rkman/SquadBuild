@@ -106,3 +106,89 @@ main {
     cursor: auto;
     pointer-events: auto !important;
 }
+
+
+#mapLayerMenu {
+    position: absolute;
+    bottom: 1.3em;
+    left: 1.3em;
+    width: 47px;
+    z-index: 1;
+    display: flex;
+    pointer-events: none;
+    .btn {
+        pointer-events: all;
+        position: relative;
+        width: 40px;
+        height: 40px;
+        margin: 0;
+        color: variables.$mainBGColor;
+        border: #979797 solid 1px;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: all 0.25s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        &:hover {
+            background-color: #979797;
+            svg {
+                transform: scale(1.1);
+            }
+        }
+        &.active {
+            background-color: variables.$mainColor;
+            border-top: variables.$mainColor;
+            border: variables.$mainColor;
+            svg path {
+                fill: white;
+            }
+        }
+        &:disabled {
+            pointer-events: none;
+            background-color: #888;
+            svg path {
+                fill: #383838;
+            }
+        }
+        svg {
+            height: 1em;
+            fill: variables.$mainBGColor;
+        }
+        &.btn-topomap svg {
+            width: 1.4em;
+            height: 1.4em;
+        }
+        &#btn-map-choices svg {
+            width: 1.3em;
+            height: 1.3em;
+        }
+    }
+}
+
+.mapLayerMenuWrapper {
+    position: relative; 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    &:hover .btnLayersGroup {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+.btnLayersGroup {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    svg {
+        pointer-events: none;
+    }
+}
