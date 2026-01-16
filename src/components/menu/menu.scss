@@ -57,7 +57,14 @@
         .select2-container {
             pointer-events: none;
         }
-        #menusContainer, .add-menu-section {
+        // #menusContainer, .add-menu-section {
+        //     //display: none;
+        // }
+
+        #menusContainer .menu-container .menu-header {
+            padding: 0.5rem 0.4rem;;
+        }
+        .add-menu-section, .menu-content, .collapse-btn, .remove-btn, h2 {
             display: none;
         }
     }
@@ -268,6 +275,13 @@
                 cursor: pointer;
                 background: none;
                 font-size: 1em;
+                padding: 0.25rem;
+                svg {
+                    pointer-events: none;
+                    display: block;
+                    width: 1.5em;
+                    fill: white;
+                }
             }
             .error-btn {
                 display:none;
