@@ -191,7 +191,7 @@ export default class VerticalMenu {
             
             // Create the main menu item wrapper
             const menuItemWrapper = document.createElement("div");
-            menuItemWrapper.className = "menu-item-wrapper";
+            menuItemWrapper.className = "menu-item-wrapper animate__animated animate__fadeInRight";
             menuItemWrapper.setAttribute("data-item-id", flagNumber);
             
             // Create the flag item (main item)
@@ -271,7 +271,7 @@ export default class VerticalMenu {
         if (subflagCount === 0) collapseFlagBtn.style.visibility = "visible";
         
         const subflagItem = document.createElement("div");
-        subflagItem.className = "subflag-item";
+        subflagItem.className = "subflag-item animate__animated animate__fadeInRight";
         subflagItem.setAttribute("data-subflag-id", subflagCount);
 
         //console.debug(`Lane: ${laneNumber}, Cluster${clusterNumber}, Flag:${subflagCount}`);
@@ -300,7 +300,7 @@ export default class VerticalMenu {
         const menuItemWrapper = button.closest(".menu-item-wrapper");
         const flagNumber = subflagItem.dataset.subflagId;
         const clusterNumber = menuItemWrapper.dataset.itemId;
-        const menuContainer = button.closest(".menu-container");
+        const menuContainer = button.closest(".menu-container ");
         const laneNumber = menuContainer.dataset.laneId;
         
         // Remove Flag from the map
@@ -328,7 +328,7 @@ export default class VerticalMenu {
 
         const menuContainer = document.createElement("div");
         menuContainer.style.setProperty("--lane-color", color);
-        menuContainer.className = "menu-container";
+        menuContainer.className = "menu-container animate__animated animate__fadeInRight";
         menuContainer.setAttribute("data-lane-id", this.laneCounter);
         
         const menuHeader = document.createElement("div");
@@ -489,6 +489,7 @@ export default class VerticalMenu {
         clusterErrorBtn.title = errorMsg;
         clusterErrorBtn.setAttribute("aria-label", errorMsg);
         
+        if (!flagId) return;
         // Re-number the remaining clusters
         // const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
         // remainingItems.forEach((item, index) => {
@@ -501,6 +502,8 @@ export default class VerticalMenu {
     removeErrorFromDOM(laneId, clusterId = null, flagId = null) {
         const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
         if (!menuContainer) return;
+        if (!flagId) return;
+        if (!clusterId) return;
         menuContainer.classList.remove("has-error");
     }
 

@@ -15,27 +15,25 @@
 </div>
 
 <div id="mapLayerMenu" oncontextmenu="return false;">
-
     <div class="mapLayerMenuWrapper">
-        <button type="button" id="btn-map-choices" class="btn animate__animated animate__fadeInRight" value="" aria-label="">
+        <button type="button" id="btn-map-choices" class="btn" value="" aria-label="">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M296.5 69.2C311.4 62.3 328.6 62.3 343.5 69.2L562.1 170.2C570.6 174.1 576 182.6 576 192C576 201.4 570.6 209.9 562.1 213.8L343.5 314.8C328.6 321.7 311.4 321.7 296.5 314.8L77.9 213.8C69.4 209.8 64 201.3 64 192C64 182.7 69.4 174.1 77.9 170.2L296.5 69.2zM112.1 282.4L276.4 358.3C304.1 371.1 336 371.1 363.7 358.3L528 282.4L562.1 298.2C570.6 302.1 576 310.6 576 320C576 329.4 570.6 337.9 562.1 341.8L343.5 442.8C328.6 449.7 311.4 449.7 296.5 442.8L77.9 341.8C69.4 337.8 64 329.3 64 320C64 310.7 69.4 302.1 77.9 298.2L112 282.4zM77.9 426.2L112 410.4L276.3 486.3C304 499.1 335.9 499.1 363.6 486.3L527.9 410.4L562 426.2C570.5 430.1 575.9 438.6 575.9 448C575.9 457.4 570.5 465.9 562 469.8L343.4 570.8C328.5 577.7 311.3 577.7 296.4 570.8L77.9 469.8C69.4 465.8 64 457.3 64 448C64 438.7 69.4 430.1 77.9 426.2z"/></svg>
         </button>
         <div class="btnLayersGroup">
-            <button type="button" class="btn btn-topomap layers animate__animated animate__fadeInRight" value="topomap" aria-label="Switch to topographic map">
+            <button type="button" class="btn btn-topomap layers" value="topomap" aria-label="Switch to topographic map">
                 <svg id="topomap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
                     <defs><linearGradient id="topomapGradient" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color: #d66916;"/><stop offset="30%" style="stop-color: #c27942;"/><stop offset="40%" style="stop-color: #c7c875;"/><stop offset="50%" style="stop-color: #629c61;"/><stop offset="100%" style="stop-color: #162015;"/></linearGradient></defs>
                     <path d="M144.1 179.2C173.8 127.7 228.6 96 288 96s114.2 31.7 143.9 83.2L540.4 368c12.3 21.3-3.1 48-27.7 48H63.3c-24.6 0-40-26.6-27.7-48L144.1 179.2z" fill="url(#topomapGradient)"/>
                 </svg>
             </button>
-            <button type="button" class="btn btn-terrainmap layers animate__animated animate__fadeInRight" value="terrainmap" aria-label="Switch to terrain map">
+            <button type="button" class="btn btn-terrainmap layers" value="terrainmap" aria-label="Switch to terrain map">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M560 160A80 80 0 1 0 560 0a80 80 0 1 0 0 160zM55.9 512l325.2 0 75 0 122.8 0c33.8 0 61.1-27.4 61.1-61.1c0-11.2-3.1-22.2-8.9-31.8l-132-216.3C495 196.1 487.8 192 480 192s-15 4.1-19.1 10.7l-48.2 79L286.8 81c-6.6-10.6-18.3-17-30.8-17s-24.1 6.4-30.8 17L8.6 426.4C3 435.3 0 445.6 0 456.1C0 487 25 512 55.9 512z"/></svg>
             </button>
-            <button type="button" class="btn btn-basemap layers animate__animated animate__fadeInRight" value="basemap" aria-label="Switch to base map">
+            <button type="button" class="btn btn-basemap layers" value="basemap" aria-label="Switch to base map">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M384 476.1L192 421.2l0-385.3L384 90.8l0 385.3zm32-1.2l0-386.5L543.1 37.5c15.8-6.3 32.9 5.3 32.9 22.3l0 334.8c0 9.8-6 18.6-15.1 22.3L416 474.8zM15.1 95.1L160 37.2l0 386.5L32.9 474.5C17.1 480.8 0 469.2 0 452.2L0 117.4c0-9.8 6-18.6 15.1-22.3z"/></svg>
             </button>
         </div>
     </div>
-
 </div>
 
 <section id="toast" class="info">
