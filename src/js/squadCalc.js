@@ -208,7 +208,6 @@ export default class SquadCalc {
         });
 
         $("#mapLayerMenu").find("button.layers").on("click", (event) => {
-
             if ($(event.currentTarget).hasClass("active")) { return; }
             const VAL = $(event.currentTarget).attr("value");
             $("#mapLayerMenu").find(".layers").removeClass("active");

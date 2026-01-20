@@ -37,6 +37,9 @@ export default class VerticalMenu {
         const toolBar = document.getElementById("toolBar");
         const toggleBtn = document.getElementById("toggleMenu");
         const mapWrapper = document.getElementById("mapWrapper");
+        const downloadBtn = document.getElementById("download");
+        const saveBtn = document.getElementById("save");
+        const verifyBtn = document.getElementById("verify");
 
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");
@@ -50,6 +53,10 @@ export default class VerticalMenu {
             toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
             toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
         });
+
+        downloadBtn.addEventListener("click", () => { App.saveMapStateToFile(); });
+        saveBtn.addEventListener("click", () => { App.saveMapStatetoURL(); });
+        verifyBtn.addEventListener("click", () => { App.layer.LayerValidator.verify(); });
 
     }
     
