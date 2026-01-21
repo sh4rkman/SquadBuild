@@ -6,7 +6,7 @@
     "dropTxt": "DROP A SAVE FILE HERE",
     "dropSubTxt": "current map will be erased",
     "flag": "Flag",
-    "menu" : {
+    "menu": {
         "buttons": {
             "verify": "VERIFY",
             "download": "DOWNLOAD",
@@ -24,7 +24,7 @@
         "main": "Main"
     },
     "toast": {
-        "success" : {
+        "success": {
             "copied": "Added to clipboard 📋",
             "noErrors": "No error in the layer! 👌",
             "mapSaved": "Map saved to file",
@@ -41,5 +41,34 @@
             "shortLanes": "Some lanes are too short (min: 3)",
             "noflags": "Some clusters don't have any flags"
         }
+    },
+    "maps": {
+        "AlBasrah": "Al Basrah",
+        "Anvil": "Anvil",
+        "Belaya": "Belaya",
+        "BlackCoast": "Black Coast",
+        "Chora": "Chora",
+        "Fallujah": "Fallujah",
+        "FoolsRoad": "Fool's Road",
+        "GooseBay": "Goose Bay",
+        "Gorodok": "Gorodok",
+        "Jensen": "Jensen",
+        "Harju": "Harju",
+        "Kamdesh": "Kamdesh",
+        "Kohat": "Kohat",
+        "Kokan": "Kokan",
+        "Lashkar": "Lashkar",
+        "Logar": "Logar",
+        "Manicouagan": "Manicouagan",
+        "Mestia": "Mestia",
+        "Mutaha": "Mutaha",
+        "Narva": "Narva",
+        "Narva_f": "Narva Fl.",
+        "Pacific": "Pacific Pr. Gr.",
+        "Sanxian": "Sanxian",
+        "Skorpo": "Skorpo",
+        "Sumari": "Sumari",
+        "Tallil": "Tallil",
+        "Yehorivka": "Yehorivka"
     }
 }

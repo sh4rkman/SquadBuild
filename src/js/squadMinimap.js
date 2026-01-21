@@ -96,7 +96,7 @@ export const squadMinimap = Map.extend({
 
 
     /**
-     * Initiate Heightmap & Grid then load layer
+     * Initiate Heightmap then load layer
      */
     draw: function(){
 

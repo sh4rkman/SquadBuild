@@ -85,12 +85,6 @@ export default class SquadSettings {
                 selector: "#damageRadiusSetting",
                 onChange: () => this.app.minimap.updateTargetsSpreads()
             },
-            targetGrid: {
-                key: "settings-target-grid",
-                default: false,
-                selector: "#targetGridSetting",
-                onChange: () => this.app.minimap.updateTargets()
-            },
             lineToTarget: {
                 key: "settings-line-to-target",
                 default: false,
@@ -411,20 +405,6 @@ export default class SquadSettings {
                     this.app.minimap.activeMarkers.eachLayer((marker) => { marker.updateIconSize(); });
                     this.app.minimap.activeTargetsMarkers.eachLayer((target) => { target.updateIcon(); });
                     this.app.minimap.activeWeaponsMarkers.eachLayer((weapon) => { weapon.updateIcon(); });
-                }
-            },
-            gridOpacity: {
-                key: "settings-grid-opacity",
-                min: 0,
-                default: 0.8,
-                max: 1,
-                selector: "#gridSlider",
-                ticksSelector: "#gridTicks",
-                tickValues: [0, 0.8, 1],
-                defaultTickIndex: 1,
-                formatTick: (val) => `${val * 100}%`,
-                onChange: () => {
-                    this.app.minimap.grid.setOpacity(this.gridOpacity);
                 }
             },
             zoomSensitivity: {

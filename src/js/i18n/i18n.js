@@ -1,6 +1,5 @@
 import i18next from "i18next";
 import enCommon from "./locales/en/common.json";
-import enMaps from "./locales/en/maps.json";
 
 /**
  * Update every label with the correct localization text
@@ -12,14 +11,12 @@ export function loadLanguage(LANGUAGES) {
         fallbackLng: "en",
         ns: [
             "settings",
-            "maps",
             "common",
         ],
         resources: {
             en: {
                 common: enCommon,
-                maps: enMaps,
-            }
+             }
         },
         interpolation: {
             escapeValue: false,
