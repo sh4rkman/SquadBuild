@@ -1,5 +1,6 @@
 import i18next from "i18next";
-import enCommon from "./locales/en/common.json";
+import enCommon from "./locales/en.json";
+import frCommon from "./locales/fr.json";
 
 /**
  * Update every label with the correct localization text
@@ -7,16 +8,35 @@ import enCommon from "./locales/en/common.json";
 export function loadLanguage(LANGUAGES) {
     const LANG_SELECTOR = $(".dropbtn4");
 
+    LANG_SELECTOR.select2({
+        dropdownCssClass: "dropbtn4",
+        dropdownParent: $("#helpDialog"),
+        minimumResultsForSearch: -1,
+    });
+
+    LANGUAGES.forEach(function(lng) { 
+        LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`); 
+    });
+
+    $(document).on("change", ".dropbtn4", function() {
+        i18next.changeLanguage(this.value, updateContent);
+        localStorage.setItem("settings-language", this.value);
+        $("html").attr("lang", this.value);
+    });
+
+
     i18next.init({
         fallbackLng: "en",
         ns: [
-            "settings",
             "common",
         ],
         resources: {
             en: {
                 common: enCommon,
-             }
+            },
+            fr: {
+                common: frCommon,
+            }
         },
         interpolation: {
             escapeValue: false,
@@ -28,19 +48,6 @@ export function loadLanguage(LANGUAGES) {
         getLanguage(LANGUAGES);
     });
 
-    LANG_SELECTOR.select2({
-        dropdownCssClass: "dropbtn4",
-        dropdownParent: $("#helpDialog"),
-        minimumResultsForSearch: -1,
-    });
-
-    LANGUAGES.forEach(function(lng) { LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`); });
-
-    $(document).on("change", ".dropbtn4", function() {
-        i18next.changeLanguage(this.value, updateContent);
-        localStorage.setItem("settings-language", this.value);
-        $("html").attr("lang", this.value);
-    });
 }
 
 /**

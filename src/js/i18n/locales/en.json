@@ -1,0 +1,82 @@
+{
+    "squad": "SQUAD",
+    "calc": "CALC",
+    "squadcalc": "SquadCalc",
+    "desc": "A Complete Mortar Calculator and map lane finder for SQUAD !",
+    "dropTxt": "DROP A SAVE FILE HERE",
+    "dropSubTxt": "current map will be erased",
+    "flag": "Flag",
+    "menu": {
+        "buttons": {
+            "settings": "SETTINGS",
+            "verify": "VERIFY",
+            "copyLink": "COPY LINK",
+            "download": "DOWNLOAD"
+        },
+        "lane": "Lane",
+        "cluster": "Cluster",
+        "add": "Add",
+        "addLane": "$t(menu.add) $t(menu.lane)"
+    },
+    "map": {
+        "team1": "Team 1",
+        "team2": "Team 2",
+        "main": "Main"
+    },
+    "toast": {
+        "success": {
+            "copied": "Added to clipboard 📋",
+            "noErrors": "No error in the layer! 👌",
+            "mapSaved": "Map saved to file",
+            "importSuccess": "Map imported successfully",
+            "dragToImport": "You can drop-in this file later to load it"
+        },
+        "error": {
+            "error": "Error!",
+            "fileNotSupported": "File not supported",
+            "copyFailed": "Failed to copy to clipboard 😐",
+            "noLanes": "The layer doesn't have any lane",
+            "diffLaneLength": "Lanes don't have the same length",
+            "emptyLanes": "Some lanes are empty",
+            "shortLanes": "Some lanes are too short (min: 3)",
+            "noflags": "Some clusters don't have any flags"
+        }
+    },
+    "settings": {
+        "settingsTitle": "Settings",
+        "useClassicCursor": "Use Classic Cursor",
+        "zoomSensitivity": "Zoom Sensitivity",
+        "fontSize": "Font Size",
+        "brightness": "Brightness",
+        "contrast": "Contrast"
+    },
+    "maps": {
+        "AlBasrah": "Al Basrah",
+        "Anvil": "Anvil",
+        "Belaya": "Belaya",
+        "BlackCoast": "Black Coast",
+        "Chora": "Chora",
+        "Fallujah": "Fallujah",
+        "FoolsRoad": "Fool's Road",
+        "GooseBay": "Goose Bay",
+        "Gorodok": "Gorodok",
+        "Jensen": "Jensen",
+        "Harju": "Harju",
+        "Kamdesh": "Kamdesh",
+        "Kohat": "Kohat",
+        "Kokan": "Kokan",
+        "Lashkar": "Lashkar",
+        "Logar": "Logar",
+        "Manicouagan": "Manicouagan",
+        "Mestia": "Mestia",
+        "Mutaha": "Mutaha",
+        "Narva": "Narva",
+        "Narva_f": "Narva Fl.",
+        "Pacific": "Pacific Pr. Gr.",
+        "Sanxian": "Sanxian",
+        "Skorpo": "Skorpo",
+        "Sumari": "Sumari",
+        "Tallil": "Tallil",
+        "Yehorivka": "Yehorivka"
+    }
+}

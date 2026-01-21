@@ -1,0 +1,82 @@
+{
+    "squad": "SQUAD",
+    "calc": "CALC",
+    "squadcalc": "SquadCalc",
+    "desc": "Un calculateur de mortier complet et un outil de recherche de couloirs pour SQUAD !",
+    "dropTxt": "DÉPOSEZ UN FICHIER DE SAUVEGARDE ICI",
+    "dropSubTxt": "la carte actuelle sera effacée",
+    "flag": "Drapeau",
+    "menu": {
+        "buttons": {
+            "settings": "PARAMÈTRES",
+            "verify": "VÉRIFIER",
+            "copyLink": "COPIER LE LIEN",
+            "download": "TÉLÉCHARGER"
+        },
+        "lane": "Couloir",
+        "cluster": "Groupe",
+        "add": "Ajouter",
+        "addLane": "$t(menu.add) $t(menu.lane)"
+    },
+    "map": {
+        "team1": "Équipe 1",
+        "team2": "Équipe 2",
+        "main": "Base principale"
+    },
+    "toast": {
+        "success": {
+            "copied": "Ajouté au presse-papiers 📋",
+            "noErrors": "Aucune erreur dans le calque ! 👌",
+            "mapSaved": "Carte enregistrée dans un fichier",
+            "importSuccess": "Carte importée avec succès",
+            "dragToImport": "Vous pourrez redéposer ce fichier plus tard pour le charger"
+        },
+        "error": {
+            "error": "Erreur !",
+            "fileNotSupported": "Fichier non pris en charge",
+            "copyFailed": "Échec de la copie dans le presse-papiers 😐",
+            "noLanes": "Le calque ne contient aucun couloir",
+            "diffLaneLength": "Les couloirs n'ont pas la même longueur",
+            "emptyLanes": "Certains couloirs sont vides",
+            "shortLanes": "Certains couloirs sont trop courts (min : 3)",
+            "noflags": "Certains groupes ne contiennent aucun drapeau"
+        }
+    },
+    "settings": {
+        "settingsTitle": "Paramètres",
+        "useClassicCursor": "Utiliser le curseur classique",
+        "zoomSensitivity": "Sensibilité du zoom",
+        "fontSize": "Taille de police",
+        "brightness": "Luminosité",
+        "contrast": "Contraste"
+    },
+    "maps": {
+        "AlBasrah": "Al Basrah",
+        "Anvil": "Anvil",
+        "Belaya": "Belaya",
+        "BlackCoast": "Black Coast",
+        "Chora": "Chora",
+        "Fallujah": "Fallujah",
+        "FoolsRoad": "Fool's Road",
+        "GooseBay": "Goose Bay",
+        "Gorodok": "Gorodok",
+        "Jensen": "Jensen",
+        "Harju": "Harju",
+        "Kamdesh": "Kamdesh",
+        "Kohat": "Kohat",
+        "Kokan": "Kokan",
+        "Lashkar": "Lashkar",
+        "Logar": "Logar",
+        "Manicouagan": "Manicouagan",
+        "Mestia": "Mestia",
+        "Mutaha": "Mutaha",
+        "Narva": "Narva",
+        "Narva_f": "Narva Fl.",
+        "Pacific": "Pacific Pr. Gr.",
+        "Sanxian": "Sanxian",
+        "Skorpo": "Skorpo",
+        "Sumari": "Sumari",
+        "Tallil": "Tallil",
+        "Yehorivka": "Yehorivka"
+    }
+}
