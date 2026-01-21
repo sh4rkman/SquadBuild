@@ -93,8 +93,8 @@ export class Cluster {
             icon: new DivIcon({
                 className: className,
                 html: html,
-                iconSize: [44, 22],
-                iconAnchor: [22, 11]
+                //iconSize: [44, 44],
+                //iconAnchor: [22, 22]
             })
         }).addTo(this.map.layerGroup);
 

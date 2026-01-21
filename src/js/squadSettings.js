@@ -348,27 +348,6 @@ export default class SquadSettings {
                     }
                 }
             },
-
-
-            // Map & UI
-            smoothMap: {
-                key: "settings-smooth-map",
-                default: false,
-                selector: "#mapAnimationSettings"
-            },
-            contextMenu: {
-                key: "settings-contextmenu",
-                default: true,
-                selector: "#contextMenuSettings"
-            },
-            highQualityImages: {
-                key: "settings-highquality-images",
-                default: false,
-                selector: null,  // Uses button, not checkbox
-                onLoad: (val) => {
-                    if (val) $(".btn-hd").addClass("active");
-                }
-            }
         };
     }
 
@@ -402,9 +381,14 @@ export default class SquadSettings {
                 defaultTickIndex: 1,
                 formatTick: (val) => `${val * 100}%`,
                 onChange: () => {
-                    this.app.minimap.activeMarkers.eachLayer((marker) => { marker.updateIconSize(); });
-                    this.app.minimap.activeTargetsMarkers.eachLayer((target) => { target.updateIcon(); });
-                    this.app.minimap.activeWeaponsMarkers.eachLayer((weapon) => { weapon.updateIcon(); });
+                    this.app.layer.lanes.forEach(lane => {
+                        lane.clusters.forEach(cluster => {
+                            cluster.updateMarker();
+                        });
+                    });
+
+                    // this.app.minimap.activeTargetsMarkers.eachLayer((target) => { target.updateIcon(); });
+                    // this.app.minimap.activeWeaponsMarkers.eachLayer((weapon) => { weapon.updateIcon(); });
                 }
             },
             zoomSensitivity: {
@@ -589,18 +573,17 @@ export default class SquadSettings {
         } else {
             // Default to basemap button
             $(".btn-basemap").addClass("active");
-            this.app.updateUrlParams({type: null});
         }
 
         // Apply map filter
         this.applyMapFilter();
 
         // Apply cursor setting
-        // if (this.cursor) {
-        //     $("#map").css("cursor", "default");
-        // } else {
-        //     $("#map").css("cursor", "crosshair");
-        // }
+        if (this.cursor) {
+            $("#map").css("cursor", "default");
+        } else {
+            $("#map").css("cursor", "crosshair");
+        }
 
     }
 

@@ -2,8 +2,7 @@
 
 #helpDialog {
     width: 94%;
-    height: 500px;
-    max-width: 600px;
+    max-width: 500px;
     font-size: 0.6em;
     font-weight: bold;
     #lngSelector {
@@ -48,22 +47,9 @@
     h3 {
         font-size: 1.3em;
     }
-    #panel2 {
-        table {
-            font-size: 0.95em;
-        }
-    }
     table {
         border: none;
         margin: 0 0 1.5em 3em;
-        &.shortcuts {
-            padding-top: 4em;
-            td {           
-                &:nth-child(1) {
-                    padding: 10px 20px 10px 0;
-                }
-            }
-        }
         &.userSettings {
             td {
                 padding: 0;
@@ -92,11 +78,10 @@
         &#links {
             bottom: 0;
             right: 0;
-            position: absolute;
             width: auto;
             font-size: 1.6em;
             float: right;
-            margin: 0 0.5em 0.5em 0;
+            margin: 1em 0.5em 0.5em 0;
             td {
                 border: none;
                 padding: 0 0.4em;

@@ -33,7 +33,7 @@
             .mapSelector {
                 display: none;
             }
-            svg{
+            svg {
                 fill: white;
                 display: block;
                 width: 20px;
@@ -47,18 +47,24 @@
             span {
                 display: none;
             }
-            svg{
+            svg {
                 fill: white;
                 display: block;
                 width: 20px;
                 height: 20px;
+            }
+            &:hover {
+                svg {
+                    transition: transform ease 0.2s;
+                    transform: scale(1.2);
+                }
             }
         }
         .select2-container {
             pointer-events: none;
         }
         #menusContainer .menu-container .menu-header {
-            padding: 0.5rem 0.4rem;;
+            padding: 0.5rem 0.4rem;
         }
         .menu-header {
             pointer-events: none;
@@ -102,9 +108,9 @@
             }
         }
         &#settings {
-            background-color: #444444;
+            background-color: #131313;
             &:hover {
-                background-color: #1f1f1f;
+                background-color: #0f0f0f;
             }
         }
         &#save {

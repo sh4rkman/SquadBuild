@@ -43,8 +43,9 @@ export default class SquadCalc {
         loadLanguage(this.supportedLanguages);
         this.layer = new SquadCustomLayer(this.minimap);
         this.loadMapStateFromURL();
-        console.log(`SquadLayerCreator v${this.version} Loaded!`);
+        console.log(`SquadLayerCreator v${this.version} Loaded! 🛠️`);
     }
+
 
     /**
      * Load the maps to the menu
@@ -61,31 +62,9 @@ export default class SquadCalc {
 
         // Add event listener
         this.MAP_SELECTOR.on("change", (event) => {
-
-            // Update the minimap with the selected map
             this.minimap.activeMap = MAPS.find((_, index) => index == event.target.value);
             this.minimap.clear(); 
             this.minimap.draw();
-
-            // Broadcast the map change to the session if needed
-            const broadcast = event.broadcast ?? true;
-
-            // Update the URL
-            if (broadcast) {
-                this.updateUrlParams({ map: this.minimap.activeMap.name, layer: null });
-            } else {
-                this.updateUrlParams({ map: this.minimap.activeMap.name });
-            }
-            
-            if (broadcast && this.session.ws && this.session.ws.readyState === WebSocket.OPEN) {
-                this.session.ws.send(
-                    JSON.stringify({
-                        type: "UPDATE_MAP",
-                        activeMap: this.MAP_SELECTOR.val(),
-                    })
-                );
-                console.debug(`Sent map update for map #${this.MAP_SELECTOR.val()}`);
-            }
         });
 
     }
@@ -99,31 +78,10 @@ export default class SquadCalc {
     }
 
     loadMinimap(){
-        const currentUrl = new URL(window.location.href);
-        let mapIndex;
-
-        // try to retrieve map from URL
-        if (currentUrl.searchParams.has("map")) {
-            const urlMapName = currentUrl.searchParams.get("map").toLowerCase();
-            mapIndex = MAPS.findIndex(map => map.name.toLowerCase() === urlMapName);
-            if (mapIndex === -1) { 
-                // user entered garbage, pick a random map & clean the url
-                mapIndex = Math.floor(Math.random() * MAPS.length); 
-                this.updateUrlParams({ layer: null });
-            }
-        } 
-        else { 
-            // mapIndex = Math.floor(Math.random() * MAPS.length); // pick a random map
-            mapIndex = 0; // New Basrah
-        }
-        
+        let mapIndex = 0; // New Basrah
         this.MAP_SELECTOR.val(mapIndex);
         this.minimap = new squadMinimap("map", this.MAPSIZE, MAPS[mapIndex]);
         this.minimap.draw();
-
-        // Update the URL & Layer
-        this.updateUrlParams({ map: this.minimap.activeMap.name });
-
     }
 
 
@@ -206,7 +164,6 @@ export default class SquadCalc {
             const VAL = $(event.currentTarget).attr("value");
             $("#mapLayerMenu").find(".layers").removeClass("active");
             $(".btn-"+VAL).addClass("active");
-            this.updateUrlParams({ type: VAL === "basemap" ? null : VAL });
             localStorage.setItem("settings-map-mode", VAL);
             this.userSettings.layerMode = VAL;
             this.minimap.changeLayer();
@@ -246,7 +203,7 @@ export default class SquadCalc {
         };
      
         // Global click listener for toast
-        document.querySelector("#toast").addEventListener("click", (event) => {
+        document.querySelector("#toast").addEventListener("click", () => {
             closeToast();
         });
 
@@ -318,29 +275,6 @@ export default class SquadCalc {
         }, 1300);
     }
 
-    /**
-     * Calculate heights for a given LatLng Point
-     * @param {LatLng} [latlng] - LatLng Point
-     * @returns {integer} - height in meters
-     */
-    switchUI(){
-        
-        if (this.ui == 0) {
-            this.loadMapUIMode();
-            if (this.minimap.hasMarkers()) $(".btn-delete, .btn-undo").show();
-            return;
-        }
-
-        $("main").addClass("hidden");
-        $("#classic_ui").removeClass("hidden");
-        $("header").removeClass("ui");
-        //$(".btn-delete").hide();
-        //$(".btn-undo").hide();
-        $("#mapLayerMenu").hide();
-        this.ui = 0;
-        localStorage.setItem("data-ui", 0);
-
-    }
 
     closeDialogOnClickOutside(dialog) {
         dialog.addEventListener("click", function(event) {
@@ -364,12 +298,9 @@ export default class SquadCalc {
     }
 
     loadMapUIMode(){
-        $("#classic_ui").addClass("hidden");
         $("main").removeClass("hidden");
-        $("header").addClass("ui");
         $("#mapLayerMenu").show();
         this.ui = 1;
-        //this.line.hide("none");
         localStorage.setItem("data-ui", 1);
         this.minimap.invalidateSize();
     }
@@ -615,58 +546,12 @@ export default class SquadCalc {
             this.openToast("error", "Invalid map data in URL", "");
         }
     }
-
-    
-    /**
-     * Updates the URL search parameters by applying the provided updates.
-     *
-     * This function reads the current URL's search parameters and applies the given key-value updates:
-     * - If a value is not null or undefined, the corresponding parameter gets added or updated.
-     * - If a value is null or undefined, the parameter is removed.
-     *
-     * After updating, the function reorganizes the parameters based on a defined order 
-     * (["map", "layer", "type", "session"]) to ensure consistency.
-     *
-     * @param {Object} updates - An object with keys and values to update in the URL. 
-     * For example: { map: "newMap", session: "abc123", layer: null }
-     */
-    updateUrlParams(updates = {}) {
-        const urlParams = new URLSearchParams(window.location.search);
-
-        // Apply updates (add or update parameters)
-        for (const [key, value] of Object.entries(updates)) {
-            if (value !== null && value !== undefined) {
-                urlParams.set(key, value);
-                
-            } else {
-                urlParams.delete(key);
-            }
-        }
-       
-        // Create a new URLSearchParams object for the sorted parameters
-        const sortedParams = new URLSearchParams();
-
-        // Add parameters in the order defined by paramOrder
-        ["map", "layer", "type", "session"].forEach((param) => {
-            if (urlParams.has(param)) {
-                sortedParams.set(param, urlParams.get(param));
-                urlParams.delete(param);
-            }
-        });
-
-        // Add any remaining parameters
-        for (const [key, value] of urlParams.entries()) sortedParams.set(key, value);
-
-        // Construct the new URL
-        const newUrl = `${window.location.pathname}?${sortedParams.toString()}`;
-        window.history.replaceState({}, "", newUrl);
-    }
     
 
     loadData(data){
         
         // MAP
-        $(".dropbtn").val(data.activeMap.id).trigger($.Event("change", { broadcast: true }));
+        $(".dropbtn").val(data.activeMap.id).trigger($.Event("change"));
 
         // MAINS
         let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale, lng: data.mains[0].position.y* this.minimap.gameToMapScale};

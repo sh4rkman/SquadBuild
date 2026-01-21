@@ -124,98 +124,12 @@
             }
         }
     }
-
-    /* -- H < 568px -- */
-    @media (height >= 35em) {
-        #classic_ui {
-            input {
-                height: 40px;
-            }
-            #saved {
-                font-size: 0.65em;
-            }
-            .results {
-                margin: 1.5em auto;
-            }
-        }
-
-
-    }
-    /* -- H < 800px -- */
-    @media (height >= 50em) {
-        #classic_ui {
-            padding-top: 1em;
-            .results {
-                font-size: 1.7em;
-                margin: 2em auto;
-            }
-            #saved {
-                font-size: 0.8em;
-            }
-        }
-    }
 }
 
-/* -- WIDTH < 568px -- */
-@media screen and (width <= 35em) {
-    #factionsDialog #factionVehicles {
-        .card-content {
-            padding: 0.3em;
-            .vehicle-icon {
-                width: 22px;
-                height: 22px;
-                margin-right: 0.5em;
-            }
-            .vehicle-info {
-                font-size: 0.8em;
-            }
-        }
-        .vehicle-info {
-            font-size: 0.8em;
-        }
-        #team1Vehicles {
-            .card-content {
-                .vehicle-icon {
-                    margin-left: 0.5em;
-                }
-            }
-        }
-        
-    }
-}
-
-/* -- WIDTH < 512px -- */
-@media screen and (width <= 32em) {
-    #factionsDialog #factionVehicles {
-        .card-content {
-            padding: 0.3em;
-            .vehicle-icon {
-                width: 15px;
-                height: 15px;
-                margin-right: 0.2em;
-                .vehicle-count {
-                    font-size: 1em;
-                }
-            }
-            .vehicle-info {
-                font-size: 0.6em;
-            }
-        }
-        #team1Vehicles {
-            .card-content {
-                .vehicle-icon {
-                    margin-left: 0.2em;
-                    margin-right: 0;
-                }
-            }
-        }
-    }
-} 
 
 /* ≥ 768px */
 
 @media screen and (width >= 48em) {
-    /* On big screen, fix map&weapon Selectors on top corners */
     #loader, #background {
         span {
             span {
@@ -234,38 +148,9 @@
                 width: 44px;
                 height: 44px;
             }
-            #sessionActions {
-                width: 44px;
-            }
             .mapLayerMenuSeparator {
                 margin-top: 20px;
             }
-        }
-    }
-
-    /* -- L*560px -- */
-    @media (height >= 35em) {
-        #classic_ui {
-            font-size: 25px;
-            padding-top: 5em;
-            input {
-                height: 60px;
-            }
-        }
-    }
-    /* -- L*730px -- */
-    @media (height >= 45em) {
-        #classic_ui {
-            padding-top: 5em;
-            input {
-                height: 70px;
-            }
-        }
-    }
-    /* -- L*800px -- */
-    @media (height >= 50em) {
-        #classic_ui {
-            font-size: 30px;
         }
     }
 }
@@ -286,12 +171,8 @@
             width: 44%;
             margin: 0 3% 2em;
         }
-        &#weaponInformation {
-            max-width: 600px;
-        }
         &#helpDialog {
             font-size: 0.7em;
-            height: 500px;
             width: 600px;
             table {
                width: 90%;
@@ -301,84 +182,11 @@
 }
 
 
-/* ≥ 1200px */
-
-@media screen and (width >= 62em) {
-    header {
-        .select2-container {
-            max-width: 230px;
-        }
-    }
-}
-
-
-/* ≥ 1400px */
-
-@media screen and (width >= 87.5em) {
-    header {
-        .select2-results__options {
-            font-size: 1em;
-        }
-    }
-}
-
 
 /* ≥ 1920px */
-
 @media screen and (width >= 124em) {
     /* ≥ 1920px & 1080 */
     @media (height >= 68em) {
-        header {
-            .weaponSelector {
-                padding: 2em 0 0 1.5em;
-                #ammoSelector {
-                    padding-top: 5em;
-                }
-            }
-            .mapSelector {
-                padding: 2em 1.5em 0 0;
-                #layerSelector {
-                    padding-top: 5em;
-                }
-            }
-            #weaponSelector,
-            #mapSelector,
-            #ammoSelector,
-            #layerSelector {
-                .select2-container {
-                    min-width: 350px;
-                    padding-bottom: 1em;
-                    font-size: 1.4em;
-                }
-                .select2-results__options {
-                    font-size: 1.2em;
-                    line-height: 1.3em;
-                    max-height: 1100px;
-                }
-                .select2-selection__placeholder {
-                    font-size: 1.1em;
-                }
-                .select2-selection__rendered {
-                    font-size: 1.2em;
-                }
-            }
-        }
-        #classic_ui {
-            padding-top: 7em;
-            input {
-                font-size: 1.7em;
-                height: 100px;
-            }
-            #results {
-                font-size: 1.5em;
-            }
-            #saved {
-                font-size: 1em;
-            }
-            .coord img {
-                height: 75px;
-            }
-        }
         .tippy-box {
             font-size: 200%;
         }
@@ -387,8 +195,6 @@
 
 /* Fix for mobile devices - prevent hover states from sticking on specific elements */
 @media (hover: none) {
-
-    // Map layer menu buttons
     #mapLayerMenu .btn:not(.active):hover {
         background-color: white !important;
         svg {
