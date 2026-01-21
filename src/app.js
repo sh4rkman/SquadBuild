@@ -31,11 +31,11 @@ import SquadCalc from "./js/squadCalc.js";
 var options = {
     supportedLanguages: [
         ["en", "EN"],
-        ["zh", "中文"],
-        ["uk", "UKR"],
-        ["ru", "РУС"],
-        ["fr", "FR"],
-        ["de", "DE"]
+        // ["zh", "中文"],
+        // ["uk", "UKR"],
+        // ["ru", "РУС"],
+        // ["fr", "FR"],
+        // ["de", "DE"]
     ],
     mapSize: 256,
     debug: false,

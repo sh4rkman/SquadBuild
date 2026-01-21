@@ -6,7 +6,7 @@
 
 footer {
     #footerButtons {
-        // display: flex;
+        display: flex;
         position: fixed;
         bottom: 0;
         right: 0;
@@ -21,10 +21,9 @@ footer {
         max-width: 1em;
         min-width: 3.2em;
         pointer-events: none;
-        display: none;
+        //display: none;
         &.expanded {
             max-width: 20em;
-            .legacyButton,
             .settingsButton {
                 .fab {
                     background-color: #333;
@@ -34,7 +33,6 @@ footer {
                 }
             }
         }
-        .legacyButton,
         .settingsButton,
         .menuButton {
             .fab {
@@ -42,42 +40,7 @@ footer {
             }
         }
     }
-    .fabs {
-        height: 2.5rem;
-        width: 2.5rem;
-        position: relative;
-        input {
-            display: none;
-        }
-        .fab {
-            background: #333;
-            border-radius: 50%;
-            height: 2.5rem;
-            width: 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-            transition: transform 0.2s ease, background-color 0.4s ease;
-            cursor: pointer;
-            pointer-events: all;
-            &:active {
-                transform: scale(0.85);
-            }
-            &:hover {
-                background: variables.$mainColor;
-                transform: scale(1.1);
-            }
-            svg {
-                fill: white;
-                height: 1em;
-                width: 1em;
-                transition: transform 0.3s ease;
-            }
-        }
-    }
+    
 }
 
 

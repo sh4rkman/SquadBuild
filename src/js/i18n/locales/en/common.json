@@ -8,10 +8,10 @@
     "flag": "Flag",
     "menu": {
         "buttons": {
+            "settings": "SETTINGS",
             "verify": "VERIFY",
-            "download": "DOWNLOAD",
             "copyLink": "COPY LINK",
-            "load": "LOAD"
+            "download": "DOWNLOAD"
         },
         "lane": "Lane",
         "cluster": "Cluster",

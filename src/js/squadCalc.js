@@ -271,14 +271,6 @@ export default class SquadCalc {
             $("#"+$(event.currentTarget).val()).addClass("active");
         });
 
-        $("#settingsControls button").on("click", (event) => {
-            if ($(event.currentTarget).hasClass("active")){ return;}
-            $("#settingsControls > .active").first().removeClass("active");
-            $(event.currentTarget).addClass("active");
-            $(".panel.active").removeClass("active");
-            $("#"+$(event.currentTarget).val()).addClass("active");
-        });
-
         this.show();
     }
 
