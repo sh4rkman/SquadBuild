@@ -260,26 +260,6 @@
             }
         }
     }
-    footer {
-        #footerButtons {
-            padding: 1em 1em 1em 2em;
-            gap: 1em;
-            max-width: 5em;
-            .fabs {
-                height: 3.5rem;
-                width: 3.5rem;
-                .fab {
-                    height: 3.5rem;
-                    width: 3.5rem;
-                    svg {
-                        height: 1.3em;
-                        width: 1.3em;
-                    }
-                }
-            }
-
-        }
-    }
 
     /* -- L*560px -- */
     @media (height >= 35em) {

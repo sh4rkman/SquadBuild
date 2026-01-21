@@ -40,6 +40,7 @@ export default class VerticalMenu {
         const downloadBtn = document.getElementById("download");
         const saveBtn = document.getElementById("save");
         const verifyBtn = document.getElementById("verify");
+        const settingsBtn = document.getElementById("settings");
 
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");
@@ -57,6 +58,7 @@ export default class VerticalMenu {
         downloadBtn.addEventListener("click", () => { App.saveMapStateToFile(); });
         saveBtn.addEventListener("click", () => { App.saveMapStatetoURL(); });
         verifyBtn.addEventListener("click", () => { App.layer.LayerValidator.verify(); });
+        settingsBtn.addEventListener("click", () => { $("#helpDialog")[0].showModal(); });
 
     }
     
