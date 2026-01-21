@@ -251,8 +251,13 @@ export default class SquadCalc {
             countdown = setTimeout(() => { closeToast(); }, 5000);
         };
      
+        // Global click listener for toast
+        document.querySelector("#toast").addEventListener("click", (event) => {
+            closeToast();
+        });
+
+
         flagInformation.addEventListener("close", function(){
-            
             // Remove listeners when closing weapon information to avoid stacking
             $("input[type=radio][name=angleChoice]").off();
             $(".heightPadding input").off();
