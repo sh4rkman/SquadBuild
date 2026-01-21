@@ -1,4 +1,4 @@
-import { MAPS, initMapsProperties } from "./data/maps.js";
+import { MAPS, initMapsProperties } from "../data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
 import { loadLanguage } from "./i18n/i18n.js";
 import SquadSettings from "./squadSettings.js";
@@ -56,7 +56,7 @@ export default class SquadCalc {
         
         // Load maps 
         MAPS.forEach((map, i) => {
-            this.MAP_SELECTOR.append(`<option data-i18n="maps:${map.name}" value="${i}"></option>`);
+            this.MAP_SELECTOR.append(`<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
         });        
 
         // Add event listener
