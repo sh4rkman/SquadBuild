@@ -42,6 +42,14 @@
             "noflags": "Some clusters don't have any flags"
         }
     },
+    "settings": {
+        "settingsTitle": "Settings",
+        "useClassicCursor": "useClassicCursor",
+        "zoomSensitivity": "Zoom Sensitivity",
+        "fontSize": "Font Size",
+        "brightness": "Brightness",
+        "contrast": "Contrast"
+    },
     "maps": {
         "AlBasrah": "Al Basrah",
         "Anvil": "Anvil",
