@@ -225,7 +225,20 @@ $toastDistanceFromBottom: 40px;
     }
 }
 
+.timer-animation {
+    animation: countdown 5s linear forwards;
+}
 
+#timer {
+    width: 0%;
+    height: 4px;
+    background: var(--primary);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-top-right-radius: 5px;
+    box-shadow: 0 0 8px var(--primary);
+}
 
 @keyframes countdown {
     from {
