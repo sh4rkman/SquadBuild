@@ -349,7 +349,6 @@ export class Flag {
         this.nameText.addTo(this.map.layerGroup);
         this.polyline.addTo(this.map.layerGroup);
         this.polylineLink.addTo(this.map.layerGroup);
-        this.capZone.show();
     }
 
     hide() {
