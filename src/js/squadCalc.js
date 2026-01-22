@@ -199,7 +199,7 @@ export default class SquadCalc {
             toast.querySelector("p").innerHTML = text;
         
             // Start a new countdown
-            countdown = setTimeout(() => { closeToast(); }, 5000);
+            //countdown = setTimeout(() => { closeToast(); }, 5000);
         };
      
         // Global click listener for toast

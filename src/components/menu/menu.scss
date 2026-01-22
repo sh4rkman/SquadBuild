@@ -121,7 +121,7 @@
         }
         &#verify {
             background-color: #c47500;
-            display: none;
+            //display: none;
             &:hover {
                 background-color: #a06000;
             }
@@ -238,10 +238,7 @@
             margin-top: 1em;
         }
         &.has-error {
-            // .menu-header {
-            //     background: red;
-            // }
-            .menu-header .error-btn {
+            .menu-header .lane-error-btn {
                 display: flex;
             }
             .menu-item .error-btn {
@@ -285,7 +282,7 @@
                     color: firebrick;
                 }
             }
-            .showHide-btn, .error-btn {
+            .showHide-btn, .lane-error-btn {
                 cursor: pointer;
                 background: none;
                 font-size: 1em;
@@ -297,8 +294,8 @@
                     fill: white;
                 }
             }
-            .error-btn {
-                display:none;
+            .lane-error-btn {
+                display: none;
             }
         }
     }

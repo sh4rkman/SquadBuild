@@ -158,18 +158,12 @@ export default class VerticalMenu {
     }
     
     toggleLaneCollapse(container) {
-        const menuContent = container.querySelector(".menu-content");
         const collapseBtn = container.querySelector(".collapse-btn");
         const isCollapsed = container.classList.toggle("collapsed");
-        
-        if (isCollapsed) {
-            menuContent.style.display = "none";
-            collapseBtn.textContent = "▶";
-        } else {
-            menuContent.style.display = "block";
-            collapseBtn.textContent = "▼";
-        }
+
+        collapseBtn.textContent = isCollapsed ? "▶" : "▼";
     }
+
     
     toggleFlagCollapse(button) {
         const menuItemWrapper = button.closest(".menu-item-wrapper");
@@ -227,9 +221,9 @@ export default class VerticalMenu {
             const buttonGroup = document.createElement("div");
             buttonGroup.className = "button-group";
             
-            const errorBtn = document.createElement("button");
-            errorBtn.className = "error-btn";
-            errorBtn.textContent = "⚠️";
+            // const errorBtn = document.createElement("button");
+            // errorBtn.className = "error-btn";
+            // errorBtn.textContent = "⚠️";
 
             const addSubflagBtn = document.createElement("button");
             addSubflagBtn.className = "add-subflag-btn";
@@ -242,7 +236,7 @@ export default class VerticalMenu {
             removeBtn.title = "Remove Cluster";
             
             
-            buttonGroup.appendChild(errorBtn);
+            //buttonGroup.appendChild(errorBtn);
             buttonGroup.appendChild(addSubflagBtn);
             buttonGroup.appendChild(removeBtn);
             
@@ -349,9 +343,9 @@ export default class VerticalMenu {
         collapseBtn.textContent = "▼";
         collapseBtn.title = "Collapse/Expand lane";
         
-        const errorBtn = document.createElement("button");
-        errorBtn.className = "error-btn";
-        errorBtn.textContent = "⚠️";
+        // const errorBtn = document.createElement("button");
+        // errorBtn.className = "lane-error-btn";
+        // errorBtn.textContent = "⚠️";
 
         const title = document.createElement("h2");
         title.textContent = menuName;
@@ -367,7 +361,7 @@ export default class VerticalMenu {
         menuHeader.appendChild(collapseBtn);
         menuHeader.appendChild(showHideBtn);
         menuHeader.appendChild(title);
-        menuHeader.appendChild(errorBtn);
+        //menuHeader.appendChild(errorBtn);
         menuHeader.appendChild(removeBtn);
         
         const menuContent = document.createElement("div");
@@ -375,13 +369,7 @@ export default class VerticalMenu {
         
         const menuItems = document.createElement("div");
         menuItems.className = "menu-items";
-        
-       
-        // const input = document.createElement("input");
-        // input.type = "text";
-        // input.className = "new-item-input";
-        // input.placeholder = "New item...";
-        
+                
         const addItemConfirmBtn = document.createElement("button");
         addItemConfirmBtn.className = "add-item-confirm-btn";
         addItemConfirmBtn.textContent = "Add";    
@@ -473,48 +461,6 @@ export default class VerticalMenu {
         });
     }
 
-    // Call this from the map when a cluster is deleted
-    setErrorFromDOM(errorMsg, laneId, clusterId = null, flagId = null) {
-
-        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
-        if (!menuContainer) return;
-        menuContainer.classList.add("has-error");
-
-        // Add a tooltip on ⚠️
-        const laneErrorBtn = menuContainer.querySelector(".error-btn");
-        if (!laneErrorBtn) return;
-        laneErrorBtn.title = errorMsg;
-        laneErrorBtn.setAttribute("aria-label", errorMsg);
-
-
-        if (!clusterId) return;
-
-        const menuItemWrapper = menuContainer.querySelector(`[data-item-id="${clusterId}"]`);
-        if (!menuItemWrapper) return;
-        
-        // Add a tooltip on ⚠️
-        const clusterErrorBtn = menuContainer.querySelector(".error-btn");
-        if (!clusterErrorBtn) return;
-        clusterErrorBtn.title = errorMsg;
-        clusterErrorBtn.setAttribute("aria-label", errorMsg);
-        
-        if (!flagId) return;
-        // Re-number the remaining clusters
-        // const remainingItems = menuContainer.querySelectorAll(".menu-item-wrapper");
-        // remainingItems.forEach((item, index) => {
-        //     item.dataset.itemId = index;
-        //     const label = item.querySelector(".item-label");
-        //     label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
-        // });
-    }
-
-    removeErrorFromDOM(laneId, clusterId = null, flagId = null) {
-        const menuContainer = this.menusContainer.querySelector(`[data-lane-id="${laneId}"]`);
-        if (!menuContainer) return;
-        if (!flagId) return;
-        if (!clusterId) return;
-        menuContainer.classList.remove("has-error");
-    }
 
     // Call this from the map when a flag is deleted
     removeFlagFromDOM(laneId, clusterId, flagId) {

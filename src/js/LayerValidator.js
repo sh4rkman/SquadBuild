@@ -8,20 +8,27 @@ export default class LayerValidator {
     }
 
     verify(silent) {
-        this.errors = []; // clear existing errors
-        
+
+        this.errors = [];
+
         // Collect all specific error messages
         this.checkNoLanesInLayer();
         this.checkNoClustersInLanes();
-        this.checkLanesLengths();
+        //this.checkLanesLengths();
         this.checkTooSmallClusters();
-        this.checkNoFlags();
+        //this.checkNoFlags();
         
+        console.log("Validation errors:", this.errors);
+
+
+
         if (silent) return this.errors;
 
         if (this.errors.length === 0) App.openToast("success", i18next.t("toast.success.noErrors"));
         else App.openToast("error", this.errors[0]);
     }
+
+
 
 
     // Check if there are any lanes
@@ -34,9 +41,7 @@ export default class LayerValidator {
         this.data.lanes.forEach((lane, index) => {
             if (lane.clusters.length === 0) {
                 this.errors.push(`Lane ${index + 1} is empty`);
-                App.menu.setErrorFromDOM("Lane is empty", index);
-            } else {
-                App.menu.removeErrorFromDOM(index);
+                lane.error = true;
             }
         });
     }
@@ -61,14 +66,12 @@ export default class LayerValidator {
 
     // Check if any lane is too short
     checkTooSmallClusters() {
-        let hasErrors = false;
         this.data.lanes.forEach((lane, index) => {
             if (lane.clusters.length > 0 && lane.clusters.length <= 2) {
                 this.errors.push(`Lane ${index + 1} has only ${lane.clusters.length} cluster(s), minimum is 3`);
-                hasErrors = true;
+                lane.error = true;
             }
         });
-        return !hasErrors;
     }
 
 
@@ -96,12 +99,9 @@ export default class LayerValidator {
                 const key = `${laneIndex}:${clusterIndex}`;
                 const hasLocalFlags = cluster.flags.length > 0;
                 const hasLinkedFlag = linkedTargets.has(key);
-
                 if (!hasLocalFlags && !hasLinkedFlag) {
                     this.errors.push(`Lane ${laneIndex + 1}, Cluster ${clusterIndex + 1} has no flags`);
-                    App.menu.setErrorFromDOM("Cluster is empty", laneIndex, clusterIndex);
-                } else {
-                    App.menu.removeErrorFromDOM(laneIndex, clusterIndex);
+                    cluster.error = true;
                 }
             });
         });
