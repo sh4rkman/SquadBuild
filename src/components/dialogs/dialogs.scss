@@ -12,16 +12,6 @@ dialog {
     font-size: 0.6em;
     max-width: 700px;
     overflow: visible;
-    &#factionsDialog {
-        max-width: 1600px;
-        max-height: 100%;
-        width: 100%;
-        height: 100%;
-        .select2-results__options {
-            max-height: 70vh;
-            overflow-y: scroll;
-        }
-    }
     &::backdrop {
         backdrop-filter: none;
     }

@@ -20,8 +20,8 @@ export default class SquadCustomLayer {
 
     createMains() {
         this.clear();
-        this.main1 = new Cluster(this.map, null, { lat: -200, lng: 200 }, true, `${i18next.t("map.team1")} ${i18next.t("map.main")}`, "");
-        this.main2 = new Cluster(this.map, null, { lat: -75, lng: 75 }, true, `${i18next.t("map.team2")} ${i18next.t("map.main")}`, "");
+        this.main1 = new Cluster(this.map, null, { lat: -200, lng: 200 }, true, "team1", "");
+        this.main2 = new Cluster(this.map, null, { lat: -75, lng: 75 }, true, "team2", "");
     }
 
 

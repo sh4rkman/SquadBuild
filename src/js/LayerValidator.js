@@ -1,40 +1,29 @@
-import { App } from "../app.js";
-import i18next from "i18next";
-
 export default class LayerValidator {
 
     constructor(layer) {
         this.data = layer;
     }
 
-    verify(silent) {
+    verify() {
 
         this.errors = [];
 
         // Collect all specific error messages
         this.checkNoLanesInLayer();
         this.checkNoClustersInLanes();
-        //this.checkLanesLengths();
+        this.checkLanesLengths();
         this.checkTooSmallClusters();
-        //this.checkNoFlags();
+        this.checkNoFlags();
         
-        console.log("Validation errors:", this.errors);
-
-
-
-        if (silent) return this.errors;
-
-        if (this.errors.length === 0) App.openToast("success", i18next.t("toast.success.noErrors"));
-        else App.openToast("error", this.errors[0]);
+        return this.errors;
     }
-
-
 
 
     // Check if there are any lanes
     checkNoLanesInLayer() {
-        if (this.data.lanes.length === 0) this.errors.push(i18next.t("toast.error.noLanes"));
+        if (this.data.lanes.length === 0) this.errors.push("The layer doesn't have any lanes");
     }
+
 
     // Check if any lane is empty
     checkNoClustersInLanes() {
@@ -46,23 +35,25 @@ export default class LayerValidator {
         });
     }
 
+
     // Check if all lanes have the same length
     checkLanesLengths() {
-        // if (this.data.lanes.length < 2) return true;
+        if (this.data.lanes.length < 2) return true;
         
-        // // Count how many lanes have each length
-        // const lengthCounts = new Map();
-        // this.data.lanes.forEach(lane => {
-        //     const length = lane.clusters.length;
-        //     lengthCounts.set(length, (lengthCounts.get(length) || 0) + 1);
-        // });
+        // Count how many lanes have each length
+        const lengthCounts = new Map();
+        this.data.lanes.forEach(lane => {
+            const length = lane.clusters.length;
+            lengthCounts.set(length, (lengthCounts.get(length) || 0) + 1);
+        });
         
-        // // If all lanes have the same length, no error
-        // if (lengthCounts.size === 1) return true;
+        // If all lanes have the same length, no error
+        if (lengthCounts.size === 1) return true;
 
-        // this.errors.push(i18next.t("toast.error.diffLaneLength"));
-        // return false;
+        this.errors.push("Lanes don't have the same length");
+        return false;
     }
+
 
     // Check if any lane is too short
     checkTooSmallClusters() {
@@ -106,6 +97,5 @@ export default class LayerValidator {
             });
         });
     }
-
 
 }

@@ -9,8 +9,14 @@ $flag-circle-opacity: 0.2;
     font-size: var(--font-size-objtext);
     font-family: roboto, Verdana, Geneva, Tahoma, sans-serif;
     letter-spacing: 0.02em;
-    align-content: center;
-    display: grid;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    span {
+        display: inline;
+    }
 }
 
 main #map .leaflet-pane .leaflet-marker-pane .flag {

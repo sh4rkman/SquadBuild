@@ -101,6 +101,10 @@ export class Cluster {
         // Style the flag with it's own color
         this.flag.getElement().style.outline = `3px solid ${this.color}`;
 
+        let name; 
+        if (this.name != "") name = `<span data-i18n="common:map.${this.name}">${i18next.t("common:map." + this.name)}</span> <span data-i18n="common:map.main">${i18next.t("common:map.main")}</span>`;
+        else name = "";
+
         if (this.nameText) this.nameText.removeFrom(this.layerGroup).remove();
         this.nameText = new Marker(this.latlng, {
             interactive: false,
@@ -108,7 +112,7 @@ export class Cluster {
             icon: new DivIcon({
                 className: "objText",
                 keyboard: false,
-                html: this.name,
+                html: name,
                 iconSize: [300, 20],
                 iconAnchor: App.userSettings.circlesFlags ? [150, 38] : [150, 32],
                 shadowUrl: "../img/icons/markers/weapons/marker_shadow.webp",

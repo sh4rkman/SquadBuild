@@ -313,7 +313,7 @@ export default class SquadCalc {
         this.layer.borders.bounds.forEach(bound => { borders.push(bound._latlng); });
         borders.push(this.layer.borders.bounds[0]._latlng);
 
-        this.layer.LayerValidator.verify(true);
+        this.layer.LayerValidator.verify();
 
         const metadata = {
             "created": new Date().toISOString(),
