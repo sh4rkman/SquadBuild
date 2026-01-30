@@ -538,8 +538,6 @@ export default class SquadCalc {
             const decompressed = LZString.decompressFromEncodedURIComponent(compressed);
             const data = JSON.parse(decompressed);
             
-            // Restore your state here
-            console.log("Loaded data:", data);
             this.loadData(data);
             
             this.openToast("success", "Map loaded from URL", "");
