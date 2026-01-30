@@ -554,9 +554,9 @@ export default class SquadCalc {
     versionToNumber(version) {
         return Number(
             version
-            .split('.')
-            .map(v => v.padStart(3, '0')) // 3 digits per segment
-            .join('')
+                .split(".")
+                .map(v => v.padStart(3, "0")) // 3 digits per segment
+                .join("")
         );
     }
 

@@ -3,7 +3,6 @@ import { Cluster } from "./cluster.js";
 import { Borders } from "./borders.js";
 import Lane from "./lane.js";
 import LayerValidator from "./LayerValidator.js";
-import i18next from "i18next";
 
 
 export default class SquadCustomLayer {
