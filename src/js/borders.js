@@ -137,7 +137,7 @@ export class Borders {
     }
 
 
-    loadFromData(borderData) {
+    loadFromData(borderData, compatibilityMode) {
 
         if (!borderData) return;
 
@@ -146,15 +146,31 @@ export class Borders {
         this.bounds = [];
 
         // Create bounds from imported data
-        borderData.forEach(boundData => {
-            let icon = new Icon({
-                iconUrl: "border.webp",
-                iconSize: [10, 10],
-                iconAnchor: [5, 5],
+
+        if (!compatibilityMode) {
+            borderData.forEach(boundData => {
+                let icon = new Icon({
+                    iconUrl: "border.webp",
+                    iconSize: [10, 10],
+                    iconAnchor: [5, 5],
+                });
+                console.log(boundData, );
+                const latlng = [-boundData.x * this.map.gameToMapScale / 100, boundData.y * this.map.gameToMapScale / 100];
+                this.bounds.push(new Bound(latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup));
             });
-            const latlng = [boundData.lat, boundData.lng];
-            this.bounds.push(new Bound(latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup));
-        });
+        } else {
+            borderData.forEach(boundData => {
+                let icon = new Icon({
+                    iconUrl: "border.webp",
+                    iconSize: [10, 10],
+                    iconAnchor: [5, 5],
+                });
+                const latlng = [boundData.lat, boundData.lng];
+                this.bounds.push(new Bound(latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup));
+            });
+        }
+
+
 
         this.polygon.addTo(this.map.layerGroup);
         this.polyline.addTo(this.map.layerGroup);

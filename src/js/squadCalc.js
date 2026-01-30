@@ -306,12 +306,17 @@ export default class SquadCalc {
     }
 
     getAppState() {
-        const SCALE = this.minimap.mapToGameScale;
+        const SCALE = this.minimap.mapToGameScale * 100;
         const lanes = [];
 
-        const borders = [];
-        this.layer.borders.bounds.forEach(bound => { borders.push(bound._latlng); });
-        borders.push(this.layer.borders.bounds[0]._latlng);
+        const borders = this.layer.borders.bounds.map(bound => ({
+            x: -bound._latlng.lat / this.minimap.gameToMapScale * 100,
+            y: bound._latlng.lng / this.minimap.gameToMapScale * 100
+        }));
+        borders.push({
+            x: -this.layer.borders.bounds[0]._latlng.lat / this.minimap.gameToMapScale * 100,
+            y: this.layer.borders.bounds[0]._latlng.lng / this.minimap.gameToMapScale * 100
+        });
 
         this.layer.LayerValidator.verify();
 
@@ -334,15 +339,15 @@ export default class SquadCalc {
         };
 
         if (this.layer.main1.protectionZone.type === "circle") {
-            protectionZone1.radius = this.layer.main1.protectionZone.radius;
+            protectionZone1.radius = this.layer.main1.protectionZone.radius * 100;
         } else if (this.layer.main1.protectionZone.type === "rectangle") {
             protectionZone1.size = {
-                "x": this.layer.main1.protectionZone.sizeX,
-                "y": this.layer.main1.protectionZone.sizeY
+                "x": this.layer.main1.protectionZone.sizeX * 100,
+                "y": this.layer.main1.protectionZone.sizeY * 100
             };
             protectionZone1.rotation = this.layer.main1.protectionZone.rotation;
         }
-        protectionZone1.noDeployRadius = this.layer.main1.protectionZone.noDeployRadius;
+        protectionZone1.noDeployRadius = this.layer.main1.protectionZone.noDeployRadius * 100;
 
         const main1 = {
             "id": 0,
@@ -359,15 +364,15 @@ export default class SquadCalc {
         };
 
         if (this.layer.main2.protectionZone.type === "circle") {
-            protectionZone2.radius = this.layer.main2.protectionZone.radius;
+            protectionZone2.radius = this.layer.main2.protectionZone.radius * 100;
         } else if (this.layer.main2.protectionZone.type === "rectangle") {
             protectionZone2.size = {
-                "x": this.layer.main2.protectionZone.sizeX,
-                "y": this.layer.main2.protectionZone.sizeY
+                "x": this.layer.main2.protectionZone.sizeX * 100,
+                "y": this.layer.main2.protectionZone.sizeY * 100
             };
             protectionZone2.rotation = this.layer.main2.protectionZone.rotation;
         }
-        protectionZone2.noDeployRadius = this.layer.main2.protectionZone.noDeployRadius;
+        protectionZone2.noDeployRadius = this.layer.main2.protectionZone.noDeployRadius * 100;
 
         const main2 = {
             "id": 1,
@@ -414,14 +419,14 @@ export default class SquadCalc {
                     if (flag.capZone.type === "circle") {
                         flagData.capZone = {
                             "type": flag.capZone.type,
-                            "radius": flag.capZone.radius
+                            "radius": flag.capZone.radius * 100
                         };
                     } else if (flag.capZone.type === "rectangle") {
                         flagData.capZone = {
                             "type": flag.capZone.type,
                             "size": {
-                                "x": flag.capZone.rectX,
-                                "y": flag.capZone.rectY
+                                "x": flag.capZone.rectX * 100,
+                                "y": flag.capZone.rectY * 100
                             },
                             "rotation": flag.capZone.rotation
                         };
@@ -429,8 +434,8 @@ export default class SquadCalc {
                         flagData.capZone = {
                             "type": flag.capZone.type,
                             "size": {
-                                "x": flag.capZone.capsX,
-                                "y": flag.capZone.capsY
+                                "x": flag.capZone.capsX * 100,
+                                "y": flag.capZone.capsY * 100
                             },
                             "rotation": flag.capZone.capsRotation
                         };
@@ -548,28 +553,45 @@ export default class SquadCalc {
     }
     
 
+    versionToNumber(version) {
+        return Number(
+            version
+            .split('.')
+            .map(v => v.padStart(3, '0')) // 3 digits per segment
+            .join('')
+        );
+    }
+
     loadData(data){
-        
+
+        let scale = 1;
+        let compatibilityMode = true;
+
+        if (this.versionToNumber(data.metadata.squadcalcBuilderVersion) >= this.versionToNumber("1.0.0")) {
+            scale = 100;
+            compatibilityMode = false;
+        }
+
         // MAP
         $(".dropbtn").val(data.activeMap.id).trigger($.Event("change"));
 
         // MAINS
-        let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale, lng: data.mains[0].position.y* this.minimap.gameToMapScale};
-        let main2LatLng = {lat: -data.mains[1].position.x * this.minimap.gameToMapScale, lng: data.mains[1].position.y* this.minimap.gameToMapScale};
+        let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale / scale, lng: data.mains[0].position.y* this.minimap.gameToMapScale / scale};
+        let main2LatLng = {lat: -data.mains[1].position.x * this.minimap.gameToMapScale / scale, lng: data.mains[1].position.y* this.minimap.gameToMapScale / scale};
         this.layer.main1.setLatlng(main1LatLng);
         this.layer.main1.protectionZone.setType(data.mains[0].protectionZone.type);
-        this.layer.main1.protectionZone.setRadius(data.mains[0].protectionZone.radius || 250);
-        this.layer.main1.protectionZone.setNoDeployRadius(data.mains[0].protectionZone.noDeployRadius || 100);
-        this.layer.main1.protectionZone.setRectX(data.mains[0].protectionZone.size?.x || 100);
-        this.layer.main1.protectionZone.setRectY(data.mains[0].protectionZone.size?.y || 80);
+        this.layer.main1.protectionZone.setRadius(data.mains[0].protectionZone.radius / scale || 25000);
+        this.layer.main1.protectionZone.setNoDeployRadius(data.mains[0].protectionZone.noDeployRadius / scale || 10000);
+        this.layer.main1.protectionZone.setRectX(data.mains[0].protectionZone.size?.x / scale || 10000);
+        this.layer.main1.protectionZone.setRectY(data.mains[0].protectionZone.size?.y / scale || 8000);
         this.layer.main1.protectionZone.setRotation(data.mains[0].protectionZone.rotation || 0);
         this.layer.main1.protectionZone.hide();
         this.layer.main2.setLatlng(main2LatLng);
         this.layer.main2.protectionZone.setType(data.mains[1].protectionZone.type);
-        this.layer.main2.protectionZone.setRadius(data.mains[1].protectionZone.radius || 100);
-        this.layer.main2.protectionZone.setNoDeployRadius(data.mains[1].protectionZone.noDeployRadius || 100);
-        this.layer.main2.protectionZone.setRectX(data.mains[1].protectionZone.size?.x || 100);
-        this.layer.main2.protectionZone.setRectY(data.mains[1].protectionZone.size?.y || 80);
+        this.layer.main2.protectionZone.setRadius(data.mains[1].protectionZone.radius / scale || 10000);
+        this.layer.main2.protectionZone.setNoDeployRadius(data.mains[1].protectionZone.noDeployRadius / scale || 10000);
+        this.layer.main2.protectionZone.setRectX(data.mains[1].protectionZone.size?.x / scale || 10000);
+        this.layer.main2.protectionZone.setRectY(data.mains[1].protectionZone.size?.y / scale || 8000);
         this.layer.main2.protectionZone.setRotation(data.mains[1].protectionZone.rotation || 0);
         this.layer.main2.protectionZone.hide();
 
@@ -581,7 +603,7 @@ export default class SquadCalc {
             lane.clusters?.forEach(cluster => {
                 if (cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
                 this.menu.addCluster(container);
-                let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale, lng: cluster.position.y * this.minimap.gameToMapScale};
+                let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale / scale, lng: cluster.position.y * this.minimap.gameToMapScale / scale};
                 this.layer.lanes[lane.id-1].clusters[cluster.id-1].setLatlng(latlng);
 
                 // FLAG-LOADING
@@ -589,15 +611,15 @@ export default class SquadCalc {
                     const menuItemWrapper = container.querySelector(`[data-item-id="${cluster.id-1}"]`);
                     const addSubflagBtn = menuItemWrapper?.querySelector(".add-subflag-btn");
                     this.menu.addFlag(addSubflagBtn);
-                    let latlng = {lat: -flag.position.x * this.minimap.gameToMapScale, lng: flag.position.y * this.minimap.gameToMapScale};
+                    let latlng = {lat: -flag.position.x * this.minimap.gameToMapScale / scale, lng: flag.position.y * this.minimap.gameToMapScale / scale};
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setLatLng(latlng, true);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setName(flag.name);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setType(flag.capZone.type);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRadius(flag.capZone.radius || 50);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectX(flag.capZone.size?.x || 50);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectY(flag.capZone.size?.y || 40);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsX(flag.capZone.size?.x || 50);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsY(flag.capZone.size?.y || 40);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRadius(flag.capZone.radius / scale || 5000);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectX(flag.capZone.size?.x / scale || 5000);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectY(flag.capZone.size?.y / scale || 4000);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsX(flag.capZone.size?.x / scale || 5000);
+                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsY(flag.capZone.size?.y / scale || 4000);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
                     this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
@@ -619,7 +641,7 @@ export default class SquadCalc {
             });
         });
 
-        this.layer.borders.loadFromData(data.borders);
+        this.layer.borders.loadFromData(data.borders, compatibilityMode);
 
     }
 
