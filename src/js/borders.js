@@ -1,4 +1,6 @@
 import { Icon, Marker, Polygon, Polyline } from "leaflet";
+import { App } from "../app.js";
+import i18next from "i18next";
 
 export class Borders {
 
@@ -55,6 +57,12 @@ export class Borders {
     }
 
     _handleDblclick(event){
+
+        // if there is more than 100 bounds, we might have URL length issues, so we block adding more bounds
+        if (this.bounds.length > 100) {
+            App.openToast("error", i18next.t("toast.error.tooManyBounds"), "");
+            return;
+        }
 
         let icon = new Icon({
             iconUrl: "border.webp",
@@ -139,6 +147,8 @@ export class Borders {
 
     loadFromData(borderData, compatibilityMode) {
 
+        console.log("Border number of bounds: " + borderData.length);
+
         if (!borderData) return;
 
         // Clear existing bounds
@@ -154,7 +164,6 @@ export class Borders {
                     iconSize: [10, 10],
                     iconAnchor: [5, 5],
                 });
-                console.log(boundData, );
                 const latlng = [-boundData.x * this.map.gameToMapScale / 100, boundData.y * this.map.gameToMapScale / 100];
                 this.bounds.push(new Bound(latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup));
             });
@@ -169,8 +178,6 @@ export class Borders {
                 this.bounds.push(new Bound(latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup));
             });
         }
-
-
 
         this.polygon.addTo(this.map.layerGroup);
         this.polyline.addTo(this.map.layerGroup);

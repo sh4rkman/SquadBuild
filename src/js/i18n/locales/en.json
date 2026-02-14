@@ -34,7 +34,8 @@
         "error": {
             "error": "Error!",
             "fileNotSupported": "File not supported",
-            "copyFailed": "Failed to copy to clipboard 😐"
+            "copyFailed": "Failed to copy to clipboard 😐",
+            "tooManyBounds": "Border limit reached (100 points)"
         }
     },
     "settings": {

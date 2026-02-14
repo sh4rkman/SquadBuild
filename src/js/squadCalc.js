@@ -8,6 +8,7 @@ import SquadCustomLayer from "./squadCustomLayer.js";
 import "./menu.js";
 import VerticalMenu from "./menu.js";
 import LZString from "lz-string";
+import pako from 'pako';
 
 /**
  * Main class for SquadCalc
@@ -486,10 +487,10 @@ export default class SquadCalc {
 
     saveMapStatetoURL() {
         const data = this.getAppState();
-        const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-
+        const compressed = pako.deflate(JSON.stringify(data));
+        const encoded = btoa(String.fromCharCode.apply(null, compressed));
         const url = new URL(window.location.origin + window.location.pathname);
-        url.searchParams.set("data", compressed);
+        url.searchParams.set("data", encoded);
         const text = url.toString();
 
         // Modern API
@@ -535,9 +536,23 @@ export default class SquadCalc {
         if (!compressed) return;
         
         try {
-            const decompressed = LZString.decompressFromEncodedURIComponent(compressed);
-            const data = JSON.parse(decompressed);
+            let decompressed;
             
+            // Try Brotli (Base64 encoded) first
+            try {
+                const binaryString = atob(compressed);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                decompressed = pako.inflate(bytes, { to: 'string' });
+            } catch (brotliError) {
+                // Fall back to LZ-String
+                console.log("Brotli decompression failed, trying LZ-String...");
+                decompressed = LZString.decompressFromEncodedURIComponent(compressed);
+            }
+            
+            const data = JSON.parse(decompressed);
             this.loadData(data);
             
             this.openToast("success", "Map loaded from URL", "");

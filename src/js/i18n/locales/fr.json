@@ -33,13 +33,9 @@
         },
         "error": {
             "error": "Erreur !",
-            "fileNotSupported": "Fichier non pris en charge",
+            "fileNotSupported": "Fichier non pris en charge ",
             "copyFailed": "Échec de la copie dans le presse-papiers 😐",
-            "noLanes": "Le calque ne contient aucun couloir",
-            "diffLaneLength": "Les couloirs n'ont pas la même longueur",
-            "emptyLanes": "Certains couloirs sont vides",
-            "shortLanes": "Certains couloirs sont trop courts (min : 3)",
-            "noflags": "Certains groupes ne contiennent aucun drapeau"
+            "tooManyBounds": "Limite de bordure atteinte (100 points)"
         }
     },
     "settings": {
