@@ -8,7 +8,7 @@ import SquadCustomLayer from "./squadCustomLayer.js";
 import "./menu.js";
 import VerticalMenu from "./menu.js";
 import LZString from "lz-string";
-import pako from 'pako';
+import pako from "pako";
 
 /**
  * Main class for SquadCalc
@@ -545,10 +545,10 @@ export default class SquadCalc {
                 for (let i = 0; i < binaryString.length; i++) {
                     bytes[i] = binaryString.charCodeAt(i);
                 }
-                decompressed = pako.inflate(bytes, { to: 'string' });
-            } catch (brotliError) {
+                decompressed = pako.inflate(bytes, { to: "string" });
+            } catch  {
                 // Fall back to LZ-String
-                console.log("Brotli decompression failed, trying LZ-String...");
+                console.debug("Brotli decompression failed, trying LZ-String...");
                 decompressed = LZString.decompressFromEncodedURIComponent(compressed);
             }
             

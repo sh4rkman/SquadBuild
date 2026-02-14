@@ -147,8 +147,6 @@ export class Borders {
 
     loadFromData(borderData, compatibilityMode) {
 
-        console.log("Border number of bounds: " + borderData.length);
-
         if (!borderData) return;
 
         // Clear existing bounds
