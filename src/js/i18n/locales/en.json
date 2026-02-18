@@ -11,7 +11,8 @@
             "settings": "SETTINGS",
             "verify": "VERIFY",
             "copyLink": "COPY LINK",
-            "download": "DOWNLOAD"
+            "download": "DOWNLOAD",
+            "import": "IMPORT"
         },
         "lane": "Lane",
         "cluster": "Cluster",

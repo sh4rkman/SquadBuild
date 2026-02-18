@@ -1,7 +1,7 @@
 {
   "name": "squadlayer",
-  "version": "1.1.0",
-  "description": "A Complete Mortar Calculator and Map Lane Finder for Squad",
+  "version": "1.2.0",
+  "description": "A layer builder for squad",
   "author": "Maxime 'sharkman' Boussard",
   "license": "MIT",
   "type": "module",
@@ -11,6 +11,8 @@
     "mortar",
     "calculator",
     "lane",
+    "layer",
+    "cluster",
     "map"
   ],
   "repository": {

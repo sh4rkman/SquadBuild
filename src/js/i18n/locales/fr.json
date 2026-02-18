@@ -11,7 +11,8 @@
             "settings": "PARAMÈTRES",
             "verify": "VÉRIFIER",
             "copyLink": "COPIER LE LIEN",
-            "download": "TÉLÉCHARGER"
+            "download": "TÉLÉCHARGER",
+            "import": "IMPORTER"
         },
         "lane": "Couloir",
         "cluster": "Groupe",

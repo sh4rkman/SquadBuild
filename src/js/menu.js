@@ -38,6 +38,7 @@ export default class VerticalMenu {
         const toggleBtn = document.getElementById("toggleMenu");
         const mapWrapper = document.getElementById("mapWrapper");
         const downloadBtn = document.getElementById("download");
+        const importBtn = document.getElementById("import");
         const saveBtn = document.getElementById("save");
         const verifyBtn = document.getElementById("verify");
         const settingsBtn = document.getElementById("settings");
@@ -59,6 +60,32 @@ export default class VerticalMenu {
         saveBtn.addEventListener("click", () => { App.saveMapStatetoURL(); });
         verifyBtn.addEventListener("click", () => { App.layer.LayerValidator.verify(); });
         settingsBtn.addEventListener("click", () => { $("#helpDialog")[0].showModal(); });
+
+        importBtn.addEventListener("click", () => {
+            document.getElementById("fileInput").click(); // opens file dialog
+        });
+
+        document.getElementById("fileInput").addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            console.log("Selected file:", file.name);
+
+            const reader = new FileReader();
+        
+            reader.onload = (event) => {
+                const content = event.target.result;
+                try {
+                    const data = JSON.parse(content);
+                    App.loadData(data);
+
+                } catch (err) {
+                    console.debug("Not valid JSON", err);
+                    App.openToast("error", i18next.t("toast.error.fileNotSupported"), "");
+                }
+            };
+            reader.readAsText(file);
+        });
 
     }
     
