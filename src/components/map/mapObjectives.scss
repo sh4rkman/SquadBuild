@@ -19,6 +19,22 @@ $flag-circle-opacity: 0.2;
     }
 }
 
+.simulationFlag {
+    @include variables.light-text-outline;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9em;
+    border: solid rgba(0, 0, 0, 0.5) 1px;
+    transition: opacity 0.25s ease-in-out;
+    font-family: variables.$mainFont, Verdana, Geneva, Tahoma, sans-serif;
+    border-radius: 2px;
+    cursor: inherit;
+    align-content: center;
+    display: grid;
+    width: 42px !important;
+    height: 22px !important;
+    text-align: center;
+}
+
 main #map .leaflet-pane .leaflet-marker-pane .flag {
     @include variables.light-text-outline;
     background-color: rgba(255, 255, 255, 1);

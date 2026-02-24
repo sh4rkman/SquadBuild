@@ -12,7 +12,8 @@
             "verify": "VERIFY",
             "copyLink": "COPY LINK",
             "download": "DOWNLOAD",
-            "import": "IMPORT"
+            "import": "IMPORT",
+            "tryIt": "TRY IT"
         },
         "lane": "Lane",
         "cluster": "Cluster",

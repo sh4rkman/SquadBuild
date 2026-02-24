@@ -2,6 +2,7 @@ import { App } from "../app.js";
 import i18next from "i18next";
 
 
+
 const ICON_VISIBLE = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true">
     <path d="M224 128C118 128 32 214 32 320C32 426 118 512 224 512L416 512C522 512 608 426 608 320C608 214 522 128 416 128L224 128zM416 224C469 224 512 267 512 320C512 373 469 416 416 416C363 416 320 373 320 320C320 267 363 224 416 224z"/>
@@ -38,10 +39,18 @@ export default class VerticalMenu {
         const toggleBtn = document.getElementById("toggleMenu");
         const mapWrapper = document.getElementById("mapWrapper");
         const downloadBtn = document.getElementById("download");
+        const tryItBtn = document.getElementById("tryIt");
         const importBtn = document.getElementById("import");
         const saveBtn = document.getElementById("save");
         const verifyBtn = document.getElementById("verify");
         const settingsBtn = document.getElementById("settings");
+
+
+        // On tryIt button clic, open the try it dialog
+        tryItBtn.addEventListener("click", () => {
+            $("#tryItDialog")[0].showModal();
+            App.simulate();
+        });
 
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");

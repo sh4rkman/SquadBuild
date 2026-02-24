@@ -1,0 +1,193 @@
+import { App } from "../app.js";
+import { Map, Marker, DivIcon, ImageOverlay, LayerGroup, Polygon, CRS, Polyline, SVG } from "leaflet";
+
+export class Simulation {
+
+    constructor() {
+        this.flagsPath = [];
+        this.layerGroup = new LayerGroup();
+        this.tryItMapInitialized = false;
+        this.tryItMap = new Map("tryItMap", {
+            crs: CRS.Simple,
+            renderer: new SVG({ padding: 3}),
+            attributionControl: false,
+            dragging: true,
+            touchZoom: false,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false,
+            zoomControl: false,
+            minZoom: 1,
+            maxZoom: 4,
+            zoomSnap: 0,
+            smoothSensitivity: App.userSettings.zoomSensitivity,
+            scrollWheelZoom: App.userSettings.smoothMap,
+            smoothWheelZoom: !App.userSettings.smoothMap,
+            wheelPxPerZoomLevel: 120 / App.userSettings.zoomSensitivity,
+            inertia: App.userSettings.smoothMap,
+            zoomAnimation: App.userSettings.smoothMap,
+        });
+
+        this.tryItMap.setView([-App.minimap.pixelSize / 2, App.minimap.pixelSize / 2], 1.5);
+
+        document.getElementById("tryItReroll").addEventListener("click", () => {
+            this.clear();
+            this.init();
+        });
+    }
+
+
+    init() {
+        this.clear();
+        this.createMap();
+        this.createBorders();
+        this.createMains();
+        this.createFlags();
+        this.createPath();
+    }
+
+
+    createBorders() {
+        let borderPath = [];
+        App.layer.borders.bounds.forEach(bound => { borderPath.push(bound._latlng);});
+        borderPath.push(App.layer.borders.bounds[0]._latlng);
+        this.polygon = new Polygon([App.layer.borders.MAPBOUNDS, borderPath], {
+            color: "#111",
+            fillOpacity: 0.85,
+            weight: 0,
+            className: "unplayable-area",
+        }).addTo(this.layerGroup);
+    }
+
+
+    createMap() {
+        this.layerGroup.addTo(this.tryItMap);
+        let imagePath = `${process.env.API_URL}${App.minimap.activeMap.mapURL}/${$("#mapLayerMenu .active").attr("value")}.webp`;
+        let overlay = new ImageOverlay(imagePath, App.minimap.imageBounds);
+        overlay.addTo(this.layerGroup);
+    }
+
+
+    createFlags() {
+
+        // Pick a random lane from App.layer.lanes
+        let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
+
+        if (!randomLane) {
+            console.error("no lanes found");
+            return;
+        } 
+
+        // For each randomLane.cluster, pick a random flag and add it to the map
+        randomLane.clusters.forEach(cluster => {
+            let randomFlag = cluster.flags[Math.floor(Math.random() * cluster.flags.length)];
+
+            if (!randomFlag) {
+                
+                let similarCluster = this.checkForSimilarClusters(cluster);
+                similarCluster.forEach(similar => {
+                    let similarFlag = similar.flags[Math.floor(Math.random() * similar.flags.length)];
+                    if (similarFlag) {
+                        randomFlag = similarFlag;
+                    }
+                });
+
+                if (!randomFlag) {
+                    console.error("no similar flag found for cluster", cluster);
+                    return;
+                }
+            } 
+
+            new Marker(randomFlag.latlng, {
+                interactive: false,
+                draggable: false,
+                keyboard: false,
+                icon: new DivIcon({
+                    className: "simulationFlag",
+                    draggable: false,
+                    iconSize: [38, 18],
+                    iconAnchor: [19, 9]
+                })
+            }).addTo(this.layerGroup);
+
+            new Marker(randomFlag.latlng, {
+                interactive: false,
+                keyboard: false,
+                icon: new DivIcon({
+                    className: "objText",
+                    keyboard: false,
+                    html: randomFlag.name,
+                    iconSize: [300, 20],
+                    iconAnchor: [150, 32],
+                    shadowSize: [0, 0],
+                })
+            }).addTo(this.layerGroup);
+
+            this.flagsPath.push(randomFlag.latlng);
+        });
+      
+    }
+
+    createMains() {
+        new Marker(App.layer.main1.latlng, {
+            interactive: false,
+            draggable: false,
+            keyboard: false,
+            icon: new DivIcon({
+                className: "simulationFlag",
+                draggable: false,
+                html: "1",
+                iconSize: [38, 18],
+                iconAnchor: [19, 9]
+            })
+        }).addTo(this.layerGroup);
+
+        new Marker(App.layer.main2.latlng, {
+            interactive: false,
+            draggable: false,
+            keyboard: false,
+            icon: new DivIcon({
+                className: "simulationFlag",
+                draggable: false,
+                html: "2",
+                iconSize: [38, 18],
+                iconAnchor: [19, 9]
+            })
+        }).addTo(this.layerGroup);
+
+    }
+
+
+    createPath() {
+        let pathLatLngs = [App.layer.main1.latlng, ...this.flagsPath, App.layer.main2.latlng];
+        this.polyline = new Polyline(pathLatLngs, {
+            color: "white",
+            opacity: 0.8,
+            weight: 3,
+            interactive: false
+        }).addTo(this.layerGroup);
+    }
+
+
+    checkForSimilarClusters(cluster) {
+        let similarClusters = [];
+        for (const lane of App.layer.lanes) {
+            const otherCluster = lane.clusters[cluster.position];
+            
+            // Skip if it's the same cluster or doesn't exist
+            if (!otherCluster || cluster === otherCluster) continue;
+
+            if (cluster.latlng.lat === otherCluster.latlng.lat && cluster.latlng.lng === otherCluster.latlng.lng) {
+                similarClusters.push(otherCluster);
+            } 
+        }
+        return similarClusters;
+    }
+
+
+    clear() {
+        this.layerGroup.clearLayers();
+        this.flagsPath = [];
+        this.pathLatLngs = [];
+    }
+}

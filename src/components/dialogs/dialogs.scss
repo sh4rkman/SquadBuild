@@ -1,5 +1,34 @@
 @use '../shared/variables';
 
+#tryItDialog {
+    width: 90%;
+    height: 90%;
+    overflow: hidden;
+    max-width: none;
+    &::backdrop {
+        backdrop-filter: blur(20px);
+    }
+    #tryItMap {
+        width: 100%;
+        height: 90%;
+    }
+    .leaflet-container {
+        background: variables.$mainBGColor;
+    }
+    #tryItReroll {
+        width: 100%;
+        height: 10%;
+        background-color: variables.$mainColor;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.1s ease;
+        &:active {
+            background: #5c0000;
+        }
+    }
+}
+
+
 dialog {
     width: calc(100% - 10%);
     text-align: left;

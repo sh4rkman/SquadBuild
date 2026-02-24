@@ -102,9 +102,15 @@
         transition: background-color ease 0.1s;
         &#download {
             background-color: rgb(184, 62, 62);
-            margin-bottom: 2em;
             &:hover {
                 background-color: firebrick;
+            }
+        }
+        &#tryIt {
+            background-color: #008080;
+            margin-bottom: 2em;
+            &:hover {
+                background-color: #066;
             }
         }
         &#import {

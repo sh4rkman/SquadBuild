@@ -1,6 +1,7 @@
 import { MAPS, initMapsProperties } from "../data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
 import { loadLanguage } from "./i18n/i18n.js";
+import { Simulation } from "./simulation.js";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
@@ -304,6 +305,11 @@ export default class SquadCalc {
         this.ui = 1;
         localStorage.setItem("data-ui", 1);
         this.minimap.invalidateSize();
+    }
+
+    simulate() {
+        if (!this.simulationMap) this.simulationMap = new Simulation(this.minimap);
+        this.simulationMap.init();
     }
 
     getAppState() {
