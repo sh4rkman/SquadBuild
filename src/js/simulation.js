@@ -4,6 +4,7 @@ import { Map, Marker, DivIcon, ImageOverlay, LayerGroup, Polygon, CRS, Polyline,
 export class Simulation {
 
     constructor() {
+        this.error = false;
         this.flagsPath = [];
         this.layerGroup = new LayerGroup();
         this.tryItMapInitialized = false;
@@ -46,7 +47,6 @@ export class Simulation {
         this.createPath();
     }
 
-
     createBorders() {
         let borderPath = [];
         App.layer.borders.bounds.forEach(bound => { borderPath.push(bound._latlng);});
@@ -70,33 +70,35 @@ export class Simulation {
 
     createFlags() {
 
-        // Pick a random lane from App.layer.lanes
+        // Pick a random lane
         let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
 
         if (!randomLane) {
-            console.error("no lanes found");
+            $("#tryItError").html("No lanes found");
+            this.error = true;
             return;
         } 
 
         // For each randomLane.cluster, pick a random flag and add it to the map
-        randomLane.clusters.forEach(cluster => {
-            let randomFlag = cluster.flags[Math.floor(Math.random() * cluster.flags.length)];
+        for (const cluster of randomLane.clusters) {
+
+            // Add chosen cluster flags to pool
+            let availableFlags = [...cluster.flags, ...cluster.linkedFlags];
+
+            // Add similar clusters flags to pool
+            const similarClusters = this.checkForSimilarClusters(cluster);
+            for (const similarCluster of similarClusters) {
+                availableFlags.push(...similarCluster.flags, ...similarCluster.linkedFlags);
+            }
+
+            // Pick a random one
+            const randomFlag = availableFlags[Math.floor(Math.random() * availableFlags.length)];
 
             if (!randomFlag) {
-                
-                let similarCluster = this.checkForSimilarClusters(cluster);
-                similarCluster.forEach(similar => {
-                    let similarFlag = similar.flags[Math.floor(Math.random() * similar.flags.length)];
-                    if (similarFlag) {
-                        randomFlag = similarFlag;
-                    }
-                });
-
-                if (!randomFlag) {
-                    console.error("no similar flag found for cluster", cluster);
-                    return;
-                }
-            } 
+                $("#tryItError").html(`No flag found in cluster ${cluster.position + 1} on lane ${cluster.lane.number}`);
+                this.error = true;
+                return;
+            }
 
             new Marker(randomFlag.latlng, {
                 interactive: false,
@@ -105,8 +107,8 @@ export class Simulation {
                 icon: new DivIcon({
                     className: "simulationFlag",
                     draggable: false,
-                    iconSize: [38, 18],
-                    iconAnchor: [19, 9]
+                    iconSize: [42, 20],
+                    iconAnchor: [21, 10]
                 })
             }).addTo(this.layerGroup);
 
@@ -124,11 +126,12 @@ export class Simulation {
             }).addTo(this.layerGroup);
 
             this.flagsPath.push(randomFlag.latlng);
-        });
-      
+        }
     }
 
+
     createMains() {
+
         new Marker(App.layer.main1.latlng, {
             interactive: false,
             draggable: false,
@@ -159,7 +162,9 @@ export class Simulation {
 
 
     createPath() {
-        let pathLatLngs = [App.layer.main1.latlng, ...this.flagsPath, App.layer.main2.latlng];
+        let pathLatLngs = [App.layer.main1.latlng, ...this.flagsPath];
+        if (!this.error) pathLatLngs.push(App.layer.main2.latlng);
+
         this.polyline = new Polyline(pathLatLngs, {
             color: "white",
             opacity: 0.8,
@@ -189,5 +194,8 @@ export class Simulation {
         this.layerGroup.clearLayers();
         this.flagsPath = [];
         this.pathLatLngs = [];
+        this.error = false;
+        $("#tryItError").html("");
     }
+
 }

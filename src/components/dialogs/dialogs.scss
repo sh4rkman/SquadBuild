@@ -13,6 +13,17 @@
         width: 100%;
         height: 90%;
     }
+    #tryItError {
+        @include variables.light-text-outline;
+        color: rgb(255, 36, 36);
+        top: 1em;
+        font-size: 2em;
+        width: 100%;
+        background: none;
+        text-align: center;
+        position : absolute;
+        z-index: 1000;
+    }
     .leaflet-container {
         background: variables.$mainBGColor;
     }
