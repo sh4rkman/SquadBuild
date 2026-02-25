@@ -25,6 +25,9 @@
         "team2": "Team 2",
         "main": "Main"
     },
+    "simulation": {
+        "reroll": "Re-Roll"
+    },
     "toast": {
         "success": {
             "copied": "Added to clipboard 📋",

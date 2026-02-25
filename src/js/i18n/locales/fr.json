@@ -25,6 +25,9 @@
         "team2": "Équipe 2",
         "main": "Base principale"
     },
+    "simulation": {
+        "reroll": "Re-Générer"
+    },
     "toast": {
         "success": {
             "copied": "Ajouté au presse-papiers 📋",
