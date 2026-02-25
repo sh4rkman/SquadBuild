@@ -5,6 +5,7 @@
     height: 90%;
     overflow: hidden;
     max-width: none;
+    padding: 0;
     &::backdrop {
         backdrop-filter: blur(20px);
     }
@@ -14,6 +15,9 @@
     }
     .leaflet-container {
         background: variables.$mainBGColor;
+    }
+    .closeModal {
+        z-index: 1000;
     }
     #tryItReroll {
         width: 100%;
