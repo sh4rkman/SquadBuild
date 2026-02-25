@@ -7,7 +7,7 @@
 
 #toolBar {
     background-color: #363636;
-    width: 300px;
+    width: 250px;
     flex-shrink: 0;
     height: 100%;
     overflow: hidden auto;
@@ -78,7 +78,7 @@
     }
     .toggleBtn {
         width: 100%;
-        height: 35px;
+        height: 30px;
         cursor: pointer;
         border: none;
         background-color: #004e8d;
@@ -97,7 +97,7 @@
     }
     .actions {
         width: 100%;
-        height: 35px;
+        height: 30px;
         cursor: pointer;
         transition: background-color ease 0.1s;
         &#download {
