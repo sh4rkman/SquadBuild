@@ -134,45 +134,54 @@ export class Capzone {
         this.draw();
     }
 
+    
     setCapsRotation(rotation) {
         this.capsRotation = rotation;
         this.draw();
     }
+
 
     setRectX(rectX) {
         this.rectX = rectX;
         this.draw();
     }
 
+
     setRectY(rectY) {
         this.rectY = rectY;
         this.draw();
     }
+
 
     setCapsX(capsX) {
         this.capsX = capsX;
         this.draw();
     }
 
+
     setCapsY(capsY) {
         this.capsY = capsY;
         this.draw();
     }
+
 
     setType(type){
         this.type = type;
         this.draw();
     }
 
+
     setRadius(radius) {
         this.radius = radius;
         this.draw();
     }
 
+
     setLatLng(newLatLng) {
         this.latlng = newLatLng;
         this.draw();
     }
+
 
     show() {
         let style = {opacity: 0.5, fillOpacity: 0.1};
@@ -180,6 +189,7 @@ export class Capzone {
         if (this.capsCircle1) this.capsCircle1.setStyle(style);
         if (this.capsCircle2) this.capsCircle2.setStyle(style);
     }
+
 
     hide() {
         if (this.flag.dialogIsOpen) return;
@@ -190,8 +200,11 @@ export class Capzone {
         if (this.capsCircle2) this.capsCircle2.setStyle(style);
     }
 
+
     delete(){
         this.shape.removeFrom(this.map).remove();
+        if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
+        if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
     }
 
     /**
