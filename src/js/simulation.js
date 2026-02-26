@@ -120,7 +120,7 @@ export class Simulation {
                     keyboard: false,
                     html: randomFlag.name,
                     iconSize: [300, 20],
-                    iconAnchor: [150, 32],
+                    iconAnchor: [150, 30],
                     shadowSize: [0, 0],
                 })
             }).addTo(this.layerGroup);
@@ -177,13 +177,9 @@ export class Simulation {
     checkForSimilarClusters(cluster) {
         let similarClusters = [];
         for (const lane of App.layer.lanes) {
-            const otherCluster = lane.clusters[cluster.position];
-            
-            // Skip if it's the same cluster or doesn't exist
-            if (!otherCluster || cluster === otherCluster) continue;
-
-            if (cluster.latlng.lat === otherCluster.latlng.lat && cluster.latlng.lng === otherCluster.latlng.lng) {
-                similarClusters.push(otherCluster);
+            for (const clstr of lane.clusters) {
+                if (lane === cluster.lane) continue;
+                if (cluster.latlng.lat === clstr.latlng.lat && cluster.latlng.lng === clstr.latlng.lng) similarClusters.push(clstr);
             } 
         }
         return similarClusters;

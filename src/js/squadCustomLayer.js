@@ -82,26 +82,29 @@ export default class SquadCustomLayer {
     checkForSnapping(cluster) {
         const DIST_TO_SNAP = 50; // PX
 
-        // Check each cluster on each lane with the same position if they are close
+        let closestCluster = null;
+        let minDistance = Infinity;
+
+        const point2 = this.map.latLngToContainerPoint(cluster.latlng);
+
         for (const lane of this.lanes) {
-            const otherCluster = lane.clusters[cluster.position];
-            
-            // Skip if it's the same cluster or doesn't exist
-            if (!otherCluster || cluster === otherCluster) continue;
-            
-            // Calculate distance using Pythagorean theorem
-            // const dx = cluster.latlng.lat - otherCluster.latlng.lat;
-            // const dy = cluster.latlng.lng - otherCluster.latlng.lng;
-            // const distance = Math.sqrt(dx * dx + dy * dy);
+            for (const clstr of lane.clusters) {
 
-            const point1 = this.map.latLngToContainerPoint(otherCluster.latlng);
-            const point2 = this.map.latLngToContainerPoint(cluster.latlng);
-            const PIXEL_DISTANCE = point1.distanceTo(point2);
+                // We can't snap to cluster from our lane
+                if (lane === cluster.lane) continue;
+                //if (clstr === cluster) continue;
 
-            // return the Latlng to snap-on if it's close enough
-            if (PIXEL_DISTANCE < DIST_TO_SNAP) return otherCluster.latlng;
+                const point1 = this.map.latLngToContainerPoint(clstr.latlng);
+                const pixelDistance = point1.distanceTo(point2);
+
+                if (pixelDistance < DIST_TO_SNAP && pixelDistance < minDistance) {
+                    minDistance = pixelDistance;
+                    closestCluster = clstr;
+                }
+            }
         }
-        return false;
+
+        return closestCluster ? closestCluster.latlng : false;
     }
 
   
