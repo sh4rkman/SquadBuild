@@ -1,4 +1,5 @@
 import { App } from "../app.js";
+import i18next from "i18next";
 import { Map, Marker, DivIcon, ImageOverlay, LayerGroup, Polygon, CRS, Polyline, SVG } from "leaflet";
 
 export class Simulation {
@@ -139,9 +140,20 @@ export class Simulation {
             icon: new DivIcon({
                 className: "simulationFlag",
                 draggable: false,
-                html: "1",
                 iconSize: [38, 18],
                 iconAnchor: [19, 9]
+            })
+        }).addTo(this.layerGroup);
+        new Marker(App.layer.main1.latlng, {
+            interactive: false,
+            keyboard: false,
+            icon: new DivIcon({
+                className: "objText",
+                keyboard: false,
+                html: `<span data-i18n="common:map.team1">${i18next.t("common:map.team1")}</span> <span data-i18n="common:map.main">${i18next.t("common:map.main")}</span>`,
+                iconSize: [300, 20],
+                iconAnchor: [150, 30],
+                shadowSize: [0, 0],
             })
         }).addTo(this.layerGroup);
 
@@ -152,9 +164,20 @@ export class Simulation {
             icon: new DivIcon({
                 className: "simulationFlag",
                 draggable: false,
-                html: "2",
                 iconSize: [38, 18],
                 iconAnchor: [19, 9]
+            })
+        }).addTo(this.layerGroup);
+        new Marker(App.layer.main2.latlng, {
+            interactive: false,
+            keyboard: false,
+            icon: new DivIcon({
+                className: "objText",
+                keyboard: false,
+                html: `<span data-i18n="common:map.team2">${i18next.t("common:map.team2")}</span> <span data-i18n="common:map.main">${i18next.t("common:map.main")}</span>`,
+                iconSize: [300, 20],
+                iconAnchor: [150, 30],
+                shadowSize: [0, 0],
             })
         }).addTo(this.layerGroup);
 

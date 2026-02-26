@@ -88,12 +88,9 @@ export class Flag {
 
         this.position = position;
     
-        let className = "flag main unselectable";
-           
-
         // Refresh the flag icon
         this.flag.setIcon(new DivIcon({
-            className: className,
+            className: "flag main unselectable",
             html: position+1,
             iconSize: [38, 18],
             iconAnchor: [19, 9]

@@ -20,11 +20,13 @@ export class Cluster {
         this.initHandlers();
     }
 
+
     init() {
         this.updateMarker("flag circleFlag main unselectable");
         if (this.isMain) this.initZones();
         if (this.isMain) this.flag.getElement().style.backgroundImage = "url('/main.webp')";
     }
+
 
     initHandlers(){
         // Events
@@ -36,6 +38,7 @@ export class Cluster {
         this.flag.on("drag", this._handleDrag, this);
         this.flag.on("dragend", this._handleDragEnd, this);
     }
+
 
     initZones() {
         this.protectionZone = new ProtectionZone(this.map, this, this.latlng);
@@ -58,28 +61,31 @@ export class Cluster {
         this.flags.push(new Flag(this.map, this, flagLatLng, `${i18next.t("flag")} ${id+1}`, id, this.color));
     }
 
+
     removeFlag(id) {
         this.flags[id].delete();
         this.flags.splice(id, 1);
         this.recalcPositions();
     }
 
+
     // Recalc position for remaining flags
     recalcPositions(){
-        this.flags.forEach((flag, index) => {
-            flag.updatePosition(index);
-        });
+        this.flags.forEach((flag, index) => { flag.updatePosition(index); });
     }
+
 
     show(){
         this.flag.addTo(this.map.layerGroup);
         this.flags.forEach(flag => { flag.show(); });
     }
 
+
     hide() {
         this.flag.removeFrom(this.map.layerGroup);
         this.flags.forEach(flag => { flag.hide(); });
     }
+
 
     updateMarker(className){
 
@@ -93,8 +99,6 @@ export class Cluster {
             icon: new DivIcon({
                 className: className,
                 html: html,
-                //iconSize: [44, 44],
-                //iconAnchor: [22, 22]
             })
         }).addTo(this.map.layerGroup);
 
@@ -121,8 +125,6 @@ export class Cluster {
         }).addTo(this.map.layerGroup);
 
     }
-
-
 
 
     updatePosition(position) {
