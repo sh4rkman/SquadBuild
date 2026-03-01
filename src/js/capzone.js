@@ -18,6 +18,7 @@ export class Capzone {
         this.draw();
     }
 
+    
     draw() {
         var redraw = false;
         if (this.shape) {
@@ -32,16 +33,18 @@ export class Capzone {
         else this.drawCapsule(redraw);
     }
 
+
     drawCircle(redraw) {
         this.shape = new Circle(this.latlng, {
-            radius: this.radius * App.minimap.gameToMapScale, 
+            radius: this.radius * App.minimap.gameToMapScale,
             color: "white",
-            opacity: redraw ? 0.5 : 0,
+            opacity: 0.5,
             fillColor: "white",
-            fillOpacity: redraw ? 0.1 : 0,
+            fillOpacity: 0.1,
             weight: 2,
             className: "capZone"
-        }).addTo(this.map.layerGroup);
+        });
+        if (redraw) this.map.layerGroup.addLayer(this.shape);
     }
 
     drawRectangle(redraw) {
@@ -51,63 +54,58 @@ export class Capzone {
             [this.latlng.lat - halfSizeY, this.latlng.lng - halfSizeX],
             [this.latlng.lat + halfSizeY, this.latlng.lng + halfSizeX]
         ];
-
         this.shape = new Rectangle(this.bounds, {
             color: "rgb(255, 255, 255)",
-            opacity: redraw ? 0.5 : 0,
+            opacity: 0.5,
             fillColor: "rgb(255, 255, 255)",
-            fillOpacity: redraw ? 0.1 : 0,
+            fillOpacity: 0.1,
             weight: 2,
             className: "capZone"
-        }).addTo(this.map.layerGroup);
+        });
+        if (redraw) this.map.layerGroup.addLayer(this.shape);
         this.rotateRectangle(this.shape, this.rotation);
     }
 
     drawCapsule(redraw) {
-        
         if (redraw) {
-            if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
-            if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
+            if (this.capsCircle1) this.map.layerGroup.removeLayer(this.capsCircle1);
+            if (this.capsCircle2) this.map.layerGroup.removeLayer(this.capsCircle2);
         }
-
         const CZSTYLE = {
             color: "rgb(255, 255, 255)",
-            opacity: redraw ? 0.5 : 0,
+            opacity: 0.5,
             fillColor: "rgb(255, 255, 255)",
-            fillOpacity: redraw ? 0.1 : 0,
+            fillOpacity: 0.1,
             weight: 2,
             className: "capZone"
         };
-
         const halfSizeX = this.capsX * App.minimap.gameToMapScale;
         const halfSizeY = this.capsY * App.minimap.gameToMapScale;
         this.bounds = [
             [this.latlng.lat - halfSizeY, this.latlng.lng - halfSizeX],
             [this.latlng.lat + halfSizeY, this.latlng.lng + halfSizeX]
         ];
+        this.shape = new Rectangle(this.bounds, { color: "rgb(255, 255, 255)", ...CZSTYLE });
 
-        this.shape = new Rectangle(this.bounds, {
-            color: "rgb(255, 255, 255)",
-            ...CZSTYLE
-        }).addTo(this.map.layerGroup);
-        
+        let latSphere1 = (this.shape.getBounds().getNorthEast().lat + this.shape.getBounds().getSouthEast().lat) / 2;
+        let lngSphere1 = (this.shape.getBounds().getNorthEast().lng + this.shape.getBounds().getSouthEast().lng) / 2;
+        this.capsCircle1 = new Circle({ lat: latSphere1, lng: lngSphere1 }, { radius: this.capsY * this.map.gameToMapScale, ...CZSTYLE });
 
-        let latSphere1 = (this.shape.getBounds().getNorthEast().lat + this.shape.getBounds().getSouthEast().lat ) / 2; 
-        let lngSphere1 = (this.shape.getBounds().getNorthEast().lng + this.shape.getBounds().getSouthEast().lng ) / 2;
-        let latlng1 = { lat: latSphere1, lng: lngSphere1 };
-        this.capsCircle1 = new Circle(latlng1, { radius: this.capsY * this.map.gameToMapScale, ...CZSTYLE }).addTo(this.map.layerGroup);
-        
-        let latSphere2 = (this.shape.getBounds().getNorthWest().lat + this.shape.getBounds().getSouthWest().lat ) / 2; 
-        let lngSphere2 = (this.shape.getBounds().getNorthWest().lng + this.shape.getBounds().getSouthWest().lng ) / 2;
-        let latlng2 = { lat: latSphere2, lng: lngSphere2 };
-        this.capsCircle2 = new Circle(latlng2, { radius: this.capsY * this.map.gameToMapScale, ...CZSTYLE }).addTo(this.map.layerGroup);
+        let latSphere2 = (this.shape.getBounds().getNorthWest().lat + this.shape.getBounds().getSouthWest().lat) / 2;
+        let lngSphere2 = (this.shape.getBounds().getNorthWest().lng + this.shape.getBounds().getSouthWest().lng) / 2;
+        this.capsCircle2 = new Circle({ lat: latSphere2, lng: lngSphere2 }, { radius: this.capsY * this.map.gameToMapScale, ...CZSTYLE });
 
-        // Rotate everything
+        if (redraw) {
+            this.map.layerGroup.addLayer(this.shape);
+            this.map.layerGroup.addLayer(this.capsCircle1);
+            this.map.layerGroup.addLayer(this.capsCircle2);
+        }
+
         this.rotateRectangle(this.shape, this.capsRotation);
         this.rotateCircle(this.capsCircle1, this.capsRotation, this.shape.getCenter());
         this.rotateCircle(this.capsCircle2, this.capsRotation, this.shape.getCenter());
-
     }
+
 
     /**
      * Rotate a Leaflet Circle around a center point
@@ -184,7 +182,10 @@ export class Capzone {
 
 
     show() {
-        let style = {opacity: 0.5, fillOpacity: 0.1};
+        this.map.layerGroup.addLayer(this.shape);
+        if (this.capsCircle1) this.map.layerGroup.addLayer(this.capsCircle1);
+        if (this.capsCircle2) this.map.layerGroup.addLayer(this.capsCircle2);
+        let style = { opacity: 0.5, fillOpacity: 0.1 };
         this.shape.setStyle(style);
         if (this.capsCircle1) this.capsCircle1.setStyle(style);
         if (this.capsCircle2) this.capsCircle2.setStyle(style);
@@ -193,11 +194,10 @@ export class Capzone {
 
     hide() {
         if (this.flag.dialogIsOpen) return;
-        let style = {opacity: 0, fillOpacity: 0};
         this.flag.nameText.setOpacity(0);
-        this.shape.setStyle(style);
-        if (this.capsCircle1) this.capsCircle1.setStyle(style);
-        if (this.capsCircle2) this.capsCircle2.setStyle(style);
+        this.map.layerGroup.removeLayer(this.shape);
+        if (this.capsCircle1) this.map.layerGroup.removeLayer(this.capsCircle1);
+        if (this.capsCircle2) this.map.layerGroup.removeLayer(this.capsCircle2);
     }
 
 
@@ -206,6 +206,7 @@ export class Capzone {
         if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
         if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
     }
+
 
     /**
      * Rotate a Leaflet Rectangle around its center

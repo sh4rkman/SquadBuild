@@ -55,7 +55,7 @@ export default class Lane {
         this.clusters.forEach(cluster => { cluster.show(); });
     }
 
-    
+
     hide() {
         this.polyline.remove();
         this.polyline.hideMeasurements();
