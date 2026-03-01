@@ -39,9 +39,11 @@ export default class Lane {
         this.updatePath();
     }
 
+
     _handleMouseOver(){
         this.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
     }
+
 
     _handleMouseOut(){
         this.polyline.hideMeasurements();
@@ -49,12 +51,13 @@ export default class Lane {
 
 
     show() {
-        this.polyline.setStyle({ opacity: 0.75 });
+        this.polyline.addTo(this.map.layerGroup);
         this.clusters.forEach(cluster => { cluster.show(); });
     }
 
+    
     hide() {
-        this.polyline.setStyle({ opacity: 0 });
+        this.polyline.remove();
         this.polyline.hideMeasurements();
         this.clusters.forEach(cluster => {cluster.hide();});
     }
