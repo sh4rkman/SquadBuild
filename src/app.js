@@ -5,6 +5,7 @@ import "animate.css";
 import "leaflet/dist/leaflet.css";
 
 // Local styles
+import "./components/contextMenu/contextMenu.scss";
 import "./components/menu/menu.scss";
 import "./components/footer/footer.scss";
 import "./components/map/map.scss";

@@ -315,6 +315,13 @@ export default class SquadCalc {
     getAppState() {
         const SCALE = this.minimap.mapToGameScale * 100;
         const lanes = [];
+        const squadMarkers = this.minimap.squadMarkers.map(marker => ({
+            type: marker.icontype,
+            position: {
+                x: -marker._latlng.lat * SCALE,
+                y: marker._latlng.lng * SCALE
+            }
+        }));
 
         const borders = this.layer.borders.bounds.map(bound => ({
             x: -bound._latlng.lat / this.minimap.gameToMapScale * 100,
@@ -465,7 +472,7 @@ export default class SquadCalc {
             lanes.push(laneData);
         });
         
-        return { activeMap, borders, mains, lanes, metadata};
+        return { activeMap, borders, mains, lanes, squadMarkers, metadata};
     }
 
     saveMapStateToFile() {
@@ -593,6 +600,13 @@ export default class SquadCalc {
 
         // MAP
         $(".dropbtn").val(data.activeMap.id).trigger($.Event("change"));
+
+        // Markers
+        data.squadMarkers?.forEach(marker => {
+            const latlng = {lat: -marker.position.x * this.minimap.gameToMapScale / scale, lng: marker.position.y * this.minimap.gameToMapScale / scale};
+            let squadMarker = this.minimap.createMarker(latlng, "default", "deployables", marker.type);
+            squadMarker.hide();
+        });
 
         // MAINS
         let main1LatLng = {lat: -data.mains[0].position.x * this.minimap.gameToMapScale / scale, lng: data.mains[0].position.y* this.minimap.gameToMapScale / scale};

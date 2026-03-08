@@ -9,6 +9,11 @@
     pointer-events: none !important;
 }
 
+.deployables {
+    background-size: contain;
+    transition: opacity 0.1s ease-in;
+}
+
 @mixin popup-base-styles {
     background: transparent;
     pointer-events: none;

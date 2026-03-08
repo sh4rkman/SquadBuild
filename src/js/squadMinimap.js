@@ -1,5 +1,7 @@
-import {ImageOverlay, Map, CRS, SVG, Util, LatLng, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
+import {ImageOverlay, Icon, Map, CRS, SVG, Util, LatLng, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
 import { App } from "../app.js";
+import squadContextMenu from "./squadContextMenu.js";
+import { squadStratMarker } from "./squadMarker.js";
 import "./libs/leaflet-smoothWheelZoom.js";
 import "tippy.js/dist/tippy.css";
 import "./libs/leaflet-spin.js";
@@ -56,6 +58,8 @@ export const squadMinimap = Map.extend({
         this.activePolylines = [];
         this.layerGroup = new LayerGroup().addTo(this);
         this.history = [];
+        this.squadMarkers = [];
+        this.contextMenu = new squadContextMenu();
         this.mouseLocationPopup = new Popup({
             closeButton: false,
             className: "kpPopup",
@@ -81,14 +85,6 @@ export const squadMinimap = Map.extend({
         this.on("contextmenu", this._handleContextMenu, this);
         this.on("zoomend", this._handleZoom, this);
 
-        if (App.userSettings.keypadUnderCursor && App.hasMouse){
-            this.on("pointermove", this._handleMouseMove, this);
-            this.on("pointerout", this._handleMouseOut, this);
-        }
-
-
-        this.drawing = false;
-        this.drawingMode = false;
         this.currentLine = null;
         this.points = [];
 
@@ -103,7 +99,7 @@ export const squadMinimap = Map.extend({
         this.gameToMapScale = this.pixelSize / this.activeMap.size;
         this.gameToMapScaleY = this.pixelSize / this.activeMap.sizeY;
         this.mapToGameScale = this.activeMap.size / this.pixelSize;
-        this.detailedZoomThreshold = ( 1+ (this.activeMap.size / 7000) ) * 0.8;
+        this.detailedZoomThreshold = ( 3 + (this.activeMap.size / 7000) * 0.8);
        
         // load map
         this.changeLayer(true);
@@ -168,6 +164,7 @@ export const squadMinimap = Map.extend({
     clear: function(){
         // Clear Every existing Markers
         this.layerGroup.clearLayers();
+        this.squadMarkers = [];
         App.menu.clear();
 
         // Reset map view
@@ -256,6 +253,41 @@ export const squadMinimap = Map.extend({
 
 
 
+    createMarker(latlng, team, category, icon, uid = false) {
+        let markerOptions = { icon: "", circlesOnHover: false, team: team, category: category, icontype: icon, uid: uid };
+        let markerSizeSetting = App.userSettings.markerSize;
+        let iconSizeValue = 20 + (markerSizeSetting - 1) * 5;
+        let iconSize = [iconSizeValue, iconSizeValue];
+
+        if (icon === "deployable_hab") {
+            icon = "mainspawn.webp";
+            iconSize = [iconSizeValue * 1.2, iconSizeValue * 1.2];
+        } else if (icon === "deployable_ammocrate") {
+            icon = "deployable_ammocrate.svg";
+            iconSize = [iconSizeValue * 0.85, iconSizeValue * 0.85];
+        } else if (icon === "deployable_repairstation") {
+            icon = "deployable_repairstation.svg";
+        } else if (icon === "deployable_helipad") {
+            icon = "deployable_helipad.svg";
+        }
+        
+        markerOptions.icon = new Icon({
+            iconUrl: `/${icon}`,
+            iconSize: iconSize,
+            iconAnchor: [iconSize[0]/2, iconSize[1]/2],
+            className: "deployables",
+        });
+        
+        // Create marker and close context menu
+        let marker = new squadStratMarker(latlng, markerOptions, this).addTo(this.layerGroup);
+        this.squadMarkers.push(marker);
+
+        return marker;
+    },
+
+
+
+
     /**
      * Map onClick event handler
      * If in Session, create a visual ping and send it to the session
@@ -268,7 +300,10 @@ export const squadMinimap = Map.extend({
      * Right-Click
      * Place a new WeaponMarker / Open ContextMenu
      */
-    _handleContextMenu: function() {},
+    _handleContextMenu: function(event) {
+        if (!this.imageBounds.contains(event.latlng)) return 1;
+        this.contextMenu.open(event);
+    },
 
 
     /**
@@ -294,6 +329,15 @@ export const squadMinimap = Map.extend({
     /**
      * map zoomend event handler
      */
-    _handleZoom: function() {},
+    _handleZoom: function() {
+
+        // Toggle capzones and main assets visibility according the zoom level
+        if (this.getZoom() > this.detailedZoomThreshold){
+            this.squadMarkers.forEach(marker => marker.show());
+        } else {
+            this.squadMarkers.forEach(marker => marker.hide());
+        }
+
+    },
 
 });
