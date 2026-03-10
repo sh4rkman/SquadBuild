@@ -78,8 +78,6 @@ export default class VerticalMenu {
             const file = event.target.files[0];
             if (!file) return;
 
-            console.log("Selected file:", file.name);
-
             const reader = new FileReader();
         
             reader.onload = (event) => {
