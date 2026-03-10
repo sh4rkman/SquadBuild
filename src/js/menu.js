@@ -94,8 +94,19 @@ export default class VerticalMenu {
             reader.readAsText(file);
         });
 
+        if (window.matchMedia("(max-width: 48em)").matches) this.collapse();
+
     }
     
+    collapse() {
+        // Collapse button
+        const toolBar = document.getElementById("toolBar");
+        const toggleBtn = document.getElementById("toggleMenu");
+
+        toolBar.classList.add("collapsed");
+        toggleBtn.textContent = "‹";
+        toggleBtn.title = "Open menu";
+    }
     
     initializeMenu(container) {
         //const menuContent = container.querySelector('.menu-content');
