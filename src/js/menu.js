@@ -78,8 +78,6 @@ export default class VerticalMenu {
             const file = event.target.files[0];
             if (!file) return;
 
-            console.log("Selected file:", file.name);
-
             const reader = new FileReader();
         
             reader.onload = (event) => {
@@ -96,8 +94,19 @@ export default class VerticalMenu {
             reader.readAsText(file);
         });
 
+        if (window.matchMedia("(max-width: 48em)").matches) this.collapse();
+
     }
     
+    collapse() {
+        // Collapse button
+        const toolBar = document.getElementById("toolBar");
+        const toggleBtn = document.getElementById("toggleMenu");
+
+        toolBar.classList.add("collapsed");
+        toggleBtn.textContent = "‹";
+        toggleBtn.title = "Open menu";
+    }
     
     initializeMenu(container) {
         //const menuContent = container.querySelector('.menu-content');
