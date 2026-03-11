@@ -1,5 +1,43 @@
 @use '../shared/variables';
 
+#tutorialDialog {
+    max-height: none;
+    max-width: none;
+    height: 100dvh;
+    width: 100dvw;
+    overflow: scroll;
+    border-radius: 0;
+    font-size: 0.8em;
+    h2 {
+        //font-size: 1.5em;
+        letter-spacing: normal;
+        //font-style: italic;
+        @include variables.text-outline;
+    }
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 3em;
+    }
+    li {
+        line-height: 1.5; 
+    }
+    li::marker {
+        color: #f90;
+    }
+    figure {
+        margin: 2em auto;
+    }
+    figcaption {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #ccc;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+}
+
 #tryItDialog {
     width: 100dvw;
     height: 100dvh;
@@ -62,6 +100,9 @@ dialog {
     }
     h2, h3 {
         padding: 1.25em;
+    }
+    p {
+        padding: 0 1.6em 2em;
     }
     .closeModal {
         position: absolute;

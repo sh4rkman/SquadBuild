@@ -100,6 +100,7 @@
         height: 30px;
         cursor: pointer;
         transition: background-color ease 0.1s;
+        font-weight: bold;
         &#download {
             background-color: rgb(184, 62, 62);
             &:hover {
@@ -324,6 +325,7 @@
         margin-bottom: 8px;
         .menu-item {
             @extend .unselectable;
+            font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: space-between;

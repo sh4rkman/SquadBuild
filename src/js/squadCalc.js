@@ -92,6 +92,11 @@ export default class SquadCalc {
         const flagInformation = document.querySelector("#flagInformation");
         const mainInformation = document.querySelector("#mainInformation");
         const helpDialog = document.querySelector("#helpDialog");
+        const tryItDialog = document.querySelector("#tryItDialog");
+        const tutorialDialog = document.querySelector("#tutorialDialog");
+        
+        tutorialDialog.showModal();
+
 
         this.ui = localStorage.getItem("data-ui");
 
@@ -106,6 +111,8 @@ export default class SquadCalc {
         this.closeDialogOnClickOutside(flagInformation);
         this.closeDialogOnClickOutside(mainInformation);
         this.closeDialogOnClickOutside(helpDialog);
+        this.closeDialogOnClickOutside(tryItDialog);
+        this.closeDialogOnClickOutside(tutorialDialog);
         
         const overlay = document.getElementById("dropOverlay");
         let dragCounter = 0;

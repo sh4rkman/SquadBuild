@@ -1,0 +1,53 @@
+<dialog id="tutorialDialog" class="animate__animated animate__zoomIn">
+
+    <form method="dialog">
+        <button class="closeModal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"> <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/> </svg>
+        </button>
+    </form>
+
+    <h2> ➡️ What is it ? </h2>
+    <p>This layer builder was created by community member Sharkman, the developer of SquadCalc. It has been developed specifically for Offworld’s Community Layers process. The tool’s purpose is to allow community members and developers to quickly lay out ideas for layers by templating common features such as flag clusters, lanes, and custom map borders.</p>
+    <p><strong><u>The tool is currently not capable of building a layer by itself</u></strong>. It simply creates reference material for developers and modders using the Unreal editor. Any design elements included in a layer built here will need to be re-interpreted by the person implementing the layer, so keep legibility in mind when creating a layer for someone else to implement.</p>
+
+    <h2>🤔 How does a random layer work ?</h2>
+    <p>The <b>RAAS</b> and <strong>Invasion</strong> game modes in Squad use semi-randomized logic to determine where the flags will be when the map is loaded.</p>
+    
+    <p>There are two elements of randomness in this process: Clusters and Lanes. The core of building any RAAS or Invasion layer is understanding how to use them.
+    A cluster is a set of possible flags. The number of clusters determines how many flags will be in each lane. A lane is simply a string of clusters, joined together sequentially.</p>
+    <p>When the game loads a new layer, it picks a random lane first, then it picks a random flag from each cluster within the lane. Try creating a lane with clusters and some flags for each cluster, and use the <b>“Try It”</b> button to visualize the possible outcomes. 
+    </p>
+
+    <figure>
+        <img src="/public/img/test.png" alt="A cluster holding 3 flags" />
+        <figcaption>A cluster holding 3 possible flags</figcaption>
+    </figure>
+
+    <h2>✅ What to do</h2>
+    <p>There are three main steps to building a layer using this tool. First, add a new lane using "+ Add Lane", then add clusters to that lane using "+ Add Cluster". Finally, add flags to each cluster within the lane. Once the layer has been built, share via link or download. Note that links for complex layers may require using a URL shortening service.</p>
+
+    <ul>
+        <li>Move main bases, clusters and flags by dragging</li>
+        <li>Right-click to delete flags or entire clusters</li>
+        <li>Right-click on the map to add icons used for main bases (helipads, ammo crates, spawnpoints, repair stations)</li>
+        <li>Left-click on flags to set the capture zone name, shape, and optionally link the flag to another cluster</li>
+        <li>Drag clusters from different lanes on top of one another to copy them</li>
+        <li>Left-click on main bases to modify the protection and no-deployment radii</li>
+        <li>Download your layer as a JSON file, or upload to view</li>
+    </ul>
+
+
+    <h2>⚠️ Common pitfalls</h2>
+    <p>Placing clusters without flags. A cluster by itself is not a flag; even if designing a layer with one flag per cluster, a flag is still required. The cluster, like the lane, is a set of probabilities, not something that players can interact with directly.
+    Using either too many lanes, or too many flags in a cluster. Generally speaking, the more lanes that are used, the more information the player will be able to determine about the lane early in the round, assuming fog of war is enabled. Whereas fewer lanes with larger clusters will be more random. Design the layer to match the desired outcome.
+    [RAAS/AAS] Designing horseshoe-shaped layers with adjacent main bases. A good rule to follow is that the middle flag(s) should be placed along a line between the main bases representing the shortest travel time between them. If the main bases are closer to each other and the first flags than they are to the midpoint, this will incentivize backcap rushing and maincamping.
+    [Invasion] Creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit. If necessary, drive the route in-game to check.
+    [RAAS/AAS] Travel time on rollout being skewed too far towards one main base. Major structural advantages/disadvantages should be avoided when designing layers. Assume that both teams will drive towards the midpoint between main bases, and ensure that the ratio of flags on either side is not too lopsided.
+    Too few or too many clusters. The standards for number of objectives in each lane are as follows:
+    7 for large RAAS
+    5 for medium/small RAAS
+    5 for Invasion
+    Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered. For Invasion, adding more clusters to a lane would make games longer on average. For RAAS and AAS, adding more clusters increases the neutral ticket gains when teams capture the neutral flags at the beginning of a round, slightly extending the round time. Removing clusters for RAAS and AAS may make distances between possible combinations of flags too large, and vice versa.
+    </p>
+
+</dialog>
