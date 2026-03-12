@@ -13,7 +13,8 @@
             "copyLink": "COPIER LE LIEN",
             "download": "TÉLÉCHARGER",
             "import": "IMPORTER",
-            "tryIt": "ESSAYER"
+            "tryIt": "ESSAYER",
+            "tutorial": "TURORIEL"
         },
         "lane": "Couloir",
         "cluster": "Groupe",

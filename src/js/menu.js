@@ -44,7 +44,12 @@ export default class VerticalMenu {
         const saveBtn = document.getElementById("save");
         const verifyBtn = document.getElementById("verify");
         const settingsBtn = document.getElementById("settings");
+        const tutorialBtn = document.getElementById("tutorial");
 
+        // On tryIt button clic, open the try it dialog
+        tutorialBtn.addEventListener("click", () => {
+            $("#tutorialDialog")[0].showModal();
+        });
 
         // On tryIt button clic, open the try it dialog
         tryItBtn.addEventListener("click", () => {

@@ -13,7 +13,8 @@
             "copyLink": "COPY LINK",
             "download": "DOWNLOAD",
             "import": "IMPORT",
-            "tryIt": "TRY IT"
+            "tryIt": "TRY IT",
+            "tutorial": "TUTORIAL"
         },
         "lane": "Lane",
         "cluster": "Cluster",
