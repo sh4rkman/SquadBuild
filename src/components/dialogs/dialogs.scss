@@ -10,7 +10,7 @@
     font-size: 0.8em;
     #tutorialRead {
         display: block;
-        margin: 1em auto;
+        margin: 2em auto;
         padding: 0.75em 2em;
         border: none;
         border-radius: 8px;
@@ -38,10 +38,26 @@
             outline-offset: 3px;
         }
     }
-    h2 {
+    h1 {
         @include variables.text-outline;
         letter-spacing: normal;
-        margin: 1.5em 0 1em;
+        margin: 3em 0 1.5em;
+        text-align: center;
+        &:first-of-type {
+            margin-top: 1em;
+        }
+        &::after {
+            content: "";
+            display: block;
+            width: 100%;
+            margin: 0.4em auto 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.555);
+        }
+    }
+    h2 {
+        font-size: 1.3em;
+        color: orange;
+        padding-bottom: 0.4em;
     }
     span {
         padding-left: 2em;

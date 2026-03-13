@@ -6,7 +6,7 @@
         </button>
     </form>
 
-    <h2> ➡️ What is it ? </h2>
+    <h1> ➡️ What is it ? </h1>
     <p>
         This layer builder is a <b>community-created</b> tool developed as part of the <b>SquadCalc</b> project.
         It was designed to support Offworld's Community Layers process and allows community members and developers to quickly prototype layer ideas using templates for common features such as flag clusters, lanes, and custom map borders.
@@ -19,7 +19,7 @@
         Any elements created here must be manually recreated and interpreted when implementing the layer in the game, so designs should remain clear and easy to read.
     </p>
 
-    <h2>🤔 How does a random layer work ?</h2>
+    <h1>🤔 How does a random layer work ?</h1>
 
     <p>The <b>RAAS</b> and <b>Invasion</b> game modes in Squad use semi-randomized logic to determine where the flags will be when the map is loaded.</p>
     
@@ -43,7 +43,7 @@
     </figure>
 
 
-    <h2>✅ What to do</h2>
+    <h1>✅ What to do</h1>
 
     <p>
         There are three main steps to building a layer using this tool.
@@ -83,10 +83,10 @@
     </ul>
     
 
-    <h2>⚠️ Common pitfalls</h2>
+    <h1>⚠️ Common pitfalls</h1>
 
+    <h2>Information Disadvantages</h2>
     <p>
-        <b>Information Disadvantages.</b></br>
         Avoid creating asymetrical information : 
         For example if a flag is only part of one single lane/cluster, then the team seing the flag will know the rest of the layer.
         Make sure both teams discover the complete layer <b>at the same time</b>.
@@ -97,20 +97,20 @@
         <figcaption>Team 2 already know what lane the layer is using but not Team 1 !</figcaption>
     </figure>
 
+    <h2>Placing clusters without flags</h2>
     <p>
-        <b>Placing clusters without flags.</b></br>
-        A cluster by itself is not a flag; even if designing a layer with one flag per cluster, a flag is still required.
+        <strong>A cluster by itself is not a flag</strong>; even if designing a layer with one flag per cluster, a flag is still required.
         The cluster, like the lane, is a set of probabilities, not something that players can interact with directly.
     </p>
 
+    <h2>Too Many Lanes or Flags Per Cluster</h2>
     <p>
-       <b>Using either too many lanes, or too many flags in a cluster.</b></br>
         Generally speaking, the more lanes that are used, the more information the player will be able to determine about the lane early in the round, assuming fog of war is enabled.
         Whereas fewer lanes with larger clusters will be more random. Design the layer to match the desired outcome.
     </p>
 
+    <h2>Horseshoe-Shaped Layouts</h2>
     <p>
-        <b>Designing horseshoe-shaped layers</b></br> 
         A good rule to follow is that the middle flag(s) should be placed along a line between the main bases representing the shortest travel time between them.
         If the main bases are closer to each other and the first flags than they are to the midpoint, this will incentivize backcap rushing and maincamping.
     </p>
@@ -118,25 +118,25 @@
     <figure>
         <img src="/public/img/horseshoe.png" alt="A Horseshoe-shaped layer" />
         <figcaption>
-            This layer will incentivize backcap rushing and maincamping.</br>
+            This layer will incentivize backcap rushing and maincamping.<br>
             Why go to the middle flag when you can get to their second flag faster ?
         </figcaption>
     </figure>
 
+    <h2>Defender Reachability & Rollout Balance</h2>
     <p>
-        <b>Defender Reachability & Rollout Balance</b><br>
         Creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit, or where travel time on rollout is skewed too far towards one main base. If necessary, drive the route in-game to check.
     </p>
 
-    <p style="padding-bottom: 0.3em"><b>Too few or too many clusters.</b></br></p>
+    <h2>Too few or too many clusters</h2>
 
-    <p style="padding-bottom: 0.3em">The standards are as follows:
-        <ul>
-            <li>7 Flags for large RAAS</li>
-            <li>5 Flags for medium/small RAAS</li>
-            <li>5 Flags for Invasion</li>
-        </ul>
-    </p>
+    <p style="padding-bottom: 0.3em">The standards are as follows:</p>
+    <ul style="padding-bottom: 1em">
+        <li>7 Flags for large RAAS</li>
+        <li>5 Flags for medium/small RAAS</li>
+        <li>5 Flags for Invasion</li>
+    </ul>
+
     <p>
         Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered.
         For Invasion, adding more clusters to a lane would make games longer on average. 
