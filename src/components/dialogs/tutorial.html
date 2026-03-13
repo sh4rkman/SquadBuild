@@ -6,20 +6,22 @@
         </button>
     </form>
 
-    <h1> ➡️ What is it ? </h1>
+    <h1>INTRODUCTION</h1>
     <p>
         This layer builder is a <b>community-created</b> tool developed as part of the <b>SquadCalc</b> project.
+    </p>
+    <p>
         It was designed to support Offworld's Community Layers process and allows community members and developers to quickly prototype layer ideas using templates for common features such as flag clusters, lanes, and custom map borders.
     </p>
 
     <p>
-        <b>This tool does not generate a playable in-game layer.</b>
+        <b>This tool does <u>not</u> generate a playable in-game layer.</b>
         It is only intended for designing and visualizing layer concepts on the map. 
         The layout can then be used as reference material for developers or modders working in the Unreal Engine editor. 
         Any elements created here must be manually recreated and interpreted when implementing the layer in the game, so designs should remain clear and easy to read.
     </p>
 
-    <h1>🤔 How does a random layer work ?</h1>
+    <h1>How does a random layer work ?</h1>
 
     <p>The <b>RAAS</b> and <b>Invasion</b> game modes in Squad use semi-randomized logic to determine where the flags will be when the map is loaded.</p>
     
@@ -43,7 +45,7 @@
     </figure>
 
 
-    <h1>✅ What to do</h1>
+    <h1>BUILDING YOUR LAYER</h1>
 
     <p>
         There are three main steps to building a layer using this tool.
@@ -83,7 +85,22 @@
     </ul>
     
 
-    <h1>⚠️ Common pitfalls</h1>
+    <h1>COMMON MISTAKES</h1>
+
+    <h2>Too few or too many clusters</h2>
+
+    <p style="padding-bottom: 0.5em">The standards are as follows:</p>
+    <ul style="padding-bottom: 1em">
+        <li><strong>7 Flags</strong> for large RAAS</li>
+        <li><strong>5 Flags</strong> for medium/small RAAS</li>
+        <li><strong>5 Flags</strong> for Invasion</li>
+    </ul>
+
+    <p>
+        Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered.
+        For Invasion, adding more clusters to a lane would make games longer on average. 
+    </p>
+
 
     <h2>Information Disadvantages</h2>
     <p>
@@ -133,19 +150,11 @@
         Assume that both teams will drive towards the midpoint between main bases, and ensure that the ratio of flags on either side is not too lopsided.
     </p>
 
-    <h2>Too few or too many clusters</h2>
 
-    <p style="padding-bottom: 0.3em">The standards are as follows:</p>
-    <ul style="padding-bottom: 1em">
-        <li>7 Flags for large RAAS</li>
-        <li>5 Flags for medium/small RAAS</li>
-        <li>5 Flags for Invasion</li>
-    </ul>
+    <h1>SUBMITTING A LAYER</h1>
 
-    <p>
-        Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered.
-        For Invasion, adding more clusters to a lane would make games longer on average. 
-    </p>
+    <p>There is <b>no official submission process</b> defined by OffWorld <b>yet</b>.</p>
+    <p>It is expected to be available in about <b>three weeks</b>.</p>
 
 
     <button id="tutorialRead">Don't show this tutorial at start-up ever again</button>

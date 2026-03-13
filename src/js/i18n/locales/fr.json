@@ -1,7 +1,7 @@
 {
     "squad": "SQUAD",
-    "calc": "CALC",
-    "squadcalc": "SquadCalc",
+    "calc": "BUILD",
+    "squadcalc": "SquadBuild",
     "desc": "Un calculateur de mortier complet et un outil de recherche de couloirs pour SQUAD !",
     "dropTxt": "DÉPOSEZ UN FICHIER DE SAUVEGARDE ICI",
     "dropSubTxt": "la carte actuelle sera effacée",

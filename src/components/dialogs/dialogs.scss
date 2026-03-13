@@ -10,7 +10,7 @@
     font-size: 0.8em;
     #tutorialRead {
         display: block;
-        margin: 2em auto 1em;
+        margin: 8em auto 3em;
         padding: 0.75em 2em;
         border: none;
         border-radius: 8px;
@@ -43,9 +43,9 @@
         padding: 0 1.5em;
     }
     h1 {
-        @include variables.text-outline;
         letter-spacing: normal;
-        margin: 3em 0 1.5em;
+        text-transform: uppercase;
+        margin: 4em 0 1.5em;
         text-align: center;
         &:first-of-type {
             margin-top: 1em;

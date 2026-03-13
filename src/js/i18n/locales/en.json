@@ -1,7 +1,7 @@
 {
     "squad": "SQUAD",
-    "calc": "CALC",
-    "squadcalc": "SquadCalc",
+    "calc": "BUILD",
+    "squadcalc": "SquadBuild",
     "desc": "A Complete Mortar Calculator and map lane finder for SQUAD !",
     "dropTxt": "DROP A SAVE FILE HERE",
     "dropSubTxt": "current map will be erased",
