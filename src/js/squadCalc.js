@@ -94,9 +94,6 @@ export default class SquadCalc {
         const helpDialog = document.querySelector("#helpDialog");
         const tryItDialog = document.querySelector("#tryItDialog");
         const tutorialDialog = document.querySelector("#tutorialDialog");
-        
-        tutorialDialog.showModal();
-
 
         this.ui = localStorage.getItem("data-ui");
 
@@ -178,6 +175,11 @@ export default class SquadCalc {
             this.minimap.changeLayer();
         });
 
+        $("#tutorialRead").on("click", () => {
+            localStorage.setItem("tutorialRead", "true");
+            $("#tutorialDialog")[0].close();
+        });
+        
         this.changeFontSize();
 
         let countdown;
@@ -272,6 +274,7 @@ export default class SquadCalc {
         root.style.setProperty("--font-size-calc-popup", `${fontSize - 0.1}em`);
     }
 
+
     /**
      * Reveal the page
      */
@@ -280,7 +283,11 @@ export default class SquadCalc {
         setTimeout(function() {
             $("#loaderLogo").fadeOut("slow", function() {
                 $("#loader").fadeOut("fast");
+                const tutorialDialog = document.querySelector("#tutorialDialog");
+                if (!localStorage.getItem("tutorialRead")) tutorialDialog.showModal();
+                tutorialDialog.showModal(); // todo remove bebore pushing
             });
+
         }, 1300);
     }
 

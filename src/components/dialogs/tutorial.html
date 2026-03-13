@@ -7,8 +7,17 @@
     </form>
 
     <h2> ➡️ What is it ? </h2>
-    <p>This layer builder was created by community member Sharkman, the developer of SquadCalc. It has been developed specifically for Offworld’s Community Layers process. The tool’s purpose is to allow community members and developers to quickly lay out ideas for layers by templating common features such as flag clusters, lanes, and custom map borders.</p>
-    <p><strong><u>The tool is not capable of building a layer by itself</u></strong> : It simply creates reference material for developers and modders using the Unreal editor. Any design elements included in a layer built here will need to be re-interpreted by the person implementing the layer, so keep legibility in mind when creating a layer for someone else to implement.</p>
+    <p>
+        This layer builder is a <b>community-created</b> tool developed as part of the <b>SquadCalc</b> project.
+        It was designed to support Offworld's Community Layers process and allows community members and developers to quickly prototype layer ideas using templates for common features such as flag clusters, lanes, and custom map borders.
+    </p>
+
+    <p>
+        <b>This tool does not generate a playable in-game layer.</b>
+        It is only intended for designing and visualizing layer concepts on the map. 
+        The layout can then be used as reference material for developers or modders working in the Unreal Engine editor. 
+        Any elements created here must be manually recreated and interpreted when implementing the layer in the game, so designs should remain clear and easy to read.
+    </p>
 
     <h2>🤔 How does a random layer work ?</h2>
 
@@ -114,9 +123,11 @@
         </figcaption>
     </figure>
 
-    <p>[Invasion] Creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit. If necessary, drive the route in-game to check.</p>
-    <p>[RAAS/AAS] Travel time on rollout being skewed too far towards one main base. Major structural advantages/disadvantages should be avoided when designing layers. Assume that both teams will drive towards the midpoint between main bases, and ensure that the ratio of flags on either side is not too lopsided.</p>
-    
+    <p>
+        <b>Defender Reachability & Rollout Balance</b><br>
+        Creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit, or where travel time on rollout is skewed too far towards one main base. If necessary, drive the route in-game to check.
+    </p>
+
     <p style="padding-bottom: 0.3em"><b>Too few or too many clusters.</b></br></p>
 
     <p style="padding-bottom: 0.3em">The standards are as follows:
@@ -129,10 +140,7 @@
     <p>
         Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered.
         For Invasion, adding more clusters to a lane would make games longer on average. 
-        <p>
-            For RAAS and AAS, adding more clusters increases the neutral ticket gains when teams capture the neutral flags at the beginning of a round, slightly extending the round time.
-            Removing clusters for RAAS and AAS may make distances between possible combinations of flags too large, and vice versa.</p>
-        </p>
+    </p>
 
 
     <button id="tutorialRead">Don't show this tutorial at start-up ever again</button>
