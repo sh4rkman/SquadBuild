@@ -8,6 +8,8 @@ export class Simulation {
         this.error = false;
         this.flagsPath = [];
         this.layerGroup = new LayerGroup();
+        this.lanes = new LayerGroup();
+        this.laneShown = false;
         this.tryItMapInitialized = false;
         this.tryItMap = new Map("tryItMap", {
             crs: CRS.Simple,
@@ -43,9 +45,35 @@ export class Simulation {
         this.clear();
         this.createMap();
         this.createBorders();
+        this.createLanes();
         this.createMains();
         this.createFlags(graas);
         this.createPath();
+    }
+
+    createLanes() {
+        App.layer.lanes.forEach(lane => {
+            let pathLatLngs = [];
+            lane.clusters.forEach(cluster => { pathLatLngs.push(cluster.latlng) });
+            pathLatLngs = [App.layer.main1.latlng, ...pathLatLngs, App.layer.main2.latlng];
+
+            this.polyline = new Polyline(pathLatLngs, {
+                color: lane.color,
+                opacity: 0.5,
+                weight: 15,
+                interactive: false
+            }).addTo(this.lanes);
+        });
+    }
+
+    showLanes() {
+        this.laneShown = true;
+        this.lanes.addTo(this.tryItMap);
+    }
+
+    hideLanes() {
+        this.laneShown = false;
+        this.lanes.removeFrom(this.tryItMap);
     }
 
     createBorders() {
@@ -78,17 +106,17 @@ export class Simulation {
             return;
         }
 
-        if (graas) {
-            // Validate all lanes have the same number of clusters
-            const clusterCount = randomLane.clusters.length;
-            for (const lane of App.layer.lanes) {
-                if (lane.clusters.length !== clusterCount) {
-                    $("#tryItError").html("GRAAS mode error: lanes have different cluster counts");
-                    this.error = true;
-                    return;
-                }
+
+        // Validate all lanes have the same number of clusters
+        const clusterCount = randomLane.clusters.length;
+        for (const lane of App.layer.lanes) {
+            if (lane.clusters.length !== clusterCount) {
+                $("#tryItError").html("Lanes have different cluster counts");
+                this.error = true;
+                return;
             }
         }
+        
 
         let currentLane = randomLane;
 
@@ -157,67 +185,7 @@ export class Simulation {
         }
     }
 
-    createGRAASFlags(){
-        // Pick a random lane
-        let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
-
-        if (!randomLane) {
-            $("#tryItError").html("No lanes found");
-            this.error = true;
-            return;
-        } 
-
-        const LANELENGTH = randomLane.clusters.length;
-
-        for (let i = 0; i < LANELENGTH; i++) {
-            let cluster = randomLane.clusters[i];
-            let availableFlags = [...cluster.flags, ...cluster.linkedFlags];
-
-            // Add similar clusters flags to pool
-            const similarClusters = this.checkForSimilarClusters(cluster);
-            for (const similarCluster of similarClusters) {
-                availableFlags.push(...similarCluster.flags, ...similarCluster.linkedFlags);
-            }
-
-            // Pick a random one
-            const randomFlag = availableFlags[Math.floor(Math.random() * availableFlags.length)];
-
-            if (!randomFlag) {
-                $("#tryItError").html(`No flag found in cluster ${cluster.position + 1} on lane ${cluster.lane.number}`);
-                this.error = true;
-                return;
-            }
-
-            new Marker(randomFlag.latlng, {
-                interactive: false,
-                draggable: false,
-                keyboard: false,
-                icon: new DivIcon({
-                    className: "simulationFlag",
-                    draggable: false,
-                    iconSize: [42, 20],
-                    iconAnchor: [21, 10]
-                })
-            }).addTo(this.layerGroup);
-
-            new Marker(randomFlag.latlng, {
-                interactive: false,
-                keyboard: false,
-                icon: new DivIcon({
-                    className: "objText",
-                    keyboard: false,
-                    html: randomFlag.name,
-                    iconSize: [300, 20],
-                    iconAnchor: [150, 30],
-                    shadowSize: [0, 0],
-                })
-            }).addTo(this.layerGroup);
-
-            this.flagsPath.push(randomFlag.latlng);
-        }
-
-
-    }
+    
 
 
     createMains() {
@@ -299,6 +267,7 @@ export class Simulation {
 
 
     clear() {
+        this.lanes.clearLayers();
         this.layerGroup.clearLayers();
         this.flagsPath = [];
         this.pathLatLngs = [];

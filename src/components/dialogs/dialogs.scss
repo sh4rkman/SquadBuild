@@ -53,9 +53,9 @@
         &::after {
             content: "";
             display: block;
-            width: 100%;
+            width: 90%;
             margin: 0.4em auto 0;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.555);
+            border-bottom: 2px solid rgba(255, 166, 0, 0.75);
         }
     }
     h2 {
@@ -103,6 +103,12 @@
             }
         }
     }
+    a {
+        color: orange;
+        &:visited {
+            color: orange;
+        }
+    }
     b {
         color: orange;
     }
@@ -120,6 +126,7 @@
         font-style: italic;
         letter-spacing: 0.5px;
     }
+
 }
 
 #tryItDialog {

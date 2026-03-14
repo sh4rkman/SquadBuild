@@ -57,13 +57,18 @@ export default class VerticalMenu {
             App.simulate();
         });
 
+        // Simulation Shortcuts
         $(document).on("keydown", function (e) {
-            if (e.key === "g" || e.key === "G") {
-                if ($("#tryItDialog").is(":visible")) {
-                    App.simulate(true);
-                }
-            }
+
+            // Only if simulation is open
+            if (!$("#tryItDialog").is(":visible")) return;
+
+            // Shortcuts
+            if (e.key === "g" || e.key === "G") App.simulate(true);
+            if (e.key === "r" || e.key === "R") App.simulate();
+            if (e.key === "l" || e.key === "L") App.simulationMap.laneShown ? App.simulationMap.hideLanes() : App.simulationMap.showLanes();
         });
+
 
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");
