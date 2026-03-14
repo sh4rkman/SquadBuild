@@ -321,9 +321,9 @@ export default class SquadCalc {
         this.minimap.invalidateSize();
     }
 
-    simulate() {
+    simulate(graas) {
         if (!this.simulationMap) this.simulationMap = new Simulation(this.minimap);
-        this.simulationMap.init();
+        this.simulationMap.init(graas);
     }
 
     getAppState() {

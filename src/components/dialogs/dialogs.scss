@@ -62,7 +62,7 @@
         font-size: 1.3em;
         color: orange;
         padding-bottom: 0.4em;
-        padding-top: 2em;
+        padding-top: 2.5em;
     }
     span {
         padding-left: 2em;
@@ -80,7 +80,7 @@
         }
     }
     figure {
-        margin: 2em auto;
+        margin: 4em auto;
         figcaption {
             text-align: center;
             font-size: 0.7rem;
@@ -162,7 +162,7 @@
         cursor: pointer;
         transition: background-color 0.1s ease;
         &:active {
-            background: #5c0000;
+            background: #a14300;
         }
     }
 }

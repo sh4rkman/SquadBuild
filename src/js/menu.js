@@ -57,6 +57,14 @@ export default class VerticalMenu {
             App.simulate();
         });
 
+        $(document).on("keydown", function (e) {
+            if (e.key === "g" || e.key === "G") {
+                if ($("#tryItDialog").is(":visible")) {
+                    App.simulate(true);
+                }
+            }
+        });
+
         toggleBtn.addEventListener("click", () => {
             toolBar.classList.toggle("collapsed");
             toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";

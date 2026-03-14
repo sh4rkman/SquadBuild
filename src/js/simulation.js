@@ -39,12 +39,12 @@ export class Simulation {
     }
 
 
-    init() {
+    init(graas = false) {
         this.clear();
         this.createMap();
         this.createBorders();
         this.createMains();
-        this.createFlags();
+        this.createFlags(graas);
         this.createPath();
     }
 
@@ -69,8 +69,95 @@ export class Simulation {
     }
 
 
-    createFlags() {
+    createFlags(graas = false) {
+        // Pick a random lane
+        let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
+        if (!randomLane) {
+            $("#tryItError").html("No lanes found");
+            this.error = true;
+            return;
+        }
 
+        if (graas) {
+            // Validate all lanes have the same number of clusters
+            const clusterCount = randomLane.clusters.length;
+            for (const lane of App.layer.lanes) {
+                if (lane.clusters.length !== clusterCount) {
+                    $("#tryItError").html("GRAAS mode error: lanes have different cluster counts");
+                    this.error = true;
+                    return;
+                }
+            }
+        }
+
+        let currentLane = randomLane;
+
+        for (let i = 0; i < randomLane.clusters.length; i++) {
+            if (graas) {
+                const roll = Math.random();
+                if (roll < 0.66) {
+                    const laneIndex = App.layer.lanes.indexOf(currentLane);
+                    const hasLeft = laneIndex > 0;
+                    const hasRight = laneIndex < App.layer.lanes.length - 1;
+
+                    if (hasLeft && hasRight) {
+                        currentLane = Math.random() < 0.5
+                            ? App.layer.lanes[laneIndex - 1]
+                            : App.layer.lanes[laneIndex + 1];
+                    } else if (hasLeft) {
+                        currentLane = App.layer.lanes[laneIndex - 1];
+                    } else if (hasRight) {
+                        currentLane = App.layer.lanes[laneIndex + 1];
+                    }
+                    // No adjacent lanes at all: stay
+                }
+            }
+
+            const cluster = currentLane.clusters[i];
+
+            // Add chosen cluster flags to pool
+            let availableFlags = [...cluster.flags, ...cluster.linkedFlags];
+            // Add similar clusters flags to pool
+            const similarClusters = this.checkForSimilarClusters(cluster);
+            for (const similarCluster of similarClusters) {
+                availableFlags.push(...similarCluster.flags, ...similarCluster.linkedFlags);
+            }
+            // Pick a random one
+            const randomFlag = availableFlags[Math.floor(Math.random() * availableFlags.length)];
+            if (!randomFlag) {
+                $("#tryItError").html(`No flag found in cluster ${cluster.position + 1} on lane ${cluster.lane.number}`);
+                this.error = true;
+                return;
+            }
+
+            new Marker(randomFlag.latlng, {
+                interactive: false,
+                draggable: false,
+                keyboard: false,
+                icon: new DivIcon({
+                    className: "simulationFlag",
+                    draggable: false,
+                    iconSize: [42, 20],
+                    iconAnchor: [21, 10]
+                })
+            }).addTo(this.layerGroup);
+            new Marker(randomFlag.latlng, {
+                interactive: false,
+                keyboard: false,
+                icon: new DivIcon({
+                    className: "objText",
+                    keyboard: false,
+                    html: randomFlag.name,
+                    iconSize: [300, 20],
+                    iconAnchor: [150, 30],
+                    shadowSize: [0, 0],
+                })
+            }).addTo(this.layerGroup);
+            this.flagsPath.push(randomFlag.latlng);
+        }
+    }
+
+    createGRAASFlags(){
         // Pick a random lane
         let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
 
@@ -80,10 +167,10 @@ export class Simulation {
             return;
         } 
 
-        // For each randomLane.cluster, pick a random flag and add it to the map
-        for (const cluster of randomLane.clusters) {
+        const LANELENGTH = randomLane.clusters.length;
 
-            // Add chosen cluster flags to pool
+        for (let i = 0; i < LANELENGTH; i++) {
+            let cluster = randomLane.clusters[i];
             let availableFlags = [...cluster.flags, ...cluster.linkedFlags];
 
             // Add similar clusters flags to pool
@@ -128,6 +215,8 @@ export class Simulation {
 
             this.flagsPath.push(randomFlag.latlng);
         }
+
+
     }
 
 
