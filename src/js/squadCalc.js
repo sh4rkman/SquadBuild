@@ -285,7 +285,6 @@ export default class SquadCalc {
                 $("#loader").fadeOut("fast");
                 const tutorialDialog = document.querySelector("#tutorialDialog");
                 if (!localStorage.getItem("tutorialRead")) tutorialDialog.showModal();
-                tutorialDialog.showModal(); // todo remove bebore pushing
             });
 
         }, 1300);
