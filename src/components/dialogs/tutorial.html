@@ -35,7 +35,10 @@
     </figure>
     
     <p>
-        When the game loads a new layer, it picks a random lane first, then it picks a random flag from each cluster within the lane.
+        When the game loads a new layer, it picks a random lane and sticks with it. It then goes through each cluster in that lane and, at each step, randomly selects one flag from the flags available in that cluster.
+    </p>
+
+    <p>
         Try creating a lane with clusters and some flags for each cluster, and use the <code>TRY IT</code> button to visualize the possible outcomes : 
     </p>
 
@@ -47,23 +50,34 @@
 
     <h1>BUILDING YOUR LAYER</h1>
 
+    <h2>The Core</h2>
     <p>
         There are three main steps to building a layer using this tool.
         First, <b>add a new lane</b> using <code>Add Lane</code>, then <b>add clusters</b> to that lane using <code>Add Cluster</code>.
         Finally, <b>add flags</b> to each cluster within the lane. 
     </p>
 
+    <br>
+    <ul>
+        <li>Move main bases, clusters and flags by dragging</li>
+        <li>Right-click to delete flags or entire clusters</li>
+        <li>Drag clusters from different lanes on top of one another to copy them</li>
+    </ul>
+
     <figure>
         <img src="/public/img/snapping.gif" alt="Cluster Snapping" />
         <figcaption>You can drag a cluster on another to make them share flags</figcaption>
     </figure>
 
+
+    <h2>Advanced Configuration</h2>
+    
+    <p style="padding-bottom: 0.3em">
+        Once the layer is drawn, you can focus on the details :
+    </p>
     <ul>
-        <li>Move main bases, clusters and flags by dragging</li>
-        <li>Right-click to delete flags or entire clusters</li>
         <li>Right-click on the map to add icons used for main bases (helipads, ammo crates, spawnpoints, repair stations)</li>
         <li>Left-click on flags to set the capture zone name, shape, and optionally link the flag to another cluster</li>
-        <li>Drag clusters from different lanes on top of one another to copy them</li>
         <li>Left-click on main bases to modify the protection and no-deployment radii</li>
         <li>Download your layer as a JSON file, or upload to view</li>
     </ul>
@@ -73,6 +87,8 @@
         <figcaption>Use right click to add spawns, ammocrates and more</figcaption>
     </figure>
 
+
+    <h2>Saving & Sharing it</h2>
 
     <p style="padding-bottom: 0.3em">
         Once the layer has been built, and to save your work you can :
@@ -145,11 +161,11 @@
 
     <h2>Defender Reachability & Rollout Balance</h2>
     <p>
-        In Invasion, avoid creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit.
+        In <b>Invasion</b>, avoid creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit.
         If necessary, drive the route in-game to check.
     </p>
     <p>
-        In AAS/RAAS, watch out Travel time on rollout being skewed too far towards one main base. Major structural advantages/disadvantages should be avoided when designing layers.
+        In <b>AAS/RAAS</b>, watch out Travel time on rollout being skewed too far towards one main base. Major structural advantages/disadvantages should be avoided when designing layers.
         Assume that both teams will drive towards the midpoint between main bases, and ensure that the ratio of flags on either side is not too lopsided.
     </p>
 
@@ -160,6 +176,6 @@
     <p>It is expected to be available in about <b>three weeks</b>.</p>
 
 
-    <button id="tutorialRead">Don't show this tutorial at start-up ever again</button>
+    <button id="tutorialRead">Don't show this tutorial at start-up</button>
 
 </dialog>

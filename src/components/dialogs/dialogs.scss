@@ -8,6 +8,7 @@
     overflow: scroll;
     border-radius: 0;
     font-size: 0.8em;
+    letter-spacing: 1.5px;
     #tutorialRead {
         display: block;
         margin: 8em auto 3em;
@@ -98,6 +99,9 @@
             -khtml-user-drag: none;
             -moz-user-drag: none;
             -o-user-drag: none;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
             &.big {
                 width: 550px;
             }
@@ -126,7 +130,6 @@
         font-style: italic;
         letter-spacing: 0.5px;
     }
-
 }
 
 #tryItDialog {
