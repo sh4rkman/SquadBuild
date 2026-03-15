@@ -83,6 +83,9 @@
     #toolBar {
         width: 250px;
     }
+    #tryItDialog #legend { 
+        display: block;
+    }
     
     @media (height >= 40em) {
         #mapLayerMenu{
