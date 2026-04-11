@@ -26,6 +26,7 @@ export default class Lane {
         this.color = COLORS[(number - 1) % COLORS.length];
 
         this.clusters = [];
+        this.hidden = false;
         this.polyline = new Polyline([], {
             color: this.color,
             opacity: 0.75,
@@ -51,12 +52,14 @@ export default class Lane {
 
 
     show() {
+        this.hidden = false;
         this.polyline.addTo(this.map.layerGroup);
         this.clusters.forEach(cluster => { cluster.show(); });
     }
 
 
     hide() {
+        this.hidden = true;
         this.polyline.remove();
         this.polyline.hideMeasurements();
         this.clusters.forEach(cluster => {cluster.hide();});
@@ -96,8 +99,8 @@ export default class Lane {
 
 
     updatePath() {
-        // Make sure the polyline is added if cluster exist
-        if (!this.map.hasLayer(this.polyline)) this.polyline.addTo(this.map.layerGroup);
+        // Make sure the polyline is added if cluster exist (but not if the lane is hidden)
+        if (!this.hidden && !this.map.hasLayer(this.polyline)) this.polyline.addTo(this.map.layerGroup);
 
         // Build path: main1 → clusters → main2
         const path = [this.layer.main1.latlng, ...this.clusters.map(flag => flag.latlng), this.layer.main2.latlng];

@@ -101,7 +101,7 @@ export class Simulation {
         // Pick a random lane
         let randomLane = App.layer.lanes[Math.floor(Math.random() * App.layer.lanes.length)];
         if (!randomLane) {
-            $("#tryItError").html("No lanes found");
+            $("#tryItError").html("⚠️ No lanes found ⚠️");
             this.error = true;
             return;
         }
@@ -111,7 +111,7 @@ export class Simulation {
         const clusterCount = randomLane.clusters.length;
         for (const lane of App.layer.lanes) {
             if (lane.clusters.length !== clusterCount) {
-                $("#tryItError").html("Lanes have different cluster counts");
+                $("#tryItError").html("⚠️ Lanes have different cluster counts ⚠️");
                 this.error = true;
                 return;
             }
@@ -153,7 +153,7 @@ export class Simulation {
             // Pick a random one
             const randomFlag = availableFlags[Math.floor(Math.random() * availableFlags.length)];
             if (!randomFlag) {
-                $("#tryItError").html(`No flag found in cluster ${cluster.position + 1} on lane ${cluster.lane.number}`);
+                $("#tryItError").html(`⚠️ No flag found in cluster ${cluster.position + 1} on lane ${cluster.lane.number} ⚠️`);
                 this.error = true;
                 return;
             }

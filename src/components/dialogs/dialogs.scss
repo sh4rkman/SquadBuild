@@ -102,12 +102,16 @@
             pointer-events: none;
             user-select: none;
             -webkit-user-drag: none;
+            &.small {
+                width: 300px;
+            }
             &.big {
                 width: 550px;
             }
         }
     }
     a {
+        font-weight: bold;
         color: orange;
         &:visited {
             color: orange;
