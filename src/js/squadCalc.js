@@ -642,7 +642,10 @@ export default class SquadCalc {
         this.layer.main2.protectionZone.hide();
 
         // LANE-LOADING
-        data.lanes?.forEach(lane => {
+        // Maps saved lane.id (which may have gaps after deletions) to load-time array index
+        const laneIdToIndex = {};
+        data.lanes?.forEach((lane, laneIndex) => {
+            laneIdToIndex[lane.id] = laneIndex;
             let container = this.menu.addLane();
 
             // CLUSTER-LOADING
@@ -650,7 +653,7 @@ export default class SquadCalc {
                 if (cluster.id == 0 || cluster.id == lane.clusters.length-1) return;
                 this.menu.addCluster(container);
                 let latlng = {lat: -cluster.position.x * this.minimap.gameToMapScale / scale, lng: cluster.position.y * this.minimap.gameToMapScale / scale};
-                this.layer.lanes[lane.id-1].clusters[cluster.id-1].setLatlng(latlng);
+                this.layer.lanes[laneIndex].clusters[cluster.id-1].setLatlng(latlng);
 
                 // FLAG-LOADING
                 cluster.flags?.forEach(flag => {
@@ -658,29 +661,30 @@ export default class SquadCalc {
                     const addSubflagBtn = menuItemWrapper?.querySelector(".add-subflag-btn");
                     this.menu.addFlag(addSubflagBtn);
                     let latlng = {lat: -flag.position.x * this.minimap.gameToMapScale / scale, lng: flag.position.y * this.minimap.gameToMapScale / scale};
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setLatLng(latlng, true);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].setName(flag.name);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setType(flag.capZone.type);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRadius(flag.capZone.radius / scale || 5000);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectX(flag.capZone.size?.x / scale || 5000);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRectY(flag.capZone.size?.y / scale || 4000);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsX(flag.capZone.size?.x / scale || 5000);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsY(flag.capZone.size?.y / scale || 4000);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
-                    this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].capZone.hide();
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].setLatLng(latlng, true);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].setName(flag.name);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setType(flag.capZone.type);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setRadius(flag.capZone.radius / scale || 5000);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setRectX(flag.capZone.size?.x / scale || 5000);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setRectY(flag.capZone.size?.y / scale || 4000);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setCapsX(flag.capZone.size?.x / scale || 5000);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setCapsY(flag.capZone.size?.y / scale || 4000);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setRotation(flag.capZone.rotation || 0);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.setCapsRotation(flag.capZone.rotation || 0);
+                    this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].capZone.hide();
 
                 });
             });
         });
 
         // Now that everything is created, we can link flags from different lanes
-        data.lanes?.forEach(lane => {
+        data.lanes?.forEach((lane, laneIndex) => {
             lane.clusters?.forEach(cluster => {
                 cluster.flags?.forEach(flag => {
                     if (flag.linkedCluster){
-                        this.layer.lanes[lane.id-1].clusters[cluster.id-1].flags[flag.id].linkTo(
-                            flag.linkedCluster.lane, flag.linkedCluster.cluster
+                        const targetLaneIndex = laneIdToIndex[flag.linkedCluster.lane];
+                        this.layer.lanes[laneIndex].clusters[cluster.id-1].flags[flag.id].linkTo(
+                            targetLaneIndex + 1, flag.linkedCluster.cluster
                         );
                     }
                 });
