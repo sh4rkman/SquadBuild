@@ -122,7 +122,8 @@ export const squadMinimap = Map.extend({
         // Show spinner
         this.spin(true, this.spinOptions);
 
-        let imagePath = `${this.activeMap.mapURL}${LAYERMODE}`;
+        let imagePath = `${this.activeMap.mapURL}`;
+        if (!this.activeMap.singleLayer) imagePath = `${imagePath}${LAYERMODE}`;
 
         // Use ImageOverlay for standard images
         imagePath = `${process.env.API_URL}${imagePath}.webp`;

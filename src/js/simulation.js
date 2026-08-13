@@ -91,7 +91,9 @@ export class Simulation {
 
     createMap() {
         this.layerGroup.addTo(this.tryItMap);
-        let imagePath = `${process.env.API_URL}${App.minimap.activeMap.mapURL}/${$("#mapLayerMenu .active").attr("value")}.webp`;
+        let imagePath = App.minimap.activeMap.mapURL;
+        if (!App.minimap.activeMap.singleLayer) imagePath = `${imagePath}/${$("#mapLayerMenu .active").attr("value")}`;
+        imagePath = `${process.env.API_URL}${imagePath}.webp`;
         let overlay = new ImageOverlay(imagePath, App.minimap.imageBounds);
         overlay.addTo(this.layerGroup);
     }

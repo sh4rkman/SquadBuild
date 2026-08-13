@@ -468,6 +468,214 @@ export const MAPS = [
             }
         }
     },
+    { 
+        name: "Bespin",
+        mapURL: "/img/maps/MODS/GC/Bespin",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2031.92, -2031.92], 
+                corner1: [2031.92, 2031.92],
+            },
+        }
+    },
+    { 
+        name: "Coruscant",
+        mapURL: "/img/maps/MODS/GC/Coruscant",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2000, -2000], 
+                corner1: [2000, 2000],
+            },
+        }
+    },
+    { 
+        name: "Corvette",
+        mapURL: "/img/maps/MODS/GC/Corvette",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-166.2, -166.2], 
+                corner1: [6.65, 6.65],
+            },
+        }
+    },
+    { 
+        name: "Geonosis",
+        mapURL: "/img/maps/MODS/GC/Geonosis",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2015.67, -2015.67], 
+                corner1: [2015.7, 2015.7],
+            },
+        }
+    },
+    { 
+        name: "Kashyyyk",
+        mapURL: "/img/maps/MODS/GC/Kashyyyk",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-534.35, -534.35], 
+                corner1: [465.65, 465.65],
+            },
+        }
+    },
+    { 
+        name: "Mallidon",
+        mapURL: "/img/maps/MODS/GC/Mallidon",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-24000, -24000], 
+                corner1: [24000, 24000],
+            },
+        }
+    },
+    { 
+        name: "Morak",
+        mapURL: "/img/maps/MODS/GC/Morak",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2301.85, -2301.85], 
+                corner1: [2301.85, 2301.85],
+            },
+        }
+    },    
+    { 
+        name: "Mygeeto",
+        mapURL: "/img/maps/MODS/GC/Mygeeto",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2000, -2000], 
+                corner1: [2000, 2000],
+            },
+        }
+    },     
+    { 
+        name: "NabooPlains",
+        mapURL: "/img/maps/MODS/GC/NabooPlains",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-1967.98, -1967.98], 
+                corner1: [1968.98, 1968.98],
+            },
+        }
+    },
+    { 
+        name: "Ryloth",
+        mapURL: "/img/maps/MODS/GC/Ryloth",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-620, -620], 
+                corner1: [620, 620],
+            },
+        }
+    },
+    { 
+        name: "SesidEquator",
+        mapURL: "/img/maps/MODS/GC/SesidEquator",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2400, -2400], 
+                corner1: [2400, 2400],
+            },
+        }
+    },
+    { 
+        name: "Sullust",
+        mapURL: "/img/maps/MODS/GC/Sullust",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-1078.77, -1078.77], 
+                corner1: [1079.56, 1079.56],
+            },
+        }
+    },
+    { 
+        name: "Tatooine",
+        mapURL: "/img/maps/MODS/GC/Tatooine",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-2000, -2000], 
+                corner1: [2000, 2000],
+            },
+        }
+    },
+    { 
+        name: "Umbara",
+        mapURL: "/img/maps/MODS/GC/Umbara",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-800, -800], 
+                corner1: [800, 800],
+            },
+        }
+    },
+    { 
+        name: "Venator",
+        mapURL: "/img/maps/MODS/GC/Venator",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-855.40, -855.40], 
+                corner1: [644.60, 644.60],
+            },
+        }
+    },
+    { 
+        name: "Yavin4",
+        mapURL: "/img/maps/MODS/GC/Yavin4",
+        singleLayer: true,
+        category: "GC",
+        radiusExclusion: FOBEXCLUSIONS.medium,
+        SDK_data: {
+            minimap: {
+                corner0: [-1007.96, -1007.96], 
+                corner1: [1007.64, 1007.64],
+            },
+        }
+    },     
     // Custom Map Template
     //   * Create the necessary folders in /public/ and point mapURL to it
     //   * squadcalc will look at the folder looking for basemap/terrainmap/topomap .webp

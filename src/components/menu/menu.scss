@@ -171,6 +171,14 @@
                 font-size: 1em;
                 max-height: 80dvh;
             }
+            .select2-results__group {
+                color: rgba(255, 255, 255, .7);
+                padding-top: 10px;
+                font-weight: 900;
+                text-align: left;
+                padding-left: 15px;
+                font-size: 1.1em;
+            }
         }
     }
     .selectbox {

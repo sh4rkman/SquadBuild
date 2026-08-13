@@ -57,10 +57,13 @@ export default class SquadCalc {
         // Initiate Maps&Layers Dropdown
         this.MAP_SELECTOR.select2();
         
-        // Load maps 
+        // Load maps, grouped by category (Vanilla, GC, ...)
+        const groups = {};
         MAPS.forEach((map, i) => {
-            this.MAP_SELECTOR.append(`<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
-        });        
+            const category = map.category || "Vanilla";
+            if (!groups[category]) groups[category] = $(`<optgroup label="${category}"></optgroup>`).appendTo(this.MAP_SELECTOR);
+            groups[category].append(`<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
+        });
 
         // Add event listener
         this.MAP_SELECTOR.on("change", (event) => {

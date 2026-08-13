@@ -101,7 +101,6 @@ function updateContent() {
     $(".dropbtn").select2("destroy").select2({
         dropdownCssClass: "dropbtn",
         dropdownParent: $("#mapSelector"),
-        minimumResultsForSearch: -1,
     });
     
 }
