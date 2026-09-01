@@ -100,7 +100,16 @@ export const squadMinimap = Map.extend({
         this.gameToMapScaleY = this.pixelSize / this.activeMap.sizeY;
         this.mapToGameScale = this.activeMap.size / this.pixelSize;
         this.detailedZoomThreshold = ( 3 + (this.activeMap.size / 7000) * 0.8);
-       
+
+        // Some maps only ship a basemap - disable the other layer buttons
+        // and fall back to basemap visually (URL type param is left untouched)
+        const singleLayer = this.activeMap.singleLayer === true;
+        $(".btn-topomap, .btn-terrainmap").prop("disabled", singleLayer);
+        if (singleLayer) {
+            $("#mapLayerMenu .layers").removeClass("active");
+            $(".btn-basemap").addClass("active");
+        }
+
         // load map
         this.changeLayer(true);
 
@@ -123,7 +132,7 @@ export const squadMinimap = Map.extend({
         this.spin(true, this.spinOptions);
 
         let imagePath = `${this.activeMap.mapURL}`;
-        if (!this.activeMap.singleLayer) imagePath = `${imagePath}${LAYERMODE}`;
+        imagePath = `${imagePath}${this.activeMap.singleLayer ? "basemap" : LAYERMODE}`;
 
         // Use ImageOverlay for standard images
         imagePath = `${process.env.API_URL}${imagePath}.webp`;

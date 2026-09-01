@@ -31,9 +31,9 @@ export default class SquadCustomLayer {
 
     addCluster(laneNumber, itemText) {       
         this.lanes[laneNumber].addCluster(itemText);
-        if (this.lanes[laneNumber].clusters.length === 7) {
-            App.menu.disableAddClusterFromDom(laneNumber);
-        }
+        // if (this.lanes[laneNumber].clusters.length === 7) {
+        //     App.menu.disableAddClusterFromDom(laneNumber);
+        // }
     }
 
     removeCluster(laneNumber, clusterNumber) {

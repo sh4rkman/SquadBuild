@@ -1,6 +1,6 @@
 {
   "name": "squadlayer",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "A layer builder for squad",
   "author": "Maxime 'sharkman' Boussard",
   "license": "MIT",
@@ -37,9 +37,9 @@
     "@types/leaflet": "^1.9.15",
     "@types/node": "^22.10.3",
     "animate.css": "^4.1.1",
-    "copy-webpack-plugin": "^13.0.1",
+    "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.2",
-    "css-minimizer-webpack-plugin": "^7.0.0",
+    "css-minimizer-webpack-plugin": "^8.0.0",
     "dotenv-webpack": "^8.1.0",
     "eslint": "^9.17.0",
     "fuse.js": "^7.1.0",
@@ -61,14 +61,15 @@
     "style-loader": "^4.0.0",
     "stylelint": "^16.12.0",
     "stylelint-config-standard-scss": "^14.0.0",
+    "terser-webpack-plugin": "^5.6.1",
     "tippy.js": "^6.3.7",
     "webpack": "^5.105.3",
     "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.0",
+    "webpack-dev-server": "^6.0.0",
     "webpack-merge": "^6.0.1"
   },
   "overrides": {
-    "serialize-javascript": "7.0.3"
+    "serialize-javascript": "7.1.1"
   },
   "dependencies": {
     "lz-string": "^1.5.0",

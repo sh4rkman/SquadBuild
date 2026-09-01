@@ -54,7 +54,7 @@ export class Simulation {
     createLanes() {
         App.layer.lanes.forEach(lane => {
             let pathLatLngs = [];
-            lane.clusters.forEach(cluster => { pathLatLngs.push(cluster.latlng) });
+            lane.clusters.forEach(cluster => { pathLatLngs.push(cluster.latlng); });
             pathLatLngs = [App.layer.main1.latlng, ...pathLatLngs, App.layer.main2.latlng];
 
             this.polyline = new Polyline(pathLatLngs, {
@@ -92,7 +92,7 @@ export class Simulation {
     createMap() {
         this.layerGroup.addTo(this.tryItMap);
         let imagePath = App.minimap.activeMap.mapURL;
-        if (!App.minimap.activeMap.singleLayer) imagePath = `${imagePath}/${$("#mapLayerMenu .active").attr("value")}`;
+        imagePath = `${imagePath}/${App.minimap.activeMap.singleLayer ? "basemap" : $("#mapLayerMenu .active").attr("value")}`;
         imagePath = `${process.env.API_URL}${imagePath}.webp`;
         let overlay = new ImageOverlay(imagePath, App.minimap.imageBounds);
         overlay.addTo(this.layerGroup);

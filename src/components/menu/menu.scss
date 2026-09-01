@@ -169,7 +169,8 @@
             .select2-results__options {
                 line-height: 1em;
                 font-size: 1em;
-                max-height: 80dvh;
+                max-height: 70dvh;
+                overflow-y: auto;
             }
             .select2-results__group {
                 color: rgba(255, 255, 255, .7);
@@ -178,6 +179,13 @@
                 text-align: left;
                 padding-left: 15px;
                 font-size: 1.1em;
+            }
+            // .select2-results__options above also matches select2's nested
+            // per-optgroup <ul> (.select2-results__options--nested). Capping
+            // its height with no overflow rule lets content spill onto the
+            // next group below. Only the top-level list should be capped.
+            .select2-results__options--nested {
+                max-height: none !important;
             }
         }
     }
@@ -211,7 +219,7 @@
         font-size: 0.8em;
         pointer-events: all;
         background-color: transparent;
-        min-width: 200px;
+        min-width: 250px;
         padding-bottom: 0;
         text-transform: uppercase;
     }

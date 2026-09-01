@@ -4,32 +4,13 @@
 
  @use '../shared/variables';
 
-/* -- L*568px -- */
-
-@media (height >= 35em) {
-    header {
-        #mapSelector {
-            .select2-results__options {
-                max-height: 470px;
-            }
-        }
-        .weaponSelector #weaponSelector {
-            .select2-results__options {
-                max-height: 400px;
-            }
-        }
-    }
-}
-
-
 /* -- L*730px -- */
 
 @media (height >= 45em) {
-    header {
+    #toolBar {
         .mapSelector #mapSelector {
             .select2-results__options {
                 line-height: 0.85em;
-                max-height: 770px;
             }
         }
     }
@@ -38,19 +19,6 @@
         height: 90dvh;
         margin: auto;
         overflow: hidden;
-    }
-}
-
-
-/* -- L*800px -- */
-
-@media (height >= 50em) {
-    header {
-        #mapSelector {
-            .select2-results__options {
-                max-height: 850px;
-            }
-        }
     }
 }
 

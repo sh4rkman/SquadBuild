@@ -134,7 +134,7 @@ main {
         align-items: center;
         justify-content: center;
         background-color: white;
-        &:hover {
+        &:hover:not(:disabled) {
             background-color: #979797;
             svg {
                 transform: scale(1.1);
@@ -149,7 +149,7 @@ main {
             }
         }
         &:disabled {
-            pointer-events: none;
+            cursor: not-allowed;
             background-color: #888;
             svg path {
                 fill: #383838;

@@ -67,7 +67,9 @@ export default class Lane {
 
 
     addCluster(itemText) {
-        const totalSteps = 8;
+        // Was fixed at 8 (7 clusters + main2), assuming a hard cap of 7 clusters.
+        // Grow it past that so remainingSteps never hits 0 (division by zero -> NaN position).
+        const totalSteps = Math.max(8, this.clusters.length + 2);
 
         // Start from last cluster OR main1
         const startLatLng = this.clusters.length === 0 ? this.layer.main1.latlng : this.clusters[this.clusters.length - 1].latlng;
