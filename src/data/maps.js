@@ -470,7 +470,7 @@ export const MAPS = [
     },
     { 
         name: "Bespin",
-        mapURL: "/img/maps/MODS/GC/Bespin/",
+        mapURL: "/img/maps/MODS/GC/bespin/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -483,7 +483,7 @@ export const MAPS = [
     },
     { 
         name: "Coruscant",
-        mapURL: "/img/maps/MODS/GC/Coruscant/",
+        mapURL: "/img/maps/MODS/GC/coruscant/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -496,7 +496,7 @@ export const MAPS = [
     },
     {
         name: "Corvette",
-        mapURL: "/img/maps/MODS/GC/Corvette/",
+        mapURL: "/img/maps/MODS/GC/corvette/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -509,7 +509,7 @@ export const MAPS = [
     },
     {
         name: "Felucia",
-        mapURL: "/img/maps/MODS/GC/Felucia/",
+        mapURL: "/img/maps/MODS/GC/felucia/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -522,7 +522,7 @@ export const MAPS = [
     },
     {
         name: "Galban",
-        mapURL: "/img/maps/MODS/GC/Galban/",
+        mapURL: "/img/maps/MODS/GC/galban/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -535,7 +535,7 @@ export const MAPS = [
     },
     {
         name: "Geonosis",
-        mapURL: "/img/maps/MODS/GC/Geonosis/",
+        mapURL: "/img/maps/MODS/GC/geonosis/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -548,7 +548,7 @@ export const MAPS = [
     },
     {
         name: "Kashyyyk",
-        mapURL: "/img/maps/MODS/GC/Kashyyyk/",
+        mapURL: "/img/maps/MODS/GC/kashyyyk/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -561,7 +561,7 @@ export const MAPS = [
     },
     {
         name: "Kavado",
-        mapURL: "/img/maps/MODS/GC/Kavado/",
+        mapURL: "/img/maps/MODS/GC/kavado/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -574,7 +574,7 @@ export const MAPS = [
     },
     {
         name: "Mallidon",
-        mapURL: "/img/maps/MODS/GC/Mallidon/",
+        mapURL: "/img/maps/MODS/GC/mallidon/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -587,7 +587,7 @@ export const MAPS = [
     },
     {
         name: "Miniosis",
-        mapURL: "/img/maps/MODS/GC/Miniosis/",
+        mapURL: "/img/maps/MODS/GC/miniosis/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -600,7 +600,7 @@ export const MAPS = [
     },
     {
         name: "Morak",
-        mapURL: "/img/maps/MODS/GC/Morak/",
+        mapURL: "/img/maps/MODS/GC/morak/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -613,7 +613,7 @@ export const MAPS = [
     },
     { 
         name: "Mygeeto",
-        mapURL: "/img/maps/MODS/GC/Mygeeto/",
+        mapURL: "/img/maps/MODS/GC/mygeeto/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -626,7 +626,7 @@ export const MAPS = [
     },     
     { 
         name: "NabooPlains",
-        mapURL: "/img/maps/MODS/GC/NabooPlains/",
+        mapURL: "/img/maps/MODS/GC/nabooplains/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -639,7 +639,7 @@ export const MAPS = [
     },
     {
         name: "Ortoplutonia",
-        mapURL: "/img/maps/MODS/GC/Ortoplutonia/",
+        mapURL: "/img/maps/MODS/GC/ortoplutonia/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -652,7 +652,7 @@ export const MAPS = [
     },
     {
         name: "Rhenvar",
-        mapURL: "/img/maps/MODS/GC/Rhenvar/",
+        mapURL: "/img/maps/MODS/GC/rhenvar/",
         singleLayer: true,
         category: "Galactic Contention",
         gridSize: 900,
@@ -666,7 +666,7 @@ export const MAPS = [
     },
     {
         name: "Ryloth",
-        mapURL: "/img/maps/MODS/GC/Ryloth/",
+        mapURL: "/img/maps/MODS/GC/ryloth/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -679,7 +679,7 @@ export const MAPS = [
     },
     {
         name: "Sesid",
-        mapURL: "/img/maps/MODS/GC/Sesid/",
+        mapURL: "/img/maps/MODS/GC/sesid/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -692,7 +692,7 @@ export const MAPS = [
     },
     {
         name: "SesidEquator",
-        mapURL: "/img/maps/MODS/GC/SesidEquator/",
+        mapURL: "/img/maps/MODS/GC/sesidequator/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -705,7 +705,7 @@ export const MAPS = [
     },
     { 
         name: "Sullust",
-        mapURL: "/img/maps/MODS/GC/Sullust/",
+        mapURL: "/img/maps/MODS/GC/sullust/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -718,7 +718,7 @@ export const MAPS = [
     },
     {
         name: "Tatooine",
-        mapURL: "/img/maps/MODS/GC/Tatooine/",
+        mapURL: "/img/maps/MODS/GC/tatooine/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -731,7 +731,7 @@ export const MAPS = [
     },
     { 
         name: "Umbara",
-        mapURL: "/img/maps/MODS/GC/Umbara/",
+        mapURL: "/img/maps/MODS/GC/umbara/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -744,7 +744,7 @@ export const MAPS = [
     },
     {
         name: "VenatorAssault",
-        mapURL: "/img/maps/MODS/GC/Venator/",
+        mapURL: "/img/maps/MODS/GC/venator/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -757,7 +757,7 @@ export const MAPS = [
     },
     {
         name: "VenatorAssault2",
-        mapURL: "/img/maps/MODS/GC/Venator2/",
+        mapURL: "/img/maps/MODS/GC/venator2/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -770,7 +770,7 @@ export const MAPS = [
     },
     {
         name: "Yavin4",
-        mapURL: "/img/maps/MODS/GC/Yavin4/",
+        mapURL: "/img/maps/MODS/GC/yavin4/",
         singleLayer: true,
         category: "Galactic Contention",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -785,7 +785,7 @@ export const MAPS = [
     // NOTE: singleLayer set true (unlike SquadCalc's entry) since no heightmap/per-layer assets exist yet
     {
         name: "Hrodna_Border",
-        mapURL: "/img/maps/MODS/SPM/Hrodna_Border/",
+        mapURL: "/img/maps/MODS/SPM/hrodna_border/",
         singleLayer: true,
         category: "SuperMod",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -798,7 +798,7 @@ export const MAPS = [
     },
     {
         name: "Chornivsk",
-        mapURL: "/img/maps/MODS/SPM/Chornivsk/",
+        mapURL: "/img/maps/MODS/SPM/chornivsk/",
         singleLayer: true,
         category: "SuperMod",
         radiusExclusion: FOBEXCLUSIONS.medium,
@@ -812,7 +812,7 @@ export const MAPS = [
     // SD
     {
         name: "AlBasrah_legacy",
-        mapURL: "/img/maps/MODS/SD/AlBasrah_legacy/",
+        mapURL: "/img/maps/MODS/SD/albasrah_legacy/",
         singleLayer: true,
         category: "SteelDivision",
         radiusExclusion: FOBEXCLUSIONS.medium,
