@@ -28,6 +28,7 @@ export default class SquadCalc {
         this.activeWeapon = "";
         this.hasMouse = matchMedia("(pointer:fine)").matches;
         this.MAP_SELECTOR = $(".dropbtn");
+        this.GAMEMODE_SELECTOR = $(".dropbtn2");
         this.session = false;
         this.version = packageInfo.version;
         const menusContainer = document.getElementById("menusContainer");
@@ -39,6 +40,7 @@ export default class SquadCalc {
         initMapsProperties();
         this.userSettings.init();
         this.loadMapSelector();
+        this.loadGamemodeSelector();
         this.loadMinimap();
         this.loadUI();
         this.loadTheme();
@@ -68,9 +70,38 @@ export default class SquadCalc {
         // Add event listener
         this.MAP_SELECTOR.on("change", (event) => {
             this.minimap.activeMap = MAPS.find((_, index) => index == event.target.value);
-            this.minimap.clear(); 
+            this.minimap.clear();
             this.minimap.draw();
+
+            // Switching to a different map resets the gamemode selection
+            this.GAMEMODE_SELECTOR.val("").trigger("change");
         });
+
+    }
+
+
+    /**
+     * Load the gamemode dropdown (AAS/RAAS/Invasion)
+     */
+    loadGamemodeSelector() {
+
+        // Placeholder text gets replaced once i18next is ready (see i18n.js updateContent)
+        this.GAMEMODE_SELECTOR.select2({
+            dropdownCssClass: "dropbtn2",
+            dropdownParent: $("#gamemodeSelector"),
+            minimumResultsForSearch: -1,
+            placeholder: "Gamemode",
+        });
+
+        ["AAS", "RAAS", "Invasion"].forEach((gamemode) => {
+            this.GAMEMODE_SELECTOR.append(`<option data-i18n="common:gamemodes.${gamemode}" value="${gamemode}"></option>`);
+        });
+
+        const togglePlaceholderStyle = () => {
+            $("#gamemodeSelector").toggleClass("placeholder-selected", this.GAMEMODE_SELECTOR.val() === "");
+        };
+        this.GAMEMODE_SELECTOR.on("change", togglePlaceholderStyle);
+        togglePlaceholderStyle();
 
     }
 
@@ -364,6 +395,8 @@ export default class SquadCalc {
             "name": this.minimap.activeMap.name
         };
 
+        const gamemode = this.GAMEMODE_SELECTOR.val();
+
         const protectionZone1 = {
             "type": this.layer.main1.protectionZone.type
         };
@@ -488,7 +521,7 @@ export default class SquadCalc {
             lanes.push(laneData);
         });
         
-        return { activeMap, borders, mains, lanes, squadMarkers, metadata};
+        return { activeMap, gamemode, borders, mains, lanes, squadMarkers, metadata};
     }
 
     saveMapStateToFile() {
@@ -616,6 +649,9 @@ export default class SquadCalc {
 
         // MAP
         $(".dropbtn").val(data.activeMap.id).trigger($.Event("change"));
+
+        // GAMEMODE
+        $(".dropbtn2").val(data.gamemode || "").trigger($.Event("change"));
 
         // Markers
         data.squadMarkers?.forEach(marker => {

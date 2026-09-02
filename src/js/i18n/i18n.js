@@ -102,5 +102,12 @@ function updateContent() {
         dropdownCssClass: "dropbtn",
         dropdownParent: $("#mapSelector"),
     });
-    
+
+    $(".dropbtn2").select2("destroy").select2({
+        dropdownCssClass: "dropbtn2",
+        dropdownParent: $("#gamemodeSelector"),
+        minimumResultsForSearch: -1,
+        placeholder: i18next.t("menu.gamemodePlaceholder", { ns: "common" }),
+    });
+
 }

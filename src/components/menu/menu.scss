@@ -31,7 +31,7 @@
                 cursor: pointer;
                 background-color: #5e5e5e;
             }
-            .mapSelector {
+            .mapSelector, .gamemodeSelector {
                 display: none;
             }
             svg {
@@ -154,7 +154,7 @@
             }
         }
     }
-    .mapSelector {
+    .mapSelector, .gamemodeSelector {
         margin: 0.3em 0;
         pointer-events: none;
         position: relative;
@@ -164,6 +164,8 @@
                 background-color: transparent;
             }
         }
+    }
+    .mapSelector {
         #mapSelector {
             position: relative;
             .select2-results__options {
@@ -192,7 +194,7 @@
     .selectbox {
         padding: 0;
     }
-    .dropbtn {
+    .dropbtn, .dropbtn2 {
         color: #fff;
         font-weight: bold;
         line-height: 2.188em;
@@ -252,6 +254,13 @@
         .select2-selection__rendered {
             color: lightgray;
             font-style: italic;
+        }
+    }
+    #gamemodeSelector.placeholder-selected .select2-selection__rendered {
+        font-style: italic;
+        font-weight: normal;
+        .select2-selection__placeholder {
+            color: lightgray;
         }
     }
     .select2-container--default .select2-selection--single .select2-selection__clear {

@@ -19,12 +19,18 @@
         "lane": "Lane",
         "cluster": "Cluster",
         "add": "Add",
-        "addLane": "$t(menu.add) $t(menu.lane)"
+        "addLane": "$t(menu.add) $t(menu.lane)",
+        "gamemodePlaceholder": "Gamemode"
     },
     "map": {
         "team1": "Team 1",
         "team2": "Team 2",
         "main": "Main"
+    },
+    "gamemodes": {
+        "AAS": "AAS",
+        "RAAS": "RAAS",
+        "Invasion": "Invasion"
     },
     "simulation": {
         "reroll": "Re-Roll"

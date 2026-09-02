@@ -77,7 +77,7 @@ export default class VerticalMenu {
         });
 
         mapWrapper.addEventListener("click", (e) => {
-            if (e.target.closest(".mapSelector")) return;
+            if (e.target.closest(".mapSelector") || e.target.closest(".gamemodeSelector")) return;
             toolBar.classList.toggle("collapsed");
             toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
             toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";

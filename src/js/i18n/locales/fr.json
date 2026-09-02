@@ -19,12 +19,18 @@
         "lane": "Couloir",
         "cluster": "Groupe",
         "add": "Ajouter",
-        "addLane": "$t(menu.add) $t(menu.lane)"
+        "addLane": "$t(menu.add) $t(menu.lane)",
+        "gamemodePlaceholder": "Mode de jeu"
     },
     "map": {
         "team1": "Équipe 1",
         "team2": "Équipe 2",
         "main": "Base principale"
+    },
+    "gamemodes": {
+        "AAS": "AAS",
+        "RAAS": "RAAS",
+        "Invasion": "Invasion"
     },
     "simulation": {
         "reroll": "Re-Générer"
