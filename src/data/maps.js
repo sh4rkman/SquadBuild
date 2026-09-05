@@ -813,7 +813,6 @@ export const MAPS = [
     {
         name: "AlBasrah_legacy",
         mapURL: "/img/maps/MODS/SD/albasrah_legacy/",
-        singleLayer: true,
         category: "SteelDivision",
         radiusExclusion: FOBEXCLUSIONS.medium,
         SDK_data: {
