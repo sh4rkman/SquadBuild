@@ -39,6 +39,7 @@ export default class SquadCalc {
 
         initMapsProperties();
         this.userSettings.init();
+        $("#appVersion").text(`SquadBuild v${this.version}`);
         this.loadMapSelector();
         this.loadGamemodeSelector();
         this.loadMinimap();
@@ -47,7 +48,7 @@ export default class SquadCalc {
         loadLanguage(this.supportedLanguages);
         this.layer = new SquadCustomLayer(this.minimap);
         this.loadMapStateFromURL();
-        console.log(`SquadLayerCreator v${this.version} Loaded! 🛠️`);
+        console.log(`SquadBuild v${this.version} Loaded! 🛠️`);
     }
 
 
