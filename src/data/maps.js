@@ -785,8 +785,7 @@ export const MAPS = [
     // NOTE: singleLayer set true (unlike SquadCalc's entry) since no heightmap/per-layer assets exist yet
     {
         name: "Hrodna_Border",
-        mapURL: "/img/maps/MODS/SPM/hrodna_border/",
-        singleLayer: true,
+        mapURL: "/img/maps/MODS/SPM/hrodna/",
         category: "SuperMod",
         radiusExclusion: FOBEXCLUSIONS.medium,
         SDK_data: {
@@ -799,7 +798,6 @@ export const MAPS = [
     {
         name: "Chornivsk",
         mapURL: "/img/maps/MODS/SPM/chornivsk/",
-        singleLayer: true,
         category: "SuperMod",
         radiusExclusion: FOBEXCLUSIONS.medium,
         SDK_data: {
