@@ -7,7 +7,7 @@ $flag-circle-opacity: 0.2;
 .objText {
     @include variables.light-text-outline;
     font-size: var(--font-size-objtext);
-    font-family: roboto, Verdana, Geneva, Tahoma, sans-serif;
+    font-family: variables.$mainFont, Verdana, Geneva, Tahoma, sans-serif;
     letter-spacing: 0.02em;
     white-space: nowrap;
     display: inline-flex;

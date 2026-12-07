@@ -9,9 +9,9 @@ $newColor: green;
     --main-color: #{$mainColor}; // Interpolation so we can use this color in JS
 }
 
-// Fonts
-$mainFont: montserrat;
+// Fonts: the logo font is used for everything
 $logoFont: oswald;
+$mainFont: $logoFont;
 
 
 /*
@@ -36,6 +36,11 @@ caption {
     font-family: $mainFont, Times, "Times New Roman", serif;
     letter-spacing: 0.1em;
     text-align: center;
+}
+
+.leaflet-container {
+    // Leaflet sets its own font on every map (main map, Try It map)
+    font-family: $mainFont, Times, "Times New Roman", serif;
 }
 
 body {
