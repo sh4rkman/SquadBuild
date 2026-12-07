@@ -20,6 +20,7 @@
         "cluster": "Groupe",
         "add": "Ajouter",
         "addLane": "$t(menu.add) $t(menu.lane)",
+        "addCluster": "$t(menu.add) $t(menu.cluster)",
         "gamemodePlaceholder": "Mode de jeu"
     },
     "map": {

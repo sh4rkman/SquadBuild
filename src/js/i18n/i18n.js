@@ -1,6 +1,8 @@
 import i18next from "i18next";
 import enCommon from "./locales/en.json";
 import frCommon from "./locales/fr.json";
+import ruCommon from "./locales/ru.json";
+import zhCommon from "./locales/zh.json";
 import { createDropdown, refreshDropdown, setDropdownPlaceholder, setDropdownValue } from "../dropdown.js";
 
 /**
@@ -33,7 +35,13 @@ export function loadLanguage(LANGUAGES) {
             },
             fr: {
                 common: frCommon,
-            }
+            },
+            ru: {
+                common: ruCommon,
+            },
+            zh: {
+                common: zhCommon,
+            },
         },
         interpolation: {
             escapeValue: false,

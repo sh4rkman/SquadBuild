@@ -1,0 +1,118 @@
+{
+    "squad": "SQUAD",
+    "calc": "BUILD",
+    "squadcalc": "SquadBuild",
+    "desc": "一款完整的 SQUAD 迫击炮计算器与地图路线查找工具！",
+    "dropTxt": "将存档文件拖放到此处",
+    "dropSubTxt": "当前地图将被清除",
+    "flag": "旗点",
+    "menu": {
+        "buttons": {
+            "settings": "设置",
+            "verify": "检查",
+            "copyLink": "复制链接",
+            "download": "下载",
+            "import": "导入",
+            "tryIt": "试玩",
+            "tutorial": "教程"
+        },
+        "lane": "路线",
+        "cluster": "集群",
+        "add": "添加",
+        "addLane": "$t(menu.add)$t(menu.lane)",
+        "addCluster": "$t(menu.add)$t(menu.cluster)",
+        "gamemodePlaceholder": "游戏模式"
+    },
+    "map": {
+        "team1": "队伍 1",
+        "team2": "队伍 2",
+        "main": "主基地"
+    },
+    "gamemodes": {
+        "AAS": "AAS",
+        "RAAS": "RAAS",
+        "Invasion": "Invasion"
+    },
+    "simulation": {
+        "reroll": "重新生成"
+    },
+    "toast": {
+        "success": {
+            "copied": "已复制到剪贴板 📋",
+            "noErrors": "图层中没有错误！👌",
+            "mapSaved": "地图已保存到文件",
+            "importSuccess": "地图导入成功",
+            "dragToImport": "之后可以将此文件拖放到此处以加载"
+        },
+        "error": {
+            "error": "错误！",
+            "fileNotSupported": "不支持该文件",
+            "copyFailed": "复制到剪贴板失败 😐",
+            "tooManyBounds": "已达到边界上限（100 个点）"
+        }
+    },
+    "settings": {
+        "settingsTitle": "设置",
+        "useClassicCursor": "使用经典光标",
+        "zoomSensitivity": "缩放灵敏度",
+        "fontSize": "字体大小",
+        "brightness": "亮度",
+        "contrast": "对比度"
+    },
+    "maps": {
+        "AlBasrah": "Al Basrah",
+        "Anvil": "Anvil",
+        "Belaya": "Belaya",
+        "BlackCoast": "Black Coast",
+        "Chora": "Chora",
+        "Fallujah": "Fallujah",
+        "FoolsRoad": "Fool's Road",
+        "GooseBay": "Goose Bay",
+        "Gorodok": "Gorodok",
+        "Jensen": "Jensen",
+        "Harju": "Harju",
+        "Kamdesh": "Kamdesh",
+        "Kohat": "Kohat",
+        "Kokan": "Kokan",
+        "Lashkar": "Lashkar",
+        "Logar": "Logar",
+        "Manicouagan": "Manicouagan",
+        "Mestia": "Mestia",
+        "Mutaha": "Mutaha",
+        "Narva": "Narva",
+        "Narva_f": "Narva Fl.",
+        "Pacific": "Pacific Pr. Gr.",
+        "Sanxian": "Sanxian",
+        "Skorpo": "Skorpo",
+        "Sumari": "Sumari",
+        "Tallil": "Tallil",
+        "Yehorivka": "Yehorivka",
+        "Bespin": "Bespin",
+        "Coruscant": "Coruscant",
+        "Corvette": "Corvette",
+        "Felucia": "Felucia",
+        "Galban": "Galban",
+        "Geonosis": "Geonosis",
+        "Kashyyyk": "Kashyyyk",
+        "Kavado": "Kavado",
+        "Mallidon": "Mallidon",
+        "Miniosis": "Miniosis",
+        "Morak": "Morak",
+        "Mygeeto": "Mygeeto",
+        "NabooPlains": "Naboo Plains",
+        "Ortoplutonia": "Ortoplutonia",
+        "Rhenvar": "Rhenvar",
+        "Ryloth": "Ryloth",
+        "Sesid": "Sesid",
+        "SesidEquator": "Sesid Equator",
+        "Sullust": "Sullust",
+        "Tatooine": "Tatooine",
+        "Umbara": "Umbara",
+        "VenatorAssault": "Venator Assault",
+        "VenatorAssault2": "Venator Assault II",
+        "Yavin4": "Yavin 4",
+        "Hrodna_Border": "Hrodna Border",
+        "Chornivsk": "Chornivsk",
+        "AlBasrah_legacy": "Al Basrah (Legacy)"
+    }
+}

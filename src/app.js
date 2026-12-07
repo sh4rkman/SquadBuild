@@ -25,9 +25,9 @@ import SquadCalc from "./js/squadCalc.js";
 var options = {
     supportedLanguages: [
         ["en", "EN"],
-        // ["zh", "中文"],
+        ["zh", "中文"],
         // ["uk", "UKR"],
-        // ["ru", "РУС"],
+        ["ru", "РУС"],
         ["fr", "FR"],
         // ["de", "DE"]
     ],

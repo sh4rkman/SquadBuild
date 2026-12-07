@@ -439,7 +439,7 @@ export default class VerticalMenu {
        
         const addItemBtnNew = document.createElement("button");
         addItemBtnNew.className = "add-item-btn";
-        addItemBtnNew.innerHTML = `<span>+</span><span>${i18next.t("menu.add")} ${i18next.t("menu.cluster")}</span>`;
+        addItemBtnNew.innerHTML = `<span>+</span><span data-i18n="common:menu.addCluster">${i18next.t("menu.addCluster")}</span>`;
         
         menuContent.appendChild(menuItems);
         menuContent.appendChild(addItemBtnNew);

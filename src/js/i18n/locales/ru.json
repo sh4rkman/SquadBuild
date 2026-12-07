@@ -1,0 +1,118 @@
+{
+    "squad": "SQUAD",
+    "calc": "BUILD",
+    "squadcalc": "SquadBuild",
+    "desc": "Полный миномётный калькулятор и редактор линий карт для SQUAD!",
+    "dropTxt": "ПЕРЕТАЩИТЕ СЮДА ФАЙЛ СОХРАНЕНИЯ",
+    "dropSubTxt": "текущая карта будет стёрта",
+    "flag": "Флаг",
+    "menu": {
+        "buttons": {
+            "settings": "НАСТРОЙКИ",
+            "verify": "ПРОВЕРИТЬ",
+            "copyLink": "КОПИРОВАТЬ ССЫЛКУ",
+            "download": "СКАЧАТЬ",
+            "import": "ИМПОРТ",
+            "tryIt": "ПОПРОБОВАТЬ",
+            "tutorial": "ОБУЧЕНИЕ"
+        },
+        "lane": "Линия",
+        "cluster": "Кластер",
+        "add": "Добавить",
+        "addLane": "Добавить линию",
+        "addCluster": "Добавить кластер",
+        "gamemodePlaceholder": "Режим игры"
+    },
+    "map": {
+        "team1": "Команда 1",
+        "team2": "Команда 2",
+        "main": "Главная база"
+    },
+    "gamemodes": {
+        "AAS": "AAS",
+        "RAAS": "RAAS",
+        "Invasion": "Invasion"
+    },
+    "simulation": {
+        "reroll": "Перегенерировать"
+    },
+    "toast": {
+        "success": {
+            "copied": "Скопировано в буфер обмена 📋",
+            "noErrors": "В слое нет ошибок! 👌",
+            "mapSaved": "Карта сохранена в файл",
+            "importSuccess": "Карта успешно импортирована",
+            "dragToImport": "Позже этот файл можно перетащить сюда, чтобы загрузить его"
+        },
+        "error": {
+            "error": "Ошибка!",
+            "fileNotSupported": "Файл не поддерживается",
+            "copyFailed": "Не удалось скопировать в буфер обмена 😐",
+            "tooManyBounds": "Достигнут предел границы (100 точек)"
+        }
+    },
+    "settings": {
+        "settingsTitle": "Настройки",
+        "useClassicCursor": "Классический курсор",
+        "zoomSensitivity": "Чувствительность зума",
+        "fontSize": "Размер шрифта",
+        "brightness": "Яркость",
+        "contrast": "Контраст"
+    },
+    "maps": {
+        "AlBasrah": "Al Basrah",
+        "Anvil": "Anvil",
+        "Belaya": "Belaya",
+        "BlackCoast": "Black Coast",
+        "Chora": "Chora",
+        "Fallujah": "Fallujah",
+        "FoolsRoad": "Fool's Road",
+        "GooseBay": "Goose Bay",
+        "Gorodok": "Gorodok",
+        "Jensen": "Jensen",
+        "Harju": "Harju",
+        "Kamdesh": "Kamdesh",
+        "Kohat": "Kohat",
+        "Kokan": "Kokan",
+        "Lashkar": "Lashkar",
+        "Logar": "Logar",
+        "Manicouagan": "Manicouagan",
+        "Mestia": "Mestia",
+        "Mutaha": "Mutaha",
+        "Narva": "Narva",
+        "Narva_f": "Narva Fl.",
+        "Pacific": "Pacific Pr. Gr.",
+        "Sanxian": "Sanxian",
+        "Skorpo": "Skorpo",
+        "Sumari": "Sumari",
+        "Tallil": "Tallil",
+        "Yehorivka": "Yehorivka",
+        "Bespin": "Bespin",
+        "Coruscant": "Coruscant",
+        "Corvette": "Corvette",
+        "Felucia": "Felucia",
+        "Galban": "Galban",
+        "Geonosis": "Geonosis",
+        "Kashyyyk": "Kashyyyk",
+        "Kavado": "Kavado",
+        "Mallidon": "Mallidon",
+        "Miniosis": "Miniosis",
+        "Morak": "Morak",
+        "Mygeeto": "Mygeeto",
+        "NabooPlains": "Naboo Plains",
+        "Ortoplutonia": "Ortoplutonia",
+        "Rhenvar": "Rhenvar",
+        "Ryloth": "Ryloth",
+        "Sesid": "Sesid",
+        "SesidEquator": "Sesid Equator",
+        "Sullust": "Sullust",
+        "Tatooine": "Tatooine",
+        "Umbara": "Umbara",
+        "VenatorAssault": "Venator Assault",
+        "VenatorAssault2": "Venator Assault II",
+        "Yavin4": "Yavin 4",
+        "Hrodna_Border": "Hrodna Border",
+        "Chornivsk": "Chornivsk",
+        "AlBasrah_legacy": "Al Basrah (Legacy)"
+    }
+}
