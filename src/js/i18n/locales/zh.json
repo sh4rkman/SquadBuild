@@ -13,8 +13,7 @@
             "copyLink": "复制链接",
             "download": "下载",
             "import": "导入",
-            "tryIt": "试玩",
-            "tutorial": "教程"
+            "tryIt": "试玩"
         },
         "lane": "路线",
         "cluster": "集群",
@@ -59,6 +58,7 @@
         "brightness": "亮度",
         "contrast": "对比度",
         "general": "常规",
+        "tutorial": "教程",
         "changelog": "更新日志",
         "about": "关于",
         "language": "语言",

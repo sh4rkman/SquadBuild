@@ -13,8 +13,7 @@
             "copyLink": "COPY LINK",
             "download": "DOWNLOAD",
             "import": "IMPORT",
-            "tryIt": "TRY IT",
-            "tutorial": "TUTORIAL"
+            "tryIt": "TRY IT"
         },
         "lane": "Lane",
         "cluster": "Cluster",
@@ -59,6 +58,7 @@
         "brightness": "Brightness",
         "contrast": "Contrast",
         "general": "General",
+        "tutorial": "Tutorial",
         "changelog": "Changelog",
         "about": "About",
         "language": "Language",

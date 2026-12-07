@@ -1,4 +1,4 @@
-<!-- Settings dialog: General tab + Changelog / About -->
+<!-- Settings dialog: General and Tutorial tabs + Changelog / About -->
 <dialog id="helpDialog" class="animate__animated animate__fadeIn animate__faster">
     <div class="settings-page">
 
@@ -20,6 +20,10 @@
                 <button type="button" class="settings-tab active" value="general">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
                     <span data-i18n="common:settings.general"></span>
+                </button>
+                <button type="button" class="settings-tab" value="tutorial">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM320 240C302.3 240 288 254.3 288 272C288 285.3 277.3 296 264 296C250.7 296 240 285.3 240 272C240 227.8 275.8 192 320 192C364.2 192 400 227.8 400 272C400 319.2 364 339.2 344 346.5L344 350.3C344 363.6 333.3 374.3 320 374.3C306.7 374.3 296 363.6 296 350.3L296 342.2C296 321.7 310.8 307 326.1 302C332.5 299.9 339.3 296.5 344.3 291.7C348.6 287.5 352 281.7 352 272.1C352 254.4 337.7 240.1 320 240.1zM288 432C288 414.3 302.3 400 320 400C337.7 400 352 414.3 352 432C352 449.7 337.7 464 320 464C302.3 464 288 449.7 288 432z"/></svg>
+                    <span data-i18n="common:settings.tutorial"></span>
                 </button>
                 <!-- Separates settings tabs from changelog/about -->
                 <span class="settings-tabs-divider" role="separator"></span>
@@ -85,6 +89,213 @@
                         </div>
                     </div>
                 </section>
+            </div>
+
+            <div class="settings-panel" data-panel="tutorial">
+                <!-- Tutorial, English only. Opens on this tab at start-up until #tutorialReadCheckbox is checked -->
+                <div class="settings-tutorial">
+                        <h1>WELCOME</h1>
+                        <p>
+                            This layer builder is a <b>community-created</b> tool developed as part of the <a href="https://squadcalc.app" target="_blank">SquadCalc</a> project.
+                        </p>
+                        <p>
+                            It was designed to support Offworld's Community Layers process and allows community members and developers to quickly prototype layer ideas using templates for common features such as flag clusters, lanes, and custom map borders.
+                        </p>
+
+                        <p>
+                            <b>This tool does <u>not</u> generate a playable in-game layer.</b>
+                            It is only intended for designing and visualizing layer concepts on the map. 
+                            The layout can then be used as reference material for developers or modders working in the Unreal Engine editor. 
+                            Any elements created here must be manually recreated and interpreted when implementing the layer in the game, so designs should remain clear and easy to read.
+                        </p>
+
+                        <p>Found a bug, have a question about layers ? Discuss it on the <a href="https://discord.gg/BNPAc5kEJP" target="_blank">SquadCalc Discord</a>.</p>
+
+                        <h1>How does a random layer work ?</h1>
+
+                        <p>The <b>RAAS</b> and <b>Invasion</b> game modes in Squad use semi-randomized logic to determine where the flags will be when the map is loaded.</p>
+
+                        <p>There are two elements of randomness in this process: <b>Lanes</b> and <b>Clusters</b>. The core of building any RAAS or Invasion layer is understanding how to use them.
+                        A cluster is a set of possible flags. The number of clusters determines how many flags will be in each lane. A lane is simply a string of clusters, joined together sequentially.</p>
+
+
+                        <figure>
+                            <img src="/public/img/test.png" alt="A cluster holding 3 flags" />
+                            <figcaption>A cluster holding 3 possible flags</figcaption>
+                        </figure>
+
+                        <p>
+                            When the game loads a new layer, it picks a random lane and sticks with it. It then goes through each cluster in that lane and, at each step, randomly selects one flag from the flags available in that cluster.
+                        </p>
+
+                        <p>
+                            Try creating a lane with clusters and some flags for each cluster, and use the <code>TRY IT</code> button to visualize the possible outcomes : 
+                        </p>
+
+                        <figure>
+                            <img src="/public/img/tryit.gif" class="big" alt="Layer Simulation" />
+                            <figcaption>Simulate how your layer can be generated</figcaption>
+                        </figure>
+
+
+                        <h1>BUILDING YOUR LAYER</h1>
+
+                        <h2>The Core</h2>
+                        <p>
+                            There are three main steps to building a layer using this tool.
+                            First, <b>add a new lane</b> using <code>Add Lane</code>, then <b>add clusters</b> to that lane using <code>Add Cluster</code>.
+                            Finally, <b>add flags</b> to each cluster within the lane. 
+                        </p>
+
+                        <br>
+                        <ul>
+                            <li>Move main bases, clusters and flags by dragging</li>
+                            <li>Right-click to delete flags or entire clusters</li>
+                            <li>Drag clusters from different lanes on top of one another to copy them</li>
+                        </ul>
+
+                        <figure>
+                            <img src="/public/img/snapping.gif" alt="Cluster Snapping" />
+                            <figcaption>You can drag a cluster on another to make them share flags</figcaption>
+                        </figure>
+
+
+                        <h2>Advanced Configuration</h2>
+
+                        <p style="padding-bottom: 0.3em">
+                            Once the layer is drawn, you can focus on the details :
+                        </p>
+                        <ul>
+                            <li>Right-click on the map to add icons used for main bases (helipads, ammo crates, spawnpoints, repair stations)</li>
+                            <li>Left-click on flags to set the capture zone name, shape, and optionally link the flag to another cluster</li>
+                            <li>Left-click on main bases to modify the protection and no-deployment radii</li>
+                        </ul>
+
+                        <figure>
+                            <img src="/public/img/contextmenu.png" alt="Context menu" />
+                            <figcaption>Use right click to add spawns, ammocrates and more</figcaption>
+                        </figure>
+
+
+                        <h2>Saving & Sharing it</h2>
+
+                        <p style="padding-bottom: 0.3em">
+                            Once the layer has been built, and to save your work you can :
+                        </p>
+                        <ul>
+                            <li><b>Save</b> it localy by downloading it in <code>.json</code></li>
+                            <li><b>Copy</b> a sharable link for later
+                                <small>(Complex layers may require a URL shortening service.)</small>
+                            </li>
+                        </ul>
+
+
+                        <h1>COMMON MISTAKES</h1>
+
+                        <h2>Placing clusters without flags</h2>
+                        <p>
+                            <strong>A cluster by itself is not a flag</strong>; even if designing a layer with one flag per cluster, a flag is still required.
+                            The cluster, like the lane, is a set of probabilities, not something that players can interact with directly.
+                        </p>
+
+                        <h2>Too few or too many clusters</h2>
+
+                        <p style="padding-bottom: 0.5em">The standards are as follows:</p>
+                        <ul style="padding-bottom: 1em">
+                            <li><strong>7 Flags</strong> for large RAAS</li>
+                            <li><strong>5 Flags</strong> for medium/small RAAS</li>
+                            <li><strong>5 Flags</strong> for Invasion</li>
+                        </ul>
+
+                        <p>
+                            Deviations from these standards are allowed, but the impacts of adding or removing clusters needs to be considered.
+                            For Invasion, adding more clusters to a lane would make games longer on average. 
+                        </p>
+
+                        <p>
+                            All lanes must be <b>the same length</b>. <small>(the same number of clusters)</small>
+                        </p>
+
+                        <h2>Information Disadvantages</h2>
+                        <p>
+                            Avoid creating asymetrical information : 
+                            For example if a flag is only part of one single lane/cluster, then the team seing the flag will know the rest of the layer.
+                            Make sure both teams discover the complete layer <b>at the same time</b>.
+                        </p> 
+
+                        <figure>
+                            <img src="/public/img/informationadvantage.png" class="big" alt="Information Advantage" />
+                            <figcaption>Team 2 already know what lane the layer is using but not Team 1 !</figcaption>
+                        </figure>
+
+                        <h2>Too Predictive Layer</h2>
+                        <p>
+                            Avoid creating layers that are determined during staging and known by everyone as soon as the first flag appears on the map.
+                            A layer where the lane is known by everyone from the start will result on <b>backcap rushing</b>, and feel like just any another AAS layer with fog of war on top of it.
+                        </p>
+
+                        <figure>
+                            <img src="/public/img/AAS.png" class="small" alt="Information Advantage" />
+                            <figcaption>⚠️ This is AAS with fog of war</figcaption>
+                        </figure>
+
+                        <p>
+                            One effective way to conceal the full lane early in the game is to ensure that the first two or three clusters/flags are <b>shared by multiple lanes</b>.
+                            This delays the moment when a flag that belongs to only one lane appears on the map.
+                        </p>
+                        <p>
+                            In the example below, each captured flag reduces the number of possible remaining lanes by half.
+                            The full lane, and most importantly the middle flags, is only revealed once the second flag has been fully captured.
+                        </p>
+
+                        <figure>
+                            <img src="/public/img/hidinglanes.png" class="small" alt="Information Advantage" />
+                            <figcaption>✅ Mix lanes to prevent backcap rushing and create a stronger sense of randomness</figcaption>
+                        </figure>
+
+
+                        <h2>Too Many Lanes or Flags Per Cluster</h2>
+                        <p>
+                            Generally speaking, the more lanes that are used, the more information the player will be able to determine about the lane early in the round, assuming fog of war is enabled.
+                            Whereas fewer lanes with larger clusters will be more random. Design the layer to match the desired outcome.
+                        </p>
+
+                        <h2>Horseshoe-Shaped Layouts</h2>
+                        <p>
+                            A good rule to follow is that the middle flag(s) should be placed along a line between the main bases representing the shortest travel time between them.
+                            If the main bases are closer to each other and the first flags than they are to the midpoint, this will incentivize backcap rushing and maincamping.
+                        </p>
+
+                        <figure>
+                            <img src="/public/img/horseshoe.png" alt="A Horseshoe-shaped layer" />
+                            <figcaption>
+                                This layer will incentivize backcap rushing and maincamping.<br>
+                                Why go to the middle flag when you can get to their second flag faster ?
+                            </figcaption>
+                        </figure>
+
+                        <h2>Defender Reachability & Rollout Balance</h2>
+                        <p>
+                            In <b>Invasion</b>, avoid creating layers where the defenders cannot reasonably establish on the first flag within the staging time limit.
+                            If necessary, drive the route in-game to check.
+                        </p>
+                        <p>
+                            In <b>AAS/RAAS</b>, watch out Travel time on rollout being skewed too far towards one main base. Major structural advantages/disadvantages should be avoided when designing layers.
+                            Assume that both teams will drive towards the midpoint between main bases, and ensure that the ratio of flags on either side is not too lopsided.
+                        </p>
+
+
+                        <h1>SUBMITTING A LAYER</h1>
+
+                        <p>There is <b>no official submission process</b> defined by OffWorld <b>yet</b>.</p>
+                        <p>It is expected to be available in about <b>three weeks</b>.</p>
+
+
+                        <label id="tutorialRead">
+                            <input id="tutorialReadCheckbox" type="checkbox">
+                            <span>Don't show this tutorial at start-up</span>
+                        </label>
+                </div>
             </div>
 
             <div class="settings-panel" data-panel="changelog">

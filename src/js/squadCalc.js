@@ -5,7 +5,7 @@ import { createDropdown, setDropdownValue } from "./dropdown.js";
 import { fadeOut } from "./fade.js";
 import { Simulation } from "./simulation.js";
 import SquadSettings from "./squadSettings.js";
-import { initSettingsDialog } from "./settingsDialog.js";
+import { initSettingsDialog, showSettingsTab } from "./settingsDialog.js";
 import { checkApiHealth } from "./squadCalcAPI.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
@@ -126,7 +126,6 @@ export default class SquadCalc {
         const mainInformation = document.querySelector("#mainInformation");
         const helpDialog = document.querySelector("#helpDialog");
         const tryItDialog = document.querySelector("#tryItDialog");
-        const tutorialDialog = document.querySelector("#tutorialDialog");
 
         this.ui = localStorage.getItem("data-ui");
 
@@ -142,7 +141,6 @@ export default class SquadCalc {
         this.closeDialogOnClickOutside(mainInformation);
         this.closeDialogOnClickOutside(helpDialog);
         this.closeDialogOnClickOutside(tryItDialog);
-        this.closeDialogOnClickOutside(tutorialDialog);
         
         const overlay = document.getElementById("dropOverlay");
         let dragCounter = 0;
@@ -210,9 +208,12 @@ export default class SquadCalc {
             });
         });
 
-        document.getElementById("tutorialRead").addEventListener("click", () => {
-            localStorage.setItem("tutorialRead", "true");
-            document.getElementById("tutorialDialog").close();
+        // "Don't show this tutorial at start-up" checkbox, mirrors localStorage
+        const tutorialReadCheckbox = document.getElementById("tutorialReadCheckbox");
+        tutorialReadCheckbox.checked = localStorage.getItem("tutorialRead") === "true";
+        tutorialReadCheckbox.addEventListener("change", () => {
+            if (tutorialReadCheckbox.checked) localStorage.setItem("tutorialRead", "true");
+            else localStorage.removeItem("tutorialRead");
         });
         
         this.changeFontSize();
@@ -304,8 +305,11 @@ export default class SquadCalc {
         setTimeout(function() {
             fadeOut(document.getElementById("loaderLogo"), 600).then(() => {
                 fadeOut(document.getElementById("loader"), 200);
-                const tutorialDialog = document.querySelector("#tutorialDialog");
-                if (!localStorage.getItem("tutorialRead")) tutorialDialog.showModal();
+                // First visits: open the settings on the tutorial tab
+                if (!localStorage.getItem("tutorialRead")) {
+                    showSettingsTab("tutorial");
+                    document.getElementById("helpDialog").showModal();
+                }
             });
 
         }, 1300);

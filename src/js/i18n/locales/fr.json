@@ -13,8 +13,7 @@
             "copyLink": "COPIER LE LIEN",
             "download": "TÉLÉCHARGER",
             "import": "IMPORTER",
-            "tryIt": "ESSAYER",
-            "tutorial": "TURORIEL"
+            "tryIt": "ESSAYER"
         },
         "lane": "Couloir",
         "cluster": "Groupe",
@@ -59,6 +58,7 @@
         "brightness": "Luminosité",
         "contrast": "Contraste",
         "general": "Général",
+        "tutorial": "Tutoriel",
         "changelog": "Nouveautés",
         "about": "À propos",
         "language": "Langue",
