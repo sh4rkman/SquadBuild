@@ -23,6 +23,7 @@
         }
         span:nth-child(2) {
             padding: 0 15px 10px;
+            border-radius: 6px;
             background: linear-gradient(to right, variables.$mainColor 50%, variables.$mainBGColor 50%);
             background-size: 200% 100%;
             background-position: right bottom;
