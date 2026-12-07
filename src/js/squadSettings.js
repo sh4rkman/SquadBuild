@@ -58,7 +58,7 @@ export default class SquadSettings {
                 selector: "#cursorChoiceSettings",
                 requiresMouse: true,
                 onChange: (val) => {
-                    $("#map").css("cursor", val ? "default" : "crosshair");
+                    document.getElementById("map").style.cursor = val ? "default" : "crosshair";
                 }
             },
 
@@ -167,16 +167,9 @@ export default class SquadSettings {
                 selector: "#enableFactionsSettings",
                 controls: ["#hideLowRespawnSettings", "#disableSoundsSettings", "#defaultFactionsSettings"],
                 onChange: (val) => {
-                    if (!val) {
-                        $("#factionsTab").hide();
-                        $("#hideLowRespawnSettings").prop("disabled", true);
-                        $("#disableSoundsSettings").prop("disabled", true);
-                        $("#defaultFactionsSettings").prop("disabled", true);
-                    } else {
-                        $("#hideLowRespawnSettings").prop("disabled", false);
-                        $("#disableSoundsSettings").prop("disabled", false);
-                        $("#defaultFactionsSettings").prop("disabled", false);
-                    }
+                    const factionsTab = document.getElementById("factionsTab");
+                    if (!val && factionsTab) factionsTab.style.display = "none";
+                    document.querySelectorAll("#hideLowRespawnSettings, #disableSoundsSettings, #defaultFactionsSettings").forEach((input) => { input.disabled = !val; });
                 }
             },
             defaultFactions: {
@@ -194,27 +187,27 @@ export default class SquadSettings {
                 default: true,
                 selector: "#hideLowRespawnSettings",
                 onChange: () => {
-                    if ($(".btn-pin.active").length === 0) return;
+                    const activePin = document.querySelector(".btn-pin.active");
+                    if (!activePin) return;
 
                     // Clear all pinned vehicles & remove timers
-                    $("#pinnedVehiclesTab .pinnedVehicles").each(function() {
-                        const $vehicleDiv = $(this);
-                        const timerId = $vehicleDiv.data("timerId");
-                        if (timerId) clearInterval(timerId);
-                        $vehicleDiv.removeClass("active");
-                        $vehicleDiv.removeData("timerId");
+                    document.querySelectorAll("#pinnedVehiclesTab .pinnedVehicles").forEach((vehicleDiv) => {
+                        const timerId = vehicleDiv.dataset.timerId;
+                        if (timerId) clearInterval(Number(timerId));
+                        vehicleDiv.classList.remove("active");
+                        delete vehicleDiv.dataset.timerId;
                     });
-                    $("#pinnedVehiclesTab").empty();
+                    document.getElementById("pinnedVehiclesTab")?.replaceChildren();
 
                     let factionData, country, faction;
-                    if ($(".btn-pin.active")[0]?.id === "team1PinButton") {
+                    if (activePin.id === "team1PinButton") {
                         factionData = this.app.minimap.layer.layerData.units.team1Units;
-                        country = $(".dropbtn8").val();
-                        faction = $(".dropbtn9").val();
+                        country = document.querySelector(".dropbtn8")?.value;
+                        faction = document.querySelector(".dropbtn9")?.value;
                     } else {
                         factionData = this.app.minimap.layer.layerData.units.team2Units;
-                        country = $(".dropbtn10").val();
-                        faction = $(".dropbtn11").val();
+                        country = document.querySelector(".dropbtn10")?.value;
+                        faction = document.querySelector(".dropbtn11")?.value;
                     }
                     this.app.minimap.layer.factions.pinUnit(factionData, country, faction);
                 }
@@ -442,8 +435,10 @@ export default class SquadSettings {
             // Handle mouse-dependent settings
             if (def.requiresMouse && !this.app.hasMouse) {
                 this[name] = false;
-                if (def.selector) {
-                    $(def.selector).prop("disabled", true).prop("checked", false);
+                const checkbox = def.selector && document.querySelector(def.selector);
+                if (checkbox) {
+                    checkbox.disabled = true;
+                    checkbox.checked = false;
                 }
                 return;
             }
@@ -457,9 +452,8 @@ export default class SquadSettings {
             }
 
             // Update checkbox state
-            if (def.selector) {
-                $(def.selector).prop("checked", this[name]);
-            }
+            const checkbox = def.selector && document.querySelector(def.selector);
+            if (checkbox) checkbox.checked = this[name];
 
             // Call onLoad if defined
             if (def.onLoad) {
@@ -521,11 +515,11 @@ export default class SquadSettings {
      */
     bindCheckboxes() {
         Object.entries(this.definitions).forEach(([name, def]) => {
-            if (!def.selector) return;
+            const checkbox = def.selector && document.querySelector(def.selector);
+            if (!checkbox) return;
 
-            $(def.selector).on("change", () => {
-                const val = $(def.selector).is(":checked");
-                this.set(name, val);
+            checkbox.addEventListener("change", () => {
+                this.set(name, checkbox.checked);
             });
         });
     }
@@ -552,10 +546,13 @@ export default class SquadSettings {
      * Bind click events to setting labels for toggle behavior
      */
     bindLabelClicks() {
-        $(".toggleCheckbox").on("click", function() {
-            const checkbox = $(this).closest("tr").find("input[type='checkbox']");
-            if (checkbox.prop("disabled")) return;
-            checkbox.prop("checked", !checkbox.prop("checked")).trigger("change");
+        document.querySelectorAll(".toggleCheckbox").forEach((label) => {
+            label.addEventListener("click", () => {
+                const checkbox = label.closest("tr")?.querySelector("input[type='checkbox']");
+                if (!checkbox || checkbox.disabled) return;
+                checkbox.checked = !checkbox.checked;
+                checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+            });
         });
     }
 
@@ -568,22 +565,20 @@ export default class SquadSettings {
         const currentUrl = new URL(window.location);
         const mapMode = currentUrl.searchParams.get("type");
 
-        if ($(".btn-" + mapMode).length) {
-            $(".btn-" + mapMode).addClass("active");
+        // Only plain names (eg: topomap) can match a button, anything else falls back to basemap
+        const modeButtons = /^[\w-]+$/.test(mapMode ?? "") ? document.querySelectorAll(`.btn-${mapMode}`) : [];
+        if (modeButtons.length) {
+            modeButtons.forEach((btn) => btn.classList.add("active"));
         } else {
             // Default to basemap button
-            $(".btn-basemap").addClass("active");
+            document.querySelectorAll(".btn-basemap").forEach((btn) => btn.classList.add("active"));
         }
 
         // Apply map filter
         this.applyMapFilter();
 
         // Apply cursor setting
-        if (this.cursor) {
-            $("#map").css("cursor", "default");
-        } else {
-            $("#map").css("cursor", "crosshair");
-        }
+        document.getElementById("map").style.cursor = this.cursor ? "default" : "crosshair";
 
     }
 
@@ -593,7 +588,7 @@ export default class SquadSettings {
     applyMapFilter() {
         const brightness = this.brightness * 100;
         const contrast = this.contrast * 100;
-        $("#map").css("filter", `brightness(${brightness}%) contrast(${contrast}%)`);
+        document.getElementById("map").style.filter = `brightness(${brightness}%) contrast(${contrast}%)`;
     }
 
     /**

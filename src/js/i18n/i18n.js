@@ -7,18 +7,18 @@ import { createDropdown, refreshDropdown, setDropdownPlaceholder, setDropdownVal
  * Update every label with the correct localization text
  */
 export function loadLanguage(LANGUAGES) {
-    const LANG_SELECTOR = $("select.dropbtn4");
+    const LANG_SELECTOR = document.querySelector("select.dropbtn4");
 
     LANGUAGES.forEach(function(lng) { 
-        LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`); 
+        LANG_SELECTOR.insertAdjacentHTML("beforeend", `<option value=${lng[0]}>${lng[1]}</option>`); 
     });
 
     createDropdown(LANG_SELECTOR);
 
-    $(document).on("change", "select.dropbtn4", function() {
+    LANG_SELECTOR.addEventListener("change", function() {
         i18next.changeLanguage(this.value, updateContent);
         localStorage.setItem("settings-language", this.value);
-        $("html").attr("lang", this.value);
+        document.documentElement.setAttribute("lang", this.value);
     });
 
 
@@ -67,7 +67,7 @@ function getLanguage(LANGUAGES){
         localStorage.setItem("settings-language", language);
     }
 
-    setDropdownValue($("select.dropbtn4"), language);
+    setDropdownValue(document.querySelector("select.dropbtn4"), language);
     updateContent();
 }
 
@@ -96,8 +96,8 @@ function updateContent() {
     });
   
     // Dropdowns keep their own copy of the option labels, reload them from the translated <option>
-    refreshDropdown($("select.dropbtn"));
-    refreshDropdown($("select.dropbtn2"));
-    setDropdownPlaceholder($("select.dropbtn2"), i18next.t("menu.gamemodePlaceholder", { ns: "common" }));
+    refreshDropdown(document.querySelector("select.dropbtn"));
+    refreshDropdown(document.querySelector("select.dropbtn2"));
+    setDropdownPlaceholder(document.querySelector("select.dropbtn2"), i18next.t("menu.gamemodePlaceholder", { ns: "common" }));
 
 }

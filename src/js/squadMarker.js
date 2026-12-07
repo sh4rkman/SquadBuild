@@ -54,8 +54,8 @@ export class squadStratMarker extends squadMarker {
         this.on("drag", this._handleDrag, this);
         this.on("dragStart", this._handleDragStart, this);
         this.on("dragEnd", this._handleDragEnd, this);
-        this.on("mouseover", this._handleMouseOver, this);
-        this.on("mouseout", this._handleMouseOut, this);
+        this.on("pointerover", this._handleMouseOver, this);
+        this.on("pointerout", this._handleMouseOut, this);
         this.on("click", this._handleClick, this);
         this.on("dblclick", this._handleDblclick, this);
         this.on("contextmenu", this._handleContextMenu, this);
@@ -131,7 +131,7 @@ export class squadStratMarker extends squadMarker {
         }
 
         this.map.mouseLocationPopup.close();
-        this.map.off("mousemove", this.map._handleMouseMove);
+        this.map.off("pointermove", this.map._handleMouseMove);
     }
 
 

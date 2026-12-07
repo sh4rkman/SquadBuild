@@ -1,6 +1,7 @@
 import {ImageOverlay, Icon, Map, SimpleCRS, SVG, LatLng, LayerGroup, Popup, LatLngBounds } from "leaflet";
 import { App } from "../app.js";
 import { isMobile } from "./device.js";
+import { fadeTo } from "./fade.js";
 import squadContextMenu from "./squadContextMenu.js";
 import { squadStratMarker } from "./squadMarker.js";
 import "./libs/leaflet-smoothWheelZoom.js";
@@ -105,10 +106,10 @@ export class squadMinimap extends Map {
         // Some maps only ship a basemap - disable the other layer buttons
         // and fall back to basemap visually (URL type param is left untouched)
         const singleLayer = this.activeMap.singleLayer === true;
-        $(".btn-topomap, .btn-terrainmap").prop("disabled", singleLayer);
+        document.querySelectorAll(".btn-topomap, .btn-terrainmap").forEach((btn) => { btn.disabled = singleLayer; });
         if (singleLayer) {
-            $("#mapLayerMenu .layers").removeClass("active");
-            $(".btn-basemap").addClass("active");
+            document.querySelectorAll("#mapLayerMenu .layers").forEach((btn) => btn.classList.remove("active"));
+            document.querySelectorAll(".btn-basemap").forEach((btn) => btn.classList.add("active"));
         }
 
         // load map
@@ -127,7 +128,7 @@ export class squadMinimap extends Map {
      */
     changeLayer() {
         const OLDLAYER = this.activeLayer;
-        const LAYERMODE = $("#mapLayerMenu .active").attr("value");
+        const LAYERMODE = document.querySelector("#mapLayerMenu .active")?.getAttribute("value");
 
         // Show spinner
         this.spin(true, this.spinOptions);
@@ -139,11 +140,11 @@ export class squadMinimap extends Map {
         imagePath = `${process.env.API_URL}${imagePath}.webp`;
         this.activeLayer = new ImageOverlay(imagePath, this.imageBounds);
         this.activeLayer.addTo(this.layerGroup);
-        $(this.activeLayer.getElement()).css("opacity", 0);
+        this.activeLayer.getElement().style.opacity = 0;
         
         this.activeLayer.once("load", () => {
             // Animate the opacity of the new layer
-            $(this.activeLayer.getElement()).fadeTo(700, 1, () => {
+            fadeTo(this.activeLayer.getElement(), 700, 1).then(() => {
                 if (OLDLAYER) OLDLAYER.remove();
                 this.spin(false);
             });

@@ -2,6 +2,7 @@ import { MAPS, initMapsProperties } from "../data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
 import { loadLanguage } from "./i18n/i18n.js";
 import { createDropdown, setDropdownValue } from "./dropdown.js";
+import { fadeOut } from "./fade.js";
 import { Simulation } from "./simulation.js";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
@@ -28,8 +29,8 @@ export default class SquadCalc {
         this.userSettings = new SquadSettings(this);
         this.activeWeapon = "";
         this.hasMouse = matchMedia("(pointer:fine)").matches;
-        this.MAP_SELECTOR = $("select.dropbtn");
-        this.GAMEMODE_SELECTOR = $("select.dropbtn2");
+        this.MAP_SELECTOR = document.querySelector("select.dropbtn");
+        this.GAMEMODE_SELECTOR = document.querySelector("select.dropbtn2");
         this.session = false;
         this.version = packageInfo.version;
         const menusContainer = document.getElementById("menusContainer");
@@ -40,7 +41,7 @@ export default class SquadCalc {
 
         initMapsProperties();
         this.userSettings.init();
-        $("#appVersion").text(`SquadBuild v${this.version}`);
+        document.getElementById("appVersion").textContent = `SquadBuild v${this.version}`;
         this.loadMapSelector();
         this.loadGamemodeSelector();
         this.loadMinimap();
@@ -62,15 +63,19 @@ export default class SquadCalc {
         const groups = {};
         MAPS.forEach((map, i) => {
             const category = map.category || "Vanilla";
-            if (!groups[category]) groups[category] = $(`<optgroup label="${category}"></optgroup>`).appendTo(this.MAP_SELECTOR);
-            groups[category].append(`<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
+            if (!groups[category]) {
+                groups[category] = document.createElement("optgroup");
+                groups[category].label = category;
+                this.MAP_SELECTOR.append(groups[category]);
+            }
+            groups[category].insertAdjacentHTML("beforeend", `<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
         });
 
         // Initiate Maps&Layers Dropdown (after the options exist, Tom Select reads them once)
         createDropdown(this.MAP_SELECTOR, { search: true });
 
         // Add event listener
-        this.MAP_SELECTOR.on("change", (event) => {
+        this.MAP_SELECTOR.addEventListener("change", (event) => {
             this.minimap.activeMap = MAPS.find((_, index) => index == event.target.value);
             this.minimap.clear();
             this.minimap.draw();
@@ -88,7 +93,7 @@ export default class SquadCalc {
     loadGamemodeSelector() {
 
         ["AAS", "RAAS", "Invasion"].forEach((gamemode) => {
-            this.GAMEMODE_SELECTOR.append(`<option data-i18n="common:gamemodes.${gamemode}" value="${gamemode}"></option>`);
+            this.GAMEMODE_SELECTOR.insertAdjacentHTML("beforeend", `<option data-i18n="common:gamemodes.${gamemode}" value="${gamemode}"></option>`);
         });
 
         // Placeholder text gets replaced once i18next is ready (see i18n.js updateContent)
@@ -106,7 +111,7 @@ export default class SquadCalc {
 
     loadMinimap(){
         let mapIndex = 0; // New Basrah
-        this.MAP_SELECTOR[0].tomselect.setValue(String(mapIndex), true);
+        this.MAP_SELECTOR.tomselect.setValue(String(mapIndex), true);
         this.minimap = new squadMinimap("map", this.MAPSIZE, MAPS[mapIndex]);
         this.minimap.draw();
     }
@@ -190,19 +195,21 @@ export default class SquadCalc {
             reader.readAsText(file);
         });
 
-        $("#mapLayerMenu").find("button.layers").on("click", (event) => {
-            if ($(event.currentTarget).hasClass("active")) { return; }
-            const VAL = $(event.currentTarget).attr("value");
-            $("#mapLayerMenu").find(".layers").removeClass("active");
-            $(".btn-"+VAL).addClass("active");
-            localStorage.setItem("settings-map-mode", VAL);
-            this.userSettings.layerMode = VAL;
-            this.minimap.changeLayer();
+        document.querySelectorAll("#mapLayerMenu button.layers").forEach((button) => {
+            button.addEventListener("click", (event) => {
+                if (event.currentTarget.classList.contains("active")) { return; }
+                const VAL = event.currentTarget.getAttribute("value");
+                document.querySelectorAll("#mapLayerMenu .layers").forEach((layer) => layer.classList.remove("active"));
+                document.querySelectorAll(`.btn-${VAL}`).forEach((btn) => btn.classList.add("active"));
+                localStorage.setItem("settings-map-mode", VAL);
+                this.userSettings.layerMode = VAL;
+                this.minimap.changeLayer();
+            });
         });
 
-        $("#tutorialRead").on("click", () => {
+        document.getElementById("tutorialRead").addEventListener("click", () => {
             localStorage.setItem("tutorialRead", "true");
-            $("#tutorialDialog")[0].close();
+            document.getElementById("tutorialDialog").close();
         });
         
         this.changeFontSize();
@@ -243,20 +250,6 @@ export default class SquadCalc {
             closeToast();
         });
 
-
-        flagInformation.addEventListener("close", function(){
-            // Remove listeners when closing weapon information to avoid stacking
-            $("input[type=radio][name=angleChoice]").off();
-            $(".heightPadding input").off();
-        });
-        
-        $("#canvasControls button").on("click", (event) => {
-            if ($(event.currentTarget).hasClass("active")){ return;}
-            $("#canvasControls > .active").first().removeClass("active");
-            $(event.currentTarget).addClass("active");
-            $(".sim.active").removeClass("active");
-            $("#"+$(event.currentTarget).val()).addClass("active");
-        });
 
         this.show();
     }
@@ -306,8 +299,8 @@ export default class SquadCalc {
     show(){
         document.body.style.visibility = "visible";
         setTimeout(function() {
-            $("#loaderLogo").fadeOut("slow", function() {
-                $("#loader").fadeOut("fast");
+            fadeOut(document.getElementById("loaderLogo"), 600).then(() => {
+                fadeOut(document.getElementById("loader"), 200);
                 const tutorialDialog = document.querySelector("#tutorialDialog");
                 if (!localStorage.getItem("tutorialRead")) tutorialDialog.showModal();
             });
@@ -338,8 +331,8 @@ export default class SquadCalc {
     }
 
     loadMapUIMode(){
-        $("main").removeClass("hidden");
-        $("#mapLayerMenu").show();
+        document.querySelectorAll("main").forEach((main) => main.classList.remove("hidden"));
+        document.getElementById("mapLayerMenu").style.display = "";
         this.ui = 1;
         localStorage.setItem("data-ui", 1);
         this.minimap.invalidateSize();
@@ -382,11 +375,11 @@ export default class SquadCalc {
         };
 
         const activeMap = {
-            "id": this.MAP_SELECTOR.val(),
+            "id": this.MAP_SELECTOR.value,
             "name": this.minimap.activeMap.name
         };
 
-        const gamemode = this.GAMEMODE_SELECTOR.val();
+        const gamemode = this.GAMEMODE_SELECTOR.value;
 
         const protectionZone1 = {
             "type": this.layer.main1.protectionZone.type

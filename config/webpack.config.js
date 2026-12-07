@@ -1,6 +1,5 @@
 import Dotenv from 'dotenv-webpack';
 import path from 'path';
-import webpack from 'webpack';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
@@ -87,9 +86,6 @@ export default async (env) => {
                         to: path.resolve(__dirname, '../dist'),
                     },
                 ],
-            }),
-            new webpack.ProvidePlugin({
-                $: "jquery", jQuery: "jquery", "window.jQuery": "jquery'", "window.$": "jquery"
             }),
             new RobotstxtPlugin({
                 policy: SEARCH_ENGINES ? [{ userAgent: "*", allow: "/" }] : [{ userAgent: "*", disallow: "/" }],

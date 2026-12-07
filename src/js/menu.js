@@ -48,20 +48,20 @@ export default class VerticalMenu {
 
         // On tryIt button clic, open the try it dialog
         tutorialBtn.addEventListener("click", () => {
-            $("#tutorialDialog")[0].showModal();
+            document.getElementById("tutorialDialog").showModal();
         });
 
         // On tryIt button clic, open the try it dialog
         tryItBtn.addEventListener("click", () => {
-            $("#tryItDialog")[0].showModal();
+            document.getElementById("tryItDialog").showModal();
             App.simulate();
         });
 
         // Simulation Shortcuts
-        $(document).on("keydown", function (e) {
+        document.addEventListener("keydown", function (e) {
 
             // Only if simulation is open
-            if (!$("#tryItDialog").is(":visible")) return;
+            if (!document.getElementById("tryItDialog").open) return;
 
             // Shortcuts
             if (e.key === "g" || e.key === "G") App.simulate(true);
@@ -86,7 +86,7 @@ export default class VerticalMenu {
         downloadBtn.addEventListener("click", () => { App.saveMapStateToFile(); });
         saveBtn.addEventListener("click", () => { App.saveMapStatetoURL(); });
         verifyBtn.addEventListener("click", () => { App.layer.LayerValidator.verify(); });
-        settingsBtn.addEventListener("click", () => { $("#helpDialog")[0].showModal(); });
+        settingsBtn.addEventListener("click", () => { document.getElementById("helpDialog").showModal(); });
 
         importBtn.addEventListener("click", () => {
             document.getElementById("fileInput").click(); // opens file dialog

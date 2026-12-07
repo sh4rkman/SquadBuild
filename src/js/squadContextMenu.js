@@ -22,7 +22,6 @@ export default class SquadContextMenu {
             arrow: false,
             offset: [57, -15],
             onHide: () => {
-                $(".ctxButton").off("click");
                 document.removeEventListener("contextmenu", this.boundHandleContextMenu);
             },
             onShow: (tip) => {
@@ -50,11 +49,12 @@ export default class SquadContextMenu {
                 this.setIcons(tip);
 
                 // Delay the event listeners to let the DOM update
+                // (onclick, not addEventListener: tippy can reuse the buttons, a new handler replaces the last one)
                 setTimeout(() => {
 
-                    $(".ctxButton").on("click", (event) => {
+                    tip.popper.querySelectorAll(".ctxButton").forEach((button) => button.onclick = (event) => {
 
-                        const target = event.originalEvent.target;
+                        const target = event.target;
 
                         // Add additional options for specific markers
                         if (target.dataset.icon === "middleContext") { 
