@@ -1,6 +1,6 @@
 import { App } from "../app.js";
 import i18next from "i18next";
-import { Map, Marker, DivIcon, ImageOverlay, LayerGroup, Polygon, CRS, Polyline, SVG } from "leaflet";
+import { Map, Marker, DivIcon, ImageOverlay, LayerGroup, Polygon, SimpleCRS, Polyline, SVG } from "leaflet";
 
 export class Simulation {
 
@@ -12,7 +12,7 @@ export class Simulation {
         this.laneShown = false;
         this.tryItMapInitialized = false;
         this.tryItMap = new Map("tryItMap", {
-            crs: CRS.Simple,
+            crs: SimpleCRS,
             renderer: new SVG({ padding: 3}),
             attributionControl: false,
             dragging: true,

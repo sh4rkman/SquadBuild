@@ -1,4 +1,4 @@
-/* Leaflet Spin Plugin - v2.0 Compatible */
+/* Leaflet Spin Plugin - Leaflet 2 compatible */
 
 import { LeafletMap } from "leaflet";
 import { Spinner } from "spin.js";
@@ -49,15 +49,7 @@ var SpinMapInitHook = function () {
     }, this);
 };
 
-// Apply to Map prototype (replaces L.Map.include)
-Object.assign(LeafletMap.prototype, SpinMapMixin);
-
-// Add init hook (replaces L.Map.addInitHook)
-const originalInitialize = LeafletMap.prototype.initialize;
-LeafletMap.prototype.initialize = function(id, options) {
-    const result = originalInitialize.call(this, id, options);
-    SpinMapInitHook.call(this);
-    return result;
-};
+LeafletMap.include(SpinMapMixin);
+LeafletMap.addInitHook(SpinMapInitHook);
 
 export default SpinMapMixin;

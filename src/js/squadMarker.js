@@ -4,23 +4,23 @@ import { Icon, Marker } from "leaflet";
 /*
  * Global Squad Marker Class 
 */
-export const squadMarker = Marker.extend({
+export class squadMarker extends Marker {
 
-    options: {
+    static defaultOptions = {
         draggable: true,
         riseOnHover: true,
         keyboard: false,
         animate: true,
-    },
+    };
 
     // Constructor
-    initialize: function (latlng, options, map) {
-        Marker.prototype.initialize.call(this, latlng, options);
+    constructor(latlng, options, map) {
+        super(latlng, options);
         this.map = map;
 
         this.on("dragstart", this._handleDragStart, this);
         this.on("dragend", this._handleDragEnd, this);
-    },
+    }
 
 
     /**
@@ -28,21 +28,21 @@ export const squadMarker = Marker.extend({
      * @param {event} [event] - event
      * @returns {event} - same event with corrected Latlng 
      */
-    keepOnMap: function(event){
+    keepOnMap(event) {
         if (event.latlng.lng > this.map.pixelSize) {event.latlng.lng = this.map.pixelSize;}
         if (event.latlng.lat < -this.map.pixelSize) {event.latlng.lat = -this.map.pixelSize;}
         if (event.latlng.lng < 0) {event.latlng.lng = 0;}
         if (event.latlng.lat > 0) {event.latlng.lat = 0;}
         return event;
-    },
+    }
 
-});
+}
 
-export const squadStratMarker = squadMarker.extend({
+export class squadStratMarker extends squadMarker {
 
-    initialize: function (latlng, options, map) {
+    constructor(latlng, options, map) {
 
-        squadMarker.prototype.initialize.call(this, latlng, options, map);
+        super(latlng, options, map);
 
         this.team = options.team;
         this.category = options.category;
@@ -60,10 +60,10 @@ export const squadStratMarker = squadMarker.extend({
         this.on("dblclick", this._handleDblclick, this);
         this.on("contextmenu", this._handleContextMenu, this);
         this.on("pointerdown", this._handlePointerDown, this);
-    },
+    }
 
 
-    updateIconSize: function () {
+    updateIconSize() {
         const markerSizeSetting = App.userSettings.markerSize;
         let iconSizeValue = 20 + (markerSizeSetting - 1) * 5;
         if (this.icontype === "deployable_hab")  iconSizeValue *= 1.2;
@@ -75,55 +75,55 @@ export const squadStratMarker = squadMarker.extend({
             className: this.options2.iconClassName || "",
         });
         this.setIcon(newIcon);
-    },
+    }
 
     // Catch this events so user can't place a target by mistake while trying move the strat marker
-    _handleClick: function(){},
-    _handleDblclick: function(){},
+    _handleClick() {}
+    _handleDblclick() {}
 
     
     // Detect if Alt key was held on drag start
     // Passed to _handleDragStart to create a copy of the marker
-    _handlePointerDown: function(e) {
+    _handlePointerDown(e) {
         this.altHeldOnDragStart = e.originalEvent.altKey;
-    },
+    }
 
 
-    hide: function(){
+    hide() {
         if (this.icontype === "deployable_hab") return;
         this.setOpacity(0);
-    },
+    }
 
-    show: function(){
+    show() {
         this.setOpacity(1);
-    },
+    }
 
     /**
      * Remove the contextmenu marker and every object tied
      * @param {this}
      */
-    delete: function(){     
+    delete() {     
         this.map.squadMarkers = this.map.squadMarkers.filter(marker => marker !== this); 
         this.off();
         this.removeFrom(this.map.markersGroup).removeFrom(this.map.activeMarkers);
         this.remove();
-    },
+    }
 
 
-    _handleContextMenu: function() {
+    _handleContextMenu() {
         // Avoid other target keeping fading
         clearTimeout(this.mouseOverTimeout);    
         this.delete();
-    },
+    }
 
 
-    _handleDrag: function (event) {
+    _handleDrag(event) {
         event = this.keepOnMap(event);
         this.setLatLng(event.latlng);
-    },
+    }
 
 
-    _handleDragStart: function () {
+    _handleDragStart() {
 
         if (this.altHeldOnDragStart) {
             let newLatLng = {lat: this._latlng.lat, lng: this._latlng.lng};
@@ -132,20 +132,20 @@ export const squadStratMarker = squadMarker.extend({
 
         this.map.mouseLocationPopup.close();
         this.map.off("mousemove", this.map._handleMouseMove);
-    },
+    }
 
 
-    _handleDragEnd: function () {
-    },
+    _handleDragEnd() {
+    }
 
-    _handleMouseOver: function(){
+    _handleMouseOver() {
         if (this.options.circlesOnHover){
             if (this.constructionRange) this.constructionRange.addTo(this.map.markersGroup);
             if (this.exclusionRange) this.exclusionRange.addTo(this.map.markersGroup);
         }
-    },
+    }
 
-    _handleMouseOut: function(){
+    _handleMouseOut() {
         if (this.options.circlesOnHover){
             if (this.constructionRange) this.constructionRange.removeFrom(this.map.markersGroup);
             if (this.exclusionRange) this.exclusionRange.removeFrom(this.map.markersGroup);
@@ -155,4 +155,4 @@ export const squadStratMarker = squadMarker.extend({
         clearTimeout(this.mouseOverTimeout);
     }
 
-});
+}

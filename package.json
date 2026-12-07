@@ -34,7 +34,6 @@
     "mapinfo": "node src/js/data/maps.js mapinfo"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.15",
     "@types/node": "^22.10.3",
     "animate.css": "^4.1.1",
     "copy-webpack-plugin": "^14.0.0",
@@ -48,8 +47,7 @@
     "htmlhint": "^1.1.4",
     "i18next": "^24.2.0",
     "jquery": "^3.7.1",
-    "leaflet": "^2.0.0-alpha.1",
-    "leaflet-loader": "^0.0.3",
+    "leaflet": "^2.0.0-beta.6",
     "mini-css-extract-plugin": "^2.9.2",
     "path": "^0.12.7",
     "postcss": ">=8.4.49",

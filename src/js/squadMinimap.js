@@ -1,5 +1,6 @@
-import {ImageOverlay, Icon, Map, CRS, SVG, Util, LatLng, LayerGroup, Popup, LatLngBounds, Browser } from "leaflet";
+import {ImageOverlay, Icon, Map, SimpleCRS, SVG, LatLng, LayerGroup, Popup, LatLngBounds } from "leaflet";
 import { App } from "../app.js";
+import { isMobile } from "./device.js";
 import squadContextMenu from "./squadContextMenu.js";
 import { squadStratMarker } from "./squadMarker.js";
 import "./libs/leaflet-smoothWheelZoom.js";
@@ -14,7 +15,7 @@ import "./libs/leaflet-imageoverlay-rotated.js";
  * @extends {Map} - Leaflet Map
  * @class squadMinimap
  */
-export const squadMinimap = Map.extend({
+export class squadMinimap extends Map {
 
     /**
      * Initialize Map
@@ -23,14 +24,14 @@ export const squadMinimap = Map.extend({
      * @param {Object} [defaultMap] - squad map to initialize
      * @param {Array} [options]
      */
-    initialize: function (id, pixelSize, defaultMap, options) {
+    constructor(id, pixelSize, defaultMap, options) {
 
         let customOptions = {
             attributionControl: false,
             boxZoom: true,
             center: [-pixelSize/2, pixelSize/2],
             closePopupOnClick: false,
-            crs: CRS.Simple,
+            crs: SimpleCRS,
             doubleClickZoom: false,
             maxZoom: 8,
             minZoom: 1,
@@ -46,8 +47,8 @@ export const squadMinimap = Map.extend({
             zoomAnimation: App.userSettings.smoothMap,
         };
 
-        Util.setOptions(this, customOptions);
-        Map.prototype.initialize.call(this, id, options);
+        // Options passed by the caller still win over these defaults
+        super(id, { ...customOptions, ...options });
         this.activeMap = defaultMap;
         this.pixelSize = pixelSize;
         this.imageBounds = new LatLngBounds({lat: 0, lng:0}, {lat: -this.pixelSize, lng: this.pixelSize});
@@ -72,7 +73,7 @@ export const squadMinimap = Map.extend({
         });
 
         
-        if (!Browser.mobile) {
+        if (!isMobile) {
             // On desktop create markers with a double click
             this.on("click", function(e) { this._handleclick(e); });
             this.on("dblclick", function(e) { this._handleDoubleClick(e); });
@@ -88,13 +89,13 @@ export const squadMinimap = Map.extend({
         this.currentLine = null;
         this.points = [];
 
-    },
+    }
 
 
     /**
      * Initiate Heightmap then load layer
      */
-    draw: function(){
+    draw() {
 
         this.gameToMapScale = this.pixelSize / this.activeMap.size;
         this.gameToMapScaleY = this.pixelSize / this.activeMap.sizeY;
@@ -118,13 +119,13 @@ export const squadMinimap = Map.extend({
             App.layer.createMains();
             App.layer.createBorders();
         }
-    },
+    }
 
 
     /**
      * remove existing layer and replace it
      */
-    changeLayer: function() {
+    changeLayer() {
         const OLDLAYER = this.activeLayer;
         const LAYERMODE = $("#mapLayerMenu .active").attr("value");
 
@@ -154,24 +155,24 @@ export const squadMinimap = Map.extend({
             this.spin(false);
         });
 
-    },
+    }
 
 
     /**
      * Force the Browser to decode of the current map image
      * Hack for Chrome lag when first zooming inside a 4k image
      */
-    decode: function(){
+    decode() {
         const IMG = new Image();
         IMG.src = this.activeLayer._url;
         IMG.decode();
-    },
+    }
 
 
     /**
      * Reset map by clearing every Markers/Layers
      */
-    clear: function(){
+    clear() {
         // Clear Every existing Markers
         this.layerGroup.clearLayers();
         this.squadMarkers = [];
@@ -179,7 +180,7 @@ export const squadMinimap = Map.extend({
 
         // Reset map view
         this.setView([-this.pixelSize/2, this.pixelSize/2], 2);
-    },
+    }
 
 
     /**
@@ -197,7 +198,7 @@ export const squadMinimap = Map.extend({
         const closest = this._closestPointOnPolygon(latlng, App.layer.borders.polygon, ring);
         event.latlng = closest;
         return event;
-    },
+    }
 
 
 
@@ -215,7 +216,7 @@ export const squadMinimap = Map.extend({
             if (intersect) inside = !inside;
         }
         return inside;
-    },
+    }
 
 
     _closestPointOnPolygon(latlng, polygon, ring) {
@@ -235,7 +236,7 @@ export const squadMinimap = Map.extend({
         }
 
         return closest;
-    },
+    }
 
 
     _closestPointOnSegment(p, a, b) {
@@ -253,13 +254,13 @@ export const squadMinimap = Map.extend({
             ay + clamped * dy,
             ax + clamped * dx
         );
-    },
+    }
 
     _sqDist(a, b) {
         const dx = a.lng - b.lng;
         const dy = a.lat - b.lat;
         return dx * dx + dy * dy;
-    },
+    }
 
 
 
@@ -293,7 +294,7 @@ export const squadMinimap = Map.extend({
         this.squadMarkers.push(marker);
 
         return marker;
-    },
+    }
 
 
 
@@ -303,43 +304,43 @@ export const squadMinimap = Map.extend({
      * If in Session, create a visual ping and send it to the session
      * @param {event} event
      */
-    _handleclick: function() {},
+    _handleclick() {}
 
     
     /**
      * Right-Click
      * Place a new WeaponMarker / Open ContextMenu
      */
-    _handleContextMenu: function(event) {
+    _handleContextMenu(event) {
         if (!this.imageBounds.contains(event.latlng)) return 1;
         this.contextMenu.open(event);
-    },
+    }
 
 
     /**
      * Double-Click
      * Create a new target, or weapon is none exists
      */
-    _handleDoubleClick: function () {},
+    _handleDoubleClick() {}
 
 
     /**
      * Mouse-Out of minimap
      * Hide mouse keypad popup when leaving map
      */
-    _handleMouseOut: function() {},
+    _handleMouseOut() {}
 
 
     /**
      * Display and update hovered keypad under cursor
      */
-    _handleMouseMove: function () {},
+    _handleMouseMove() {}
 
 
     /**
      * map zoomend event handler
      */
-    _handleZoom: function() {
+    _handleZoom() {
 
         // Toggle capzones and main assets visibility according the zoom level
         if (this.getZoom() > this.detailedZoomThreshold){
@@ -348,6 +349,6 @@ export const squadMinimap = Map.extend({
             this.squadMarkers.forEach(marker => marker.hide());
         }
 
-    },
+    }
 
-});
+}

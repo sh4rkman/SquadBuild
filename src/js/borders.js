@@ -194,35 +194,35 @@ export class Borders {
 }
 
 
-export const Bound = Marker.extend({
+export class Bound extends Marker {
 
-    options: {
+    static defaultOptions = {
         draggable: true,
-    },
+    };
 
 
-    initialize: function (latlng, map, borders, options) {
-        Marker.prototype.initialize.call(this, latlng, options);
+    constructor(latlng, map, borders, options) {
+        super(latlng, options);
         this.map = map;
         this.borders = borders;
         this.on("drag", this._handleDrag, this);
         this.on("contextmenu", this._handleRightClick, this);
-    },
+    }
 
 
-    moveTo(latlng){
+    moveTo(latlng) {
         this.setLatLng(latlng);
         this.borders.redraw();
-    },
+    }
 
 
-    _handleDrag: function (event) {
+    _handleDrag(event) {
         event = this.map.keepOnMap(event, 0);
         this.setLatLng(event.latlng);
         this.borders.redraw();
-    },
+    }
 
-    _handleRightClick: function () {
+    _handleRightClick() {
         // A triangle is the smaller polygon we can draw
         if (this.borders.bounds.length < 4) return;
 
@@ -234,11 +234,11 @@ export const Bound = Marker.extend({
         this.removeFrom(this.map.layerGroup);
         // Redraw the polygon
         this.borders.redraw();
-    },
+    }
 
 
     remove() {
         this.removeFrom(this.map.layerGroup);
     }
     
-});
+}
