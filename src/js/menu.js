@@ -70,17 +70,11 @@ export default class VerticalMenu {
         });
 
 
-        toggleBtn.addEventListener("click", () => {
-            toolBar.classList.toggle("collapsed");
-            toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
-            toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
-        });
+        toggleBtn.addEventListener("click", () => { this.setCollapsed(!toolBar.classList.contains("collapsed")); });
 
         mapWrapper.addEventListener("click", (e) => {
             if (e.target.closest(".mapSelector") || e.target.closest(".gamemodeSelector")) return;
-            toolBar.classList.toggle("collapsed");
-            toggleBtn.textContent = toolBar.classList.contains("collapsed") ? "‹" : "›";
-            toggleBtn.title = toolBar.classList.contains("collapsed") ? "Open menu" : "Close menu";
+            this.setCollapsed(!toolBar.classList.contains("collapsed"));
         });
 
         downloadBtn.addEventListener("click", () => { App.saveMapStateToFile(); });
@@ -117,13 +111,20 @@ export default class VerticalMenu {
     }
     
     collapse() {
-        // Collapse button
-        const toolBar = document.getElementById("toolBar");
-        const toggleBtn = document.getElementById("toggleMenu");
+        this.setCollapsed(true);
+    }
 
-        toolBar.classList.add("collapsed");
-        toggleBtn.textContent = "‹";
-        toggleBtn.title = "Open menu";
+    /**
+     * Collapse or expand the sidebar
+     * @param {boolean} collapsed
+     */
+    setCollapsed(collapsed) {
+        const toggleBtn = document.getElementById("toggleMenu");
+        const label = collapsed ? "Open menu" : "Close menu";
+        document.getElementById("toolBar").classList.toggle("collapsed", collapsed);
+        toggleBtn.title = label;
+        toggleBtn.setAttribute("aria-label", label);
+        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
     }
     
     initializeMenu(container) {
