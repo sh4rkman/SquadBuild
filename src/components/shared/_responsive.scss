@@ -9,7 +9,7 @@
 @media (height >= 45em) {
     #toolBar {
         .mapSelector #mapSelector {
-            .select2-results__options {
+            .ts-dropdown-content {
                 line-height: 0.85em;
             }
         }
@@ -74,7 +74,7 @@
 
 @media screen and (width >= 62em) {
     header {
-        .select2-container {
+        .ts-wrapper {
             font-size: 1em;
             min-width: 205px;
         }

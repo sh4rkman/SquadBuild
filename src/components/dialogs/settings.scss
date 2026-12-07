@@ -11,7 +11,9 @@
         top: 8px;
         font-weight: bold;
     }
-    .dropbtn4 {
+    // Tom Select copies the <select> classes to its wrapper and dropdown:
+    // only the <select> and the opened dropdown get the .dropbtn4 look
+    .dropbtn4:not(.ts-wrapper) {
         color: #fff;
         line-height: 1.5em;
         text-transform: uppercase;
@@ -32,17 +34,13 @@
         &:focus {
             outline: none;
         }
-        .select2 {
-            background-color: transparent;
-        }
-        .select2-container {
-            @include variables.text-outline;
-            background-color: transparent;
-            border-bottom: 1px solid variables.$mainTxtColor;
-            line-height: 2.188em;
-            padding-bottom: 0.3em;
-            text-transform: uppercase;
-        }
+    }
+    .ts-wrapper.dropbtn4 {
+        width: max-content;
+    }
+    .ts-dropdown.dropbtn4 {
+        width: 100%;
+        min-width: 0;
     }
     h3 {
         font-size: 1.3em;

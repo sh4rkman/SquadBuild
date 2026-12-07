@@ -1,24 +1,21 @@
 import i18next from "i18next";
 import enCommon from "./locales/en.json";
 import frCommon from "./locales/fr.json";
+import { createDropdown, refreshDropdown, setDropdownPlaceholder, setDropdownValue } from "../dropdown.js";
 
 /**
  * Update every label with the correct localization text
  */
 export function loadLanguage(LANGUAGES) {
-    const LANG_SELECTOR = $(".dropbtn4");
-
-    LANG_SELECTOR.select2({
-        dropdownCssClass: "dropbtn4",
-        dropdownParent: $("#helpDialog"),
-        minimumResultsForSearch: -1,
-    });
+    const LANG_SELECTOR = $("select.dropbtn4");
 
     LANGUAGES.forEach(function(lng) { 
         LANG_SELECTOR.append(`<option value=${lng[0]}>${lng[1]}</option>`); 
     });
 
-    $(document).on("change", ".dropbtn4", function() {
+    createDropdown(LANG_SELECTOR);
+
+    $(document).on("change", "select.dropbtn4", function() {
         i18next.changeLanguage(this.value, updateContent);
         localStorage.setItem("settings-language", this.value);
         $("html").attr("lang", this.value);
@@ -70,7 +67,7 @@ function getLanguage(LANGUAGES){
         localStorage.setItem("settings-language", language);
     }
 
-    $(".dropbtn4").val(language).trigger("change");
+    setDropdownValue($("select.dropbtn4"), language);
     updateContent();
 }
 
@@ -98,16 +95,9 @@ function updateContent() {
         });
     });
   
-    $(".dropbtn").select2("destroy").select2({
-        dropdownCssClass: "dropbtn",
-        dropdownParent: $("#mapSelector"),
-    });
-
-    $(".dropbtn2").select2("destroy").select2({
-        dropdownCssClass: "dropbtn2",
-        dropdownParent: $("#gamemodeSelector"),
-        minimumResultsForSearch: -1,
-        placeholder: i18next.t("menu.gamemodePlaceholder", { ns: "common" }),
-    });
+    // Dropdowns keep their own copy of the option labels, reload them from the translated <option>
+    refreshDropdown($("select.dropbtn"));
+    refreshDropdown($("select.dropbtn2"));
+    setDropdownPlaceholder($("select.dropbtn2"), i18next.t("menu.gamemodePlaceholder", { ns: "common" }));
 
 }

@@ -1,6 +1,7 @@
 import { MAPS, initMapsProperties } from "../data/maps.js";
 import { squadMinimap } from "./squadMinimap.js";
 import { loadLanguage } from "./i18n/i18n.js";
+import { createDropdown, setDropdownValue } from "./dropdown.js";
 import { Simulation } from "./simulation.js";
 import SquadSettings from "./squadSettings.js";
 import packageInfo from "../../package.json";
@@ -27,8 +28,8 @@ export default class SquadCalc {
         this.userSettings = new SquadSettings(this);
         this.activeWeapon = "";
         this.hasMouse = matchMedia("(pointer:fine)").matches;
-        this.MAP_SELECTOR = $(".dropbtn");
-        this.GAMEMODE_SELECTOR = $(".dropbtn2");
+        this.MAP_SELECTOR = $("select.dropbtn");
+        this.GAMEMODE_SELECTOR = $("select.dropbtn2");
         this.session = false;
         this.version = packageInfo.version;
         const menusContainer = document.getElementById("menusContainer");
@@ -57,9 +58,6 @@ export default class SquadCalc {
      */
     loadMapSelector() {
 
-        // Initiate Maps&Layers Dropdown
-        this.MAP_SELECTOR.select2();
-        
         // Load maps, grouped by category (Vanilla, GC, ...)
         const groups = {};
         MAPS.forEach((map, i) => {
@@ -68,6 +66,9 @@ export default class SquadCalc {
             groups[category].append(`<option data-i18n="common:maps.${map.name}" value="${i}"></option>`);
         });
 
+        // Initiate Maps&Layers Dropdown (after the options exist, Tom Select reads them once)
+        createDropdown(this.MAP_SELECTOR, { search: true });
+
         // Add event listener
         this.MAP_SELECTOR.on("change", (event) => {
             this.minimap.activeMap = MAPS.find((_, index) => index == event.target.value);
@@ -75,7 +76,7 @@ export default class SquadCalc {
             this.minimap.draw();
 
             // Switching to a different map resets the gamemode selection
-            this.GAMEMODE_SELECTOR.val("").trigger("change");
+            setDropdownValue(this.GAMEMODE_SELECTOR, "");
         });
 
     }
@@ -86,23 +87,12 @@ export default class SquadCalc {
      */
     loadGamemodeSelector() {
 
-        // Placeholder text gets replaced once i18next is ready (see i18n.js updateContent)
-        this.GAMEMODE_SELECTOR.select2({
-            dropdownCssClass: "dropbtn2",
-            dropdownParent: $("#gamemodeSelector"),
-            minimumResultsForSearch: -1,
-            placeholder: "Gamemode",
-        });
-
         ["AAS", "RAAS", "Invasion"].forEach((gamemode) => {
             this.GAMEMODE_SELECTOR.append(`<option data-i18n="common:gamemodes.${gamemode}" value="${gamemode}"></option>`);
         });
 
-        const togglePlaceholderStyle = () => {
-            $("#gamemodeSelector").toggleClass("placeholder-selected", this.GAMEMODE_SELECTOR.val() === "");
-        };
-        this.GAMEMODE_SELECTOR.on("change", togglePlaceholderStyle);
-        togglePlaceholderStyle();
+        // Placeholder text gets replaced once i18next is ready (see i18n.js updateContent)
+        createDropdown(this.GAMEMODE_SELECTOR, { placeholder: "Gamemode" });
 
     }
 
@@ -116,7 +106,7 @@ export default class SquadCalc {
 
     loadMinimap(){
         let mapIndex = 0; // New Basrah
-        this.MAP_SELECTOR.val(mapIndex);
+        this.MAP_SELECTOR[0].tomselect.setValue(String(mapIndex), true);
         this.minimap = new squadMinimap("map", this.MAPSIZE, MAPS[mapIndex]);
         this.minimap.draw();
     }
@@ -649,10 +639,10 @@ export default class SquadCalc {
         }
 
         // MAP
-        $(".dropbtn").val(data.activeMap.id).trigger($.Event("change"));
+        setDropdownValue(this.MAP_SELECTOR, data.activeMap.id);
 
         // GAMEMODE
-        $(".dropbtn2").val(data.gamemode || "").trigger($.Event("change"));
+        setDropdownValue(this.GAMEMODE_SELECTOR, data.gamemode || "");
 
         // Markers
         data.squadMarkers?.forEach(marker => {

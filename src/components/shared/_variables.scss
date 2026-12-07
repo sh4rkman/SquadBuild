@@ -138,6 +138,105 @@ button:focus {
     -1px -1px 0 #111;
 }
 
+// Tom Select dropdown (apply on .ts-wrapper), reproduces the look of the former select2 "default" theme
+@mixin squad-dropdown {
+    // Tom Select forces the control right padding with this variable (!important)
+    --ts-pr-min: 20px;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    box-sizing: border-box;
+    background-color: transparent;
+    .ts-control {
+        display: block;
+        font-size: inherit;
+        height: 28px;
+        padding: 0 20px 0 8px;
+        border: none;
+        border-radius: 4px;
+        background-color: transparent;
+        box-shadow: none;
+        color: $mainTxtColor;
+        line-height: 28px;
+        cursor: pointer;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        user-select: none;
+        outline: none;
+        > .item {
+            display: inline;
+        }
+        // Arrow
+        &::after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            right: 7px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 5px 4px 0;
+            border-color: #888 transparent transparent;
+        }
+    }
+    // Tom Select paints the control white while it is open
+    &.single.input-active .ts-control {
+        background-color: transparent;
+    }
+    &.dropdown-active .ts-control::after {
+        border-width: 0 4px 5px;
+        border-color: transparent transparent #888;
+    }
+    .ts-dropdown {
+        margin: 0;
+        font-size: inherit;
+        border: 1px solid #aaa;
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        box-shadow: none;
+        color: $mainTxtColor;
+        z-index: 1051;
+    }
+    .ts-dropdown-content {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    .option, .no-results {
+        padding: 6px;
+    }
+    .optgroup .option {
+        padding-left: 1em;
+    }
+    .optgroup-header {
+        padding: 6px;
+        background-color: transparent;
+        color: inherit;
+        cursor: default;
+    }
+    .option.active {
+        background-color: $mainColor;
+        color: $mainTxtColor;
+    }
+    .option.selected {
+        background-color: $mainColor;
+        opacity: 0.5;
+    }
+    .dropdown-input-wrap {
+        padding: 4px;
+    }
+    .dropdown-input {
+        width: 100%;
+        padding: 4px;
+        border: 1px solid #aaa;
+        box-sizing: border-box;
+        color: inherit;
+        &::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+        }
+    }
+}
+
 .unselectable {
     -khtml-user-select: none;
     -moz-user-select: none;

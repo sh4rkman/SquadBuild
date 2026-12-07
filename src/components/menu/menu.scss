@@ -61,7 +61,7 @@
                 }
             }
         }
-        .select2-container {
+        .ts-wrapper {
             pointer-events: none;
         }
         #menusContainer .menu-container .menu-header {
@@ -158,9 +158,9 @@
         margin: 0.3em 0;
         pointer-events: none;
         position: relative;
-        .select2-container--disabled {
+        .ts-wrapper.disabled {
             background-color: transparent;
-            .select2-selection__rendered {
+            .ts-control {
                 background-color: transparent;
             }
         }
@@ -168,33 +168,27 @@
     .mapSelector {
         #mapSelector {
             position: relative;
-            .select2-results__options {
+            .ts-dropdown-content {
                 line-height: 1em;
                 font-size: 1em;
                 max-height: 70dvh;
                 overflow-y: auto;
             }
-            .select2-results__group {
+            .optgroup-header {
                 color: rgba(255, 255, 255, .7);
-                padding-top: 10px;
+                padding: 10px 6px 6px 15px;
                 font-weight: 900;
                 text-align: left;
-                padding-left: 15px;
                 font-size: 1.1em;
-            }
-            // .select2-results__options above also matches select2's nested
-            // per-optgroup <ul> (.select2-results__options--nested). Capping
-            // its height with no overflow rule lets content spill onto the
-            // next group below. Only the top-level list should be capped.
-            .select2-results__options--nested {
-                max-height: none !important;
             }
         }
     }
     .selectbox {
         padding: 0;
     }
-    .dropbtn, .dropbtn2 {
+    // Tom Select copies the <select> classes to its wrapper and dropdown:
+    // only the <select> and the opened dropdown get the .dropbtn look
+    .dropbtn:not(.ts-wrapper), .dropbtn2:not(.ts-wrapper) {
         color: #fff;
         font-weight: bold;
         line-height: 2.188em;
@@ -213,59 +207,30 @@
             outline: none;
         }
     }
-    .select2 {
-        background-color: transparent;
-    }
-    .select2-container {
+    .ts-wrapper {
         @include variables.text-outline;
+        @include variables.squad-dropdown;
         font-size: 0.8em;
         pointer-events: all;
-        background-color: transparent;
         min-width: 250px;
-        padding-bottom: 0;
         text-transform: uppercase;
-    }
-    .select2-container--open .select2-dropdown--below {
-        border: solid 1px grey;
-    }
-    .select2-container--default {
-        .select2-results__option--highlighted[aria-selected] {
-            background-color: variables.$mainColor;
-        }
-        .select2-results__option--selected {
-            background-color: variables.$mainColor;
-            opacity: 0.5;
-        }
-        .select2-selection--single .select2-selection__rendered {
-            color: #fff;
-        }
-        .select2-selection--single {
-            background-color: transparent;
-            border: none;
-            color: variables.$mainTxtColor;
+        .ts-dropdown {
+            border: solid 1px grey;
         }
     }
-    span.select2-selection.select2-selection--single {
-        outline: none;
-    }
-    .select2-container--default.select2-container--disabled .select2-selection--single {
-        background-color: transparent;
+    .ts-wrapper.disabled .ts-control {
         cursor: not-allowed;
-        .select2-selection__rendered {
-            color: lightgray;
-            font-style: italic;
-        }
+        color: lightgray;
+        font-style: italic;
     }
-    #gamemodeSelector.placeholder-selected .select2-selection__rendered {
+    // Gamemode placeholder, shown while no gamemode is selected
+    #gamemodeSelector .ts-wrapper:not(.has-items) .ts-control {
         font-style: italic;
         font-weight: normal;
-        .select2-selection__placeholder {
+        &::before {
+            content: attr(data-placeholder);
             color: lightgray;
         }
-    }
-    .select2-container--default .select2-selection--single .select2-selection__clear {
-        float: left;
-        margin-right: 0;
     }
 }
 
