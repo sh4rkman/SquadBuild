@@ -59,6 +59,7 @@
         "contrast": "Contrast",
         "general": "General",
         "tutorial": "Tutorial",
+        "tutorialDontShow": "Don't show this tutorial at start-up",
         "changelog": "Changelog",
         "about": "About",
         "language": "Language",

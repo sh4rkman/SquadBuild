@@ -59,6 +59,7 @@
         "contrast": "Contraste",
         "general": "Général",
         "tutorial": "Tutoriel",
+        "tutorialDontShow": "Ne plus afficher ce tutoriel au démarrage",
         "changelog": "Nouveautés",
         "about": "À propos",
         "language": "Langue",

@@ -4,13 +4,17 @@
 
 - Added Russian and Chinese translations
 - Cluster names ("Lane X - Cluster X") now show while hovering or dragging a cluster
-- Reworked settings: full screen dialog with a General tab, a changelog and an about page
+- Reworked settings: full screen dialog with General and Tutorial tabs, a changelog and an about page
+- The tutorial now lives in the settings, with a checkbox to show it at start-up or not
+- Tutorial is now translated in French, Russian and Chinese
 - Squad version of the game data is now shown in the settings
 - Language selector now shows flags
 
 </br><img src="https://img.shields.io/badge/-%20improv%20-orange">
 
 - Lane, cluster, flag and main labels are now in all caps
+- "Add lane" and "Add cluster" buttons are now in all caps
+- The sidebar now collapses with a small tab on its edge
 - Oswald font is now used everywhere
 - Migrated to Leaflet v2.0.0-beta.6
 - Reworked dropdowns (migrated from select2 to tom-select, dropped jQuery entirely)

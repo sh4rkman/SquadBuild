@@ -59,6 +59,7 @@
         "contrast": "Контраст",
         "general": "Общие",
         "tutorial": "Обучение",
+        "tutorialDontShow": "Не показывать обучение при запуске",
         "changelog": "Изменения",
         "about": "О сайте",
         "language": "Язык",

@@ -59,6 +59,7 @@
         "contrast": "对比度",
         "general": "常规",
         "tutorial": "教程",
+        "tutorialDontShow": "启动时不再显示本教程",
         "changelog": "更新日志",
         "about": "关于",
         "language": "语言",

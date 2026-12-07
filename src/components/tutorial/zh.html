@@ -1,0 +1,196 @@
+<!-- Tutorial, Chinese (Simplified). Same markup as en.html -->
+<h1>欢迎</h1>
+<p>
+    这个图层编辑器是一个<b>社区制作</b>的工具，属于 <a href="https://squadcalc.app" target="_blank">SquadCalc</a> 项目的一部分。
+</p>
+<p>
+    它旨在支持 Offworld 的社区图层（Community Layers）流程，让社区成员和开发者能够借助旗点集群、路线和自定义地图边界等常用元素的模板，快速制作图层创意的原型。
+</p>
+
+<p>
+    <b>本工具<u>不会</u>生成可在游戏中游玩的图层。</b>
+    它仅用于在地图上设计和展示图层构思。
+    完成的布局可以作为在 Unreal Engine 编辑器中工作的开发者或模组作者的参考资料。
+    在游戏中实现图层时，这里创建的所有元素都需要手动重新制作和解读，因此设计应保持清晰易懂。
+</p>
+
+<p>发现了 bug，或者对图层有疑问？欢迎到 <a href="https://discord.gg/BNPAc5kEJP" target="_blank">SquadCalc Discord</a> 讨论。</p>
+
+<h1>随机图层是如何运作的？</h1>
+
+<p>Squad 中的 <b>RAAS</b> 和 <b>Invasion</b> 模式使用半随机逻辑，在地图加载时决定旗点的位置。</p>
+
+<p>这个过程中有两个随机要素：<b>路线</b>和<b>集群</b>。制作任何 RAAS 或 Invasion 图层的核心，就是理解如何使用它们。
+集群是一组可能出现的旗点。集群的数量决定了每条路线上有多少个旗点。路线就是一串依次相连的集群。</p>
+
+
+<figure>
+    <img src="/public/img/test.png" alt="包含 3 个旗点的集群" />
+    <figcaption>一个包含 3 个可能旗点的集群</figcaption>
+</figure>
+
+<p>
+    游戏加载新图层时，会随机选择一条路线并一直使用它。然后依次经过该路线上的每个集群，在每一步从该集群可用的旗点中随机选出一个。
+</p>
+
+<p>
+    试着创建一条带有集群的路线，并为每个集群添加几个旗点，然后使用 <code>试玩</code> 按钮查看可能的结果：
+</p>
+
+<figure>
+    <img src="/public/img/tryit.gif" class="big" alt="图层模拟" />
+    <figcaption>模拟你的图层可能生成的结果</figcaption>
+</figure>
+
+
+<h1>制作你的图层</h1>
+
+<h2>基础</h2>
+<p>
+    使用本工具制作图层主要分为三步。
+    首先，用 <code>添加路线</code> <b>添加一条新路线</b>，然后用 <code>添加集群</code> 为该路线<b>添加集群</b>。
+    最后，为路线中的每个集群<b>添加旗点</b>。
+</p>
+
+<br>
+<ul>
+    <li>拖动即可移动主基地、集群和旗点</li>
+    <li>右键可删除旗点或整个集群</li>
+    <li>将不同路线的集群拖到彼此上方即可复制</li>
+</ul>
+
+<figure>
+    <img src="/public/img/snapping.gif" alt="集群吸附" />
+    <figcaption>将一个集群拖到另一个集群上，让它们共享旗点</figcaption>
+</figure>
+
+
+<h2>高级设置</h2>
+
+<p style="padding-bottom: 0.3em">
+    图层绘制完成后，就可以处理细节了：
+</p>
+<ul>
+    <li>在地图上右键，可添加主基地使用的图标（直升机停机坪、弹药箱、重生点、维修站）</li>
+    <li>左键点击旗点，可设置占领区的名称和形状，还可以将旗点关联到另一个集群</li>
+    <li>左键点击主基地，可修改保护半径和禁止部署半径</li>
+</ul>
+
+<figure>
+    <img src="/public/img/contextmenu.png" alt="右键菜单" />
+    <figcaption>右键可添加重生点、弹药箱等</figcaption>
+</figure>
+
+
+<h2>保存与分享</h2>
+
+<p style="padding-bottom: 0.3em">
+    图层完成后，你可以这样保存你的作品：
+</p>
+<ul>
+    <li>下载为 <code>.json</code> 文件，在本地<b>保存</b></li>
+    <li><b>复制</b>分享链接，方便以后使用
+        <small>（复杂的图层可能需要使用短链接服务）</small>
+    </li>
+</ul>
+
+
+<h1>常见错误</h1>
+
+<h2>放置没有旗点的集群</h2>
+<p>
+    <strong>集群本身并不是旗点</strong>；即使图层设计为每个集群只有一个旗点，也仍然需要放置旗点。
+    集群和路线一样，只是一组概率，而不是玩家可以直接互动的东西。
+</p>
+
+<h2>集群太少或太多</h2>
+
+<p style="padding-bottom: 0.5em">标准如下：</p>
+<ul style="padding-bottom: 1em">
+    <li>大型 RAAS：<strong>7 个旗点</strong></li>
+    <li>中小型 RAAS：<strong>5 个旗点</strong></li>
+    <li>Invasion：<strong>5 个旗点</strong></li>
+</ul>
+
+<p>
+    可以偏离这些标准，但需要考虑增加或减少集群带来的影响。
+    在 Invasion 中，路线上的集群越多，平均对局时间就越长。
+</p>
+
+<p>
+    所有路线的<b>长度必须相同</b>。<small>（集群数量相同）</small>
+</p>
+
+<h2>信息劣势</h2>
+<p>
+    避免造成信息不对称：
+    例如，如果某个旗点只属于一条路线或一个集群，那么看到这个旗点的队伍就会知道图层的其余部分。
+    确保两支队伍<b>同时</b>得知完整的图层。
+</p>
+
+<figure>
+    <img src="/public/img/informationadvantage.png" class="big" alt="信息优势" />
+    <figcaption>队伍 2 已经知道图层使用的是哪条路线，而队伍 1 还不知道！</figcaption>
+</figure>
+
+<h2>图层太容易预测</h2>
+<p>
+    避免制作在准备阶段就已确定、第一个旗点一出现在地图上就人尽皆知的图层。
+    如果所有人从一开始就知道路线，就会导致<b>偷家（backcap rushing）</b>，玩起来就像加了战争迷雾的普通 AAS 图层。
+</p>
+
+<figure>
+    <img src="/public/img/AAS.png" class="small" alt="信息优势" />
+    <figcaption>⚠️ 这只是加了战争迷雾的 AAS</figcaption>
+</figure>
+
+<p>
+    在对局初期隐藏完整路线的一个有效方法，是让前两三个集群或旗点<b>由多条路线共享</b>。
+    这样可以推迟只属于一条路线的旗点出现在地图上的时间。
+</p>
+<p>
+    在下面的例子中，每占领一个旗点，剩余可能的路线数量就减少一半。
+    完整的路线，尤其是中间的旗点，只有在第二个旗点被完全占领后才会揭晓。
+</p>
+
+<figure>
+    <img src="/public/img/hidinglanes.png" class="small" alt="信息优势" />
+    <figcaption>✅ 混合路线，防止偷家，并增强随机感</figcaption>
+</figure>
+
+
+<h2>路线过多或每个集群的旗点过多</h2>
+<p>
+    一般来说，在开启战争迷雾的情况下，使用的路线越多，玩家在回合早期就能推断出越多关于路线的信息。
+    而较少的路线搭配较大的集群，随机性会更强。请根据想要的效果来设计图层。
+</p>
+
+<h2>马蹄形布局</h2>
+<p>
+    一个好的原则是：中间的旗点应放在主基地之间、代表最短行进时间的那条线上。
+    如果主基地彼此之间以及与第一个旗点的距离比到中点更近，就会鼓励偷家和蹲守主基地。
+</p>
+
+<figure>
+    <img src="/public/img/horseshoe.png" alt="马蹄形图层" />
+    <figcaption>
+        这个图层会鼓励偷家和蹲守主基地。<br>
+        既然能更快到达对方的第二个旗点，为什么还要去中间的旗点？
+    </figcaption>
+</figure>
+
+<h2>防守方可达性与出发平衡</h2>
+<p>
+    在 <b>Invasion</b> 中，避免制作防守方无法在准备时间内合理地在第一个旗点建立防守的图层。
+    如有必要，可以在游戏中实际开一遍路线进行确认。
+</p>
+<p>
+    在 <b>AAS/RAAS</b> 中，注意出发时的行进时间不要过于偏向某一方的主基地。设计图层时应避免明显的结构性优势或劣势。
+    假设两支队伍都会开往两个主基地之间的中点，并确保两侧旗点的比例不会过于失衡。
+</p>
+
+
+<h1>提交图层</h1>
+
+<p>OffWorld <b>目前还没有</b>官方的<b>提交流程</b>。</p>
+<p>预计将在大约<b>三周</b>后推出。</p>

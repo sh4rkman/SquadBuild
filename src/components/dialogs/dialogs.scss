@@ -2,57 +2,16 @@
 
 // Tutorial tab of the settings dialog
 
-#helpDialog .settings-tutorial {
+#helpDialog .settings-panel[data-panel="tutorial"] {
     max-width: 800px;
+}
+
+#helpDialog .settings-tutorial {
     color: #eee;
     font-size: 0.8em;
     letter-spacing: 1.5px;
-    // Styled as a button, holds the checkbox
-    #tutorialRead {
-        display: flex;
-        align-items: center;
-        gap: 0.7em;
-        width: max-content;
-        max-width: 100%;
-        margin: 8em auto 3em;
-        padding: 0.75em 2em;
-        border: none;
-        border-radius: 8px;
-        background-color: #f97316;
-        color: #111;
-        font-weight: bold;
-        font-size: 1em;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        cursor: pointer;
-        user-select: none;
-        transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-        input[type="checkbox"] {
-            flex-shrink: 0;
-            width: 1.2em;
-            height: 1.2em;
-            margin: 0;
-            accent-color: #111;
-            cursor: pointer;
-        }
-        span {
-            padding-left: 0;
-        }
-        box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
-        &:hover {
-            background-color: #ea6c0a;
-            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.5);
-            transform: translateY(-1px);
-        }
-        &:active {
-            background-color: #c2570a;
-            box-shadow: 0 1px 4px rgba(249, 115, 22, 0.3);
-            transform: translateY(1px);
-        }
-        &:has(input:focus-visible) {
-            outline: 3px solid #f97316;
-            outline-offset: 3px;
-        }
+    &:lang(zh) {
+        letter-spacing: normal;
     }
     p {
         margin: 1em 0 0;
@@ -149,6 +108,52 @@
         opacity: 0.7;
         font-style: italic;
         letter-spacing: 0.5px;
+    }
+}
+
+// Styled as a button, holds the checkbox
+
+#helpDialog #tutorialRead {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    width: max-content;
+    max-width: 100%;
+    margin: 8em auto 3em;
+    padding: 0.75em 2em;
+    border: none;
+    border-radius: 8px;
+    background-color: #f97316;
+    color: #111;
+    font-weight: bold;
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    input[type="checkbox"] {
+        flex-shrink: 0;
+        width: 1.2em;
+        height: 1.2em;
+        margin: 0;
+        accent-color: #111;
+        cursor: pointer;
+    }
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.35);
+    &:hover {
+        background-color: #ea6c0a;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.5);
+        transform: translateY(-1px);
+    }
+    &:active {
+        background-color: #c2570a;
+        box-shadow: 0 1px 4px rgba(249, 115, 22, 0.3);
+        transform: translateY(1px);
+    }
+    &:has(input:focus-visible) {
+        outline: 3px solid #f97316;
+        outline-offset: 3px;
     }
 }
 

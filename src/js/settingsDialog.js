@@ -1,4 +1,12 @@
 import { marked, Renderer } from "marked";
+import i18next from "i18next";
+import tutorialEn from "html-loader!../components/tutorial/en.html";
+import tutorialFr from "html-loader!../components/tutorial/fr.html";
+import tutorialRu from "html-loader!../components/tutorial/ru.html";
+import tutorialZh from "html-loader!../components/tutorial/zh.html";
+
+// Tutorial tab content per language, English when a language has none
+const TUTORIALS = { en: tutorialEn, fr: tutorialFr, ru: tutorialRu, zh: tutorialZh };
 
 // Changelog links open in a new tab
 const changelogRenderer = new Renderer();
@@ -41,8 +49,24 @@ export function initSettingsDialog(version) {
         groupReleases(changelog);
     });
 
+    // Tutorial: follow the selected language
+    renderTutorial(i18next.resolvedLanguage);
+    i18next.on("languageChanged", renderTutorial);
+
     // About
     document.getElementById("appVersion").textContent = `v${version}`;
+}
+
+/**
+ * Fill the tutorial tab in the given language
+ * @param {string} lang - i18next language code
+ */
+function renderTutorial(lang) {
+    const code = TUTORIALS[lang] ? lang : "en";
+    const tutorial = document.querySelector("#helpDialog .settings-tutorial");
+    if (tutorial.lang === code) return;
+    tutorial.lang = code;
+    tutorial.innerHTML = TUTORIALS[code];
 }
 
 /**

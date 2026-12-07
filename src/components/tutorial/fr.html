@@ -1,0 +1,196 @@
+<!-- Tutorial, French. Same markup as en.html -->
+<h1>BIENVENUE</h1>
+<p>
+    Ce créateur de layers est un outil <b>communautaire</b>, développé dans le cadre du projet <a href="https://squadcalc.app" target="_blank">SquadCalc</a>.
+</p>
+<p>
+    Il a été conçu pour accompagner le processus de Community Layers d'Offworld : il permet aux membres de la communauté et aux développeurs de prototyper rapidement des idées de layers, grâce à des modèles pour les éléments courants comme les groupes de drapeaux, les couloirs et les limites de carte personnalisées.
+</p>
+
+<p>
+    <b>Cet outil ne génère <u>pas</u> de layer jouable en jeu.</b>
+    Il sert uniquement à concevoir et visualiser des idées de layers sur la carte.
+    Le résultat peut ensuite servir de référence aux développeurs ou aux moddeurs qui travaillent dans l'éditeur Unreal Engine.
+    Tout ce qui est créé ici doit être recréé et interprété à la main lors de l'intégration du layer dans le jeu : les plans doivent donc rester clairs et faciles à lire.
+</p>
+
+<p>Un bug, une question sur les layers ? Venez en parler sur le <a href="https://discord.gg/BNPAc5kEJP" target="_blank">Discord SquadCalc</a>.</p>
+
+<h1>Comment fonctionne un layer aléatoire ?</h1>
+
+<p>Les modes de jeu <b>RAAS</b> et <b>Invasion</b> de Squad utilisent une logique semi-aléatoire pour déterminer où seront les drapeaux au chargement de la carte.</p>
+
+<p>Ce processus repose sur deux éléments aléatoires : les <b>Couloirs</b> et les <b>Groupes</b>. Savoir les utiliser est la base de tout layer RAAS ou Invasion.
+Un groupe est un ensemble de drapeaux possibles. Le nombre de groupes détermine le nombre de drapeaux dans chaque couloir. Un couloir est simplement une suite de groupes, reliés les uns après les autres.</p>
+
+
+<figure>
+    <img src="/public/img/test.png" alt="Un groupe contenant 3 drapeaux" />
+    <figcaption>Un groupe contenant 3 drapeaux possibles</figcaption>
+</figure>
+
+<p>
+    Quand le jeu charge un nouveau layer, il choisit un couloir au hasard et s'y tient. Il parcourt ensuite chaque groupe de ce couloir et, à chaque étape, choisit au hasard un drapeau parmi ceux disponibles dans ce groupe.
+</p>
+
+<p>
+    Essayez de créer un couloir avec des groupes et quelques drapeaux dans chaque groupe, puis utilisez le bouton <code>ESSAYER</code> pour visualiser les résultats possibles :
+</p>
+
+<figure>
+    <img src="/public/img/tryit.gif" class="big" alt="Simulation du layer" />
+    <figcaption>Simulez les différentes façons dont votre layer peut être généré</figcaption>
+</figure>
+
+
+<h1>CRÉER VOTRE LAYER</h1>
+
+<h2>Les bases</h2>
+<p>
+    Créer un layer avec cet outil se fait en trois grandes étapes.
+    D'abord, <b>ajoutez un couloir</b> avec <code>AJOUTER COULOIR</code>, puis <b>ajoutez des groupes</b> à ce couloir avec <code>AJOUTER GROUPE</code>.
+    Enfin, <b>ajoutez des drapeaux</b> à chaque groupe du couloir.
+</p>
+
+<br>
+<ul>
+    <li>Déplacez les bases principales, les groupes et les drapeaux en les faisant glisser</li>
+    <li>Clic droit pour supprimer des drapeaux ou des groupes entiers</li>
+    <li>Faites glisser des groupes de couloirs différents les uns sur les autres pour les copier</li>
+</ul>
+
+<figure>
+    <img src="/public/img/snapping.gif" alt="Aimantation des groupes" />
+    <figcaption>Faites glisser un groupe sur un autre pour qu'ils partagent leurs drapeaux</figcaption>
+</figure>
+
+
+<h2>Configuration avancée</h2>
+
+<p style="padding-bottom: 0.3em">
+    Une fois le layer tracé, vous pouvez vous occuper des détails :
+</p>
+<ul>
+    <li>Clic droit sur la carte pour ajouter les icônes des bases principales (héliports, caisses de munitions, points d'apparition, stations de réparation)</li>
+    <li>Clic gauche sur un drapeau pour définir le nom et la forme de sa zone de capture, et éventuellement le lier à un autre groupe</li>
+    <li>Clic gauche sur une base principale pour modifier ses rayons de protection et d'interdiction de déploiement</li>
+</ul>
+
+<figure>
+    <img src="/public/img/contextmenu.png" alt="Menu contextuel" />
+    <figcaption>Faites un clic droit pour ajouter des spawns, des caisses de munitions et plus encore</figcaption>
+</figure>
+
+
+<h2>Sauvegarder et partager</h2>
+
+<p style="padding-bottom: 0.3em">
+    Une fois le layer terminé, pour sauvegarder votre travail vous pouvez :
+</p>
+<ul>
+    <li>Le <b>sauvegarder</b> en local en le téléchargeant au format <code>.json</code></li>
+    <li><b>Copier</b> un lien de partage pour plus tard
+        <small>(les layers complexes peuvent nécessiter un service de raccourcissement d'URL)</small>
+    </li>
+</ul>
+
+
+<h1>ERREURS COURANTES</h1>
+
+<h2>Placer des groupes sans drapeaux</h2>
+<p>
+    <strong>Un groupe n'est pas un drapeau</strong> : même pour un layer avec un seul drapeau par groupe, il faut quand même un drapeau.
+    Le groupe, comme le couloir, est un ensemble de probabilités, pas quelque chose avec lequel les joueurs interagissent directement.
+</p>
+
+<h2>Trop peu ou trop de groupes</h2>
+
+<p style="padding-bottom: 0.5em">Les standards sont les suivants :</p>
+<ul style="padding-bottom: 1em">
+    <li><strong>7 drapeaux</strong> pour un grand RAAS</li>
+    <li><strong>5 drapeaux</strong> pour un RAAS moyen ou petit</li>
+    <li><strong>5 drapeaux</strong> pour Invasion</li>
+</ul>
+
+<p>
+    Il est possible de s'écarter de ces standards, mais il faut tenir compte de l'impact de l'ajout ou du retrait de groupes.
+    En Invasion, ajouter des groupes à un couloir rallonge en moyenne la durée des parties.
+</p>
+
+<p>
+    Tous les couloirs doivent avoir <b>la même longueur</b>. <small>(le même nombre de groupes)</small>
+</p>
+
+<h2>Déséquilibre d'information</h2>
+<p>
+    Évitez de créer une information asymétrique :
+    par exemple, si un drapeau n'appartient qu'à un seul couloir ou groupe, l'équipe qui le voit connaîtra tout le reste du layer.
+    Faites en sorte que les deux équipes découvrent le layer complet <b>au même moment</b>.
+</p>
+
+<figure>
+    <img src="/public/img/informationadvantage.png" class="big" alt="Avantage d'information" />
+    <figcaption>L'équipe 2 sait déjà quel couloir est utilisé, mais pas l'équipe 1 !</figcaption>
+</figure>
+
+<h2>Layer trop prévisible</h2>
+<p>
+    Évitez les layers déterminés dès la phase de préparation et connus de tous dès l'apparition du premier drapeau sur la carte.
+    Un layer dont le couloir est connu de tous dès le début mène au <b>backcap rushing</b>, et ressemble à n'importe quel layer AAS avec un brouillard de guerre par-dessus.
+</p>
+
+<figure>
+    <img src="/public/img/AAS.png" class="small" alt="Avantage d'information" />
+    <figcaption>⚠️ Ceci est de l'AAS avec du brouillard de guerre</figcaption>
+</figure>
+
+<p>
+    Un bon moyen de cacher le couloir complet en début de partie est de faire en sorte que les deux ou trois premiers groupes ou drapeaux soient <b>partagés par plusieurs couloirs</b>.
+    Cela retarde le moment où un drapeau qui n'appartient qu'à un seul couloir apparaît sur la carte.
+</p>
+<p>
+    Dans l'exemple ci-dessous, chaque drapeau capturé divise par deux le nombre de couloirs encore possibles.
+    Le couloir complet, et surtout les drapeaux du milieu, n'est révélé qu'une fois le deuxième drapeau entièrement capturé.
+</p>
+
+<figure>
+    <img src="/public/img/hidinglanes.png" class="small" alt="Avantage d'information" />
+    <figcaption>✅ Mélangez les couloirs pour éviter le backcap rushing et renforcer le sentiment d'aléatoire</figcaption>
+</figure>
+
+
+<h2>Trop de couloirs ou de drapeaux par groupe</h2>
+<p>
+    De manière générale, plus il y a de couloirs, plus le joueur peut en déduire d'informations sur le couloir tôt dans la partie, si le brouillard de guerre est activé.
+    À l'inverse, moins de couloirs avec des groupes plus grands donnent plus d'aléatoire. Concevez le layer en fonction du résultat voulu.
+</p>
+
+<h2>Tracés en fer à cheval</h2>
+<p>
+    Une bonne règle est de placer le ou les drapeaux du milieu sur la ligne entre les bases principales qui représente le trajet le plus court entre elles.
+    Si les bases principales sont plus proches l'une de l'autre et des premiers drapeaux que du point central, cela encourage le backcap rushing et le maincamping.
+</p>
+
+<figure>
+    <img src="/public/img/horseshoe.png" alt="Un layer en fer à cheval" />
+    <figcaption>
+        Ce layer va encourager le backcap rushing et le maincamping.<br>
+        Pourquoi aller au drapeau du milieu quand on peut atteindre leur deuxième drapeau plus vite ?
+    </figcaption>
+</figure>
+
+<h2>Accessibilité pour les défenseurs et équilibre du rollout</h2>
+<p>
+    En <b>Invasion</b>, évitez les layers où les défenseurs ne peuvent pas raisonnablement s'installer sur le premier drapeau avant la fin du temps de préparation.
+    Si besoin, faites le trajet en jeu pour vérifier.
+</p>
+<p>
+    En <b>AAS/RAAS</b>, faites attention à ce que le temps de trajet au rollout ne penche pas trop en faveur d'une base principale. Il faut éviter les gros avantages ou désavantages structurels lors de la conception d'un layer.
+    Partez du principe que les deux équipes vont rouler vers le point central entre les bases principales, et vérifiez que la répartition des drapeaux de chaque côté n'est pas trop déséquilibrée.
+</p>
+
+
+<h1>SOUMETTRE UN LAYER</h1>
+
+<p>Il n'y a <b>pas encore</b> de <b>processus de soumission officiel</b> défini par OffWorld.</p>
+<p>Il devrait être disponible dans environ <b>trois semaines</b>.</p>
