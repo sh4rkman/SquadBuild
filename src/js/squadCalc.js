@@ -5,6 +5,8 @@ import { createDropdown, setDropdownValue } from "./dropdown.js";
 import { fadeOut } from "./fade.js";
 import { Simulation } from "./simulation.js";
 import SquadSettings from "./squadSettings.js";
+import { initSettingsDialog } from "./settingsDialog.js";
+import { checkApiHealth } from "./squadCalcAPI.js";
 import packageInfo from "../../package.json";
 import i18next from "i18next";
 import SquadCustomLayer from "./squadCustomLayer.js";
@@ -41,7 +43,8 @@ export default class SquadCalc {
 
         initMapsProperties();
         this.userSettings.init();
-        document.getElementById("appVersion").textContent = `SquadBuild v${this.version}`;
+        initSettingsDialog(this.version);
+        checkApiHealth();
         this.loadMapSelector();
         this.loadGamemodeSelector();
         this.loadMinimap();
