@@ -35,8 +35,39 @@ export class Cluster {
         this.flag.on("dblclick", this._handleDoubleClick, this);
         this.flag.on("pointerover", this._handleMouseOver, this);
         this.flag.on("pointerout", this._handleMouseOut, this);
+        this.flag.on("dragstart", this._handleDragStart, this);
         this.flag.on("drag", this._handleDrag, this);
         this.flag.on("dragend", this._handleDragEnd, this);
+    }
+
+
+    /**
+     * Name displayed above the cluster on the map
+     * Mains always show theirs, other clusters default to "Lane X - Cluster X" (computed live so it follows
+     * renumbering and language changes) and only show it while hovered or dragged
+     * @returns {string} HTML
+     */
+    getLabel() {
+        if (this.isMain) {
+            return `<span data-i18n="common:map.${this.name}">${i18next.t("common:map." + this.name)}</span> <span data-i18n="common:map.main">${i18next.t("common:map.main")}</span>`;
+        }
+        if (this.name) return this.name;
+        return `${i18next.t("menu.lane")} ${this.lane.number} - ${i18next.t("menu.cluster")} ${this.position + 1}`;
+    }
+
+
+    showName() {
+        if (this.isMain) return;
+        const icon = this.nameText.getIcon();
+        icon.options.html = this.getLabel();
+        this.nameText.setIcon(icon);
+        this.nameText.setOpacity(1);
+    }
+
+
+    hideName() {
+        if (this.isMain || this.hovered || this.dragging) return;
+        this.nameText.setOpacity(0);
     }
 
 
@@ -77,12 +108,14 @@ export class Cluster {
 
     show(){
         this.flag.addTo(this.map.layerGroup);
+        this.nameText.addTo(this.map.layerGroup);
         this.flags.forEach(flag => { flag.show(); });
     }
 
 
     hide() {
         this.flag.removeFrom(this.map.layerGroup);
+        this.nameText.removeFrom(this.map.layerGroup);
         this.flags.forEach(flag => { flag.hide(); });
     }
 
@@ -105,18 +138,15 @@ export class Cluster {
         // Style the flag with it's own color
         this.flag.getElement().style.outline = `3px solid ${this.color}`;
 
-        let name; 
-        if (this.name != "") name = `<span data-i18n="common:map.${this.name}">${i18next.t("common:map." + this.name)}</span> <span data-i18n="common:map.main">${i18next.t("common:map.main")}</span>`;
-        else name = "";
-
         if (this.nameText) this.nameText.removeFrom(this.layerGroup).remove();
         this.nameText = new Marker(this.latlng, {
             interactive: false,
             keyboard: false,
+            opacity: this.isMain ? 1 : 0,
             icon: new DivIcon({
-                className: "objText mainName",
+                className: this.isMain ? "objText mainName" : "objText clusterName",
                 keyboard: false,
-                html: name,
+                html: this.getLabel(),
                 iconSize: [300, 20],
                 iconAnchor: App.userSettings.circlesFlags ? [150, 38] : [150, 32],
                 shadowUrl: "../img/icons/markers/weapons/marker_shadow.webp",
@@ -259,10 +289,14 @@ export class Cluster {
         App.layer.removeCluster(this.lane.number-1, this.position);
     }
     _handleMouseOver(){
+        this.hovered = true;
+        this.showName();
         this.protectionZone?.show();
         this.lane?.polyline.showMeasurements({ minPixelDistance: 50, scaling: this.map.mapToGameScale });
     }
     _handleMouseOut(){
+        this.hovered = false;
+        this.hideName();
         this.protectionZone?.hide();
         this.lane?.polyline.hideMeasurements();
     }
@@ -270,7 +304,13 @@ export class Cluster {
         event = this.map.keepOnMap(event, 1);
         this.setLatlng(event.latlng);
     }
+    _handleDragStart() {
+        this.dragging = true;
+        this.showName();
+    }
     _handleDragEnd() {
+        this.dragging = false;
+        this.hideName();
         if (this.isMain) return;
         let shouldSnap = this.lane.layer.checkForSnapping(this);
         if (shouldSnap) this.setLatlng(shouldSnap);
