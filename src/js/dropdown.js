@@ -10,9 +10,10 @@ TomSelect.define("dropdown_input", dropdownInput);
  * @param {Object} [options]
  * @param {boolean} [options.search=false] - show a search box at the top of the opened dropdown
  * @param {string} [options.placeholder=""] - text displayed while nothing is selected
+ * @param {Object} [options.render] - Tom Select render functions (eg: { item, option }) overriding the default ones
  * @returns {TomSelect}
  */
-export function createDropdown(select, { search = false, placeholder = "" } = {}) {
+export function createDropdown(select, { search = false, placeholder = "", render } = {}) {
     const settings = {
         maxOptions: null,
         highlight: false,
@@ -21,6 +22,8 @@ export function createDropdown(select, { search = false, placeholder = "" } = {}
         copyClassesToDropdown: true,
         placeholder: placeholder,
     };
+
+    if (render) settings.render = render;
 
     if (search) {
         settings.plugins = ["dropdown_input"];

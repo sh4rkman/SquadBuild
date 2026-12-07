@@ -5,6 +5,39 @@ import ruCommon from "./locales/ru.json";
 import zhCommon from "./locales/zh.json";
 import { createDropdown, refreshDropdown, setDropdownPlaceholder, setDropdownValue } from "../dropdown.js";
 
+// Flag icon (public/img/lang/<code>.svg) per language code: emoji flags render as plain
+// two-letter text on Windows, so real images are used instead. "uk" is Ukrainian, not the UK.
+const LANG_FLAGS = {
+    en: "gb",
+    de: "de",
+    fr: "fr",
+    ru: "ru",
+    uk: "ua",
+    zh: "cn",
+};
+
+// Native language names shown in the opened language list
+const LANG_NAMES = {
+    en: "English",
+    de: "Deutsch",
+    fr: "Français",
+    ru: "Русский",
+    uk: "Українська",
+    zh: "中文",
+};
+
+/**
+ * Language row: flag + label
+ * @param {string} code - language code
+ * @param {string} label - already escaped text
+ * @returns {string} HTML
+ */
+function langOptionHTML(code, label) {
+    const flag = LANG_FLAGS[code];
+    const img = flag ? `<img class="langFlag" src="/img/lang/${flag}.svg" alt="" />` : "";
+    return `<div class="langOption">${img}<span>${label}</span></div>`;
+}
+
 /**
  * Update every label with the correct localization text
  */
@@ -15,7 +48,14 @@ export function loadLanguage(LANGUAGES) {
         LANG_SELECTOR.insertAdjacentHTML("beforeend", `<option value=${lng[0]}>${lng[1]}</option>`); 
     });
 
-    createDropdown(LANG_SELECTOR);
+    createDropdown(LANG_SELECTOR, {
+        render: {
+            // Selected language in the closed selector: flag + short code (EN, FR, ...)
+            item: (data, escape) => langOptionHTML(data.value, escape(data.text)),
+            // Opened list: flag + native name (English, Français, ...)
+            option: (data, escape) => langOptionHTML(data.value, escape(LANG_NAMES[data.value] || data.text)),
+        },
+    });
 
     LANG_SELECTOR.addEventListener("change", function() {
         i18next.changeLanguage(this.value, updateContent);
