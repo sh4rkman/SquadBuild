@@ -275,6 +275,7 @@
                 color: white;
                 font-size: 1rem;
                 font-weight: bold;
+                text-transform: uppercase;
                 flex: 1;
                 margin: 0;
             }
@@ -343,6 +344,7 @@
             .item-label {
                 font-size: 0.85em;
                 color: #1f2937;
+                text-transform: uppercase;
                 flex: 1;
                 text-align: center;
             }
@@ -511,6 +513,7 @@
     .subflag-label {
         flex: 3;
         color: #666;
+        text-transform: uppercase;
     }
 }
 

@@ -114,7 +114,7 @@ export class Cluster {
             interactive: false,
             keyboard: false,
             icon: new DivIcon({
-                className: "objText",
+                className: "objText mainName",
                 keyboard: false,
                 html: name,
                 iconSize: [300, 20],

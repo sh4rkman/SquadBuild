@@ -47,7 +47,7 @@ export class Flag {
 
 
     updateMarker(className){
-        let nameTextClassName = "objText";
+        let nameTextClassName = "objText flagName";
 
         if (this.flag) this.flag.removeFrom(this.map);
         this.flag = new Marker(this.latlng, {

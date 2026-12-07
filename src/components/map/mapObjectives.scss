@@ -17,6 +17,9 @@ $flag-circle-opacity: 0.2;
     span {
         display: inline;
     }
+    &.flagName, &.mainName {
+        text-transform: uppercase;
+    }
 }
 
 .simulationFlag {
