@@ -22,9 +22,7 @@ export class Capzone {
     draw() {
         var redraw = false;
         if (this.shape) {
-            this.shape.removeFrom(this.map).remove();
-            if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
-            if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
+            this.removeLayers();
             redraw = true;
         }
 
@@ -67,10 +65,6 @@ export class Capzone {
     }
 
     drawCapsule(redraw) {
-        if (redraw) {
-            if (this.capsCircle1) this.map.layerGroup.removeLayer(this.capsCircle1);
-            if (this.capsCircle2) this.map.layerGroup.removeLayer(this.capsCircle2);
-        }
         const CZSTYLE = {
             color: "rgb(255, 255, 255)",
             opacity: 0.5,
@@ -202,9 +196,23 @@ export class Capzone {
 
 
     delete(){
-        this.shape.removeFrom(this.map).remove();
-        if (this.capsCircle1) this.capsCircle1.removeFrom(this.map).remove();
-        if (this.capsCircle2) this.capsCircle2.removeFrom(this.map).remove();
+        this.removeLayers();
+    }
+
+
+    /**
+     * Remove every layer of the current shape from the map and forget the capsule end circles,
+     * so a later show() doesn't bring them back once the shape is no longer a capsule
+     * @returns {void}
+     */
+    removeLayers() {
+        for (const layer of [this.shape, this.capsCircle1, this.capsCircle2]) {
+            if (!layer) continue;
+            this.map.layerGroup.removeLayer(layer);
+            layer.remove();
+        }
+        this.capsCircle1 = null;
+        this.capsCircle2 = null;
     }
 
 
