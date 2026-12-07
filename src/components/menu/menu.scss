@@ -410,6 +410,7 @@
     margin: 0.2rem auto;
     padding: 0.5rem;
     border: 2px dashed #d1d5db;
+    text-transform: uppercase;
     background: none;
     border-radius: 0.5rem;
     color: #6b7280;
@@ -449,6 +450,7 @@
     justify-content: center;
     gap: 0.5rem;
     margin: auto;
+    text-transform: uppercase;
     &:hover {
         border-color: #9333ea;
         color: #9333ea;
