@@ -107,7 +107,6 @@ npm run start
 
 🗺️ Map system built on **[Leaflet JS](https://leafletjs.com/)**  
 🖼️ Map images and marker icons are from the Squad SDK by **[Offworld Industries](https://www.offworldindustries.com/)**  
-🧮 Layer and faction data are extracted thanks to the **[Squad-Wiki Pipeline Map Data](https://github.com/Squad-Wiki/squad-wiki-pipeline-map-data)** SDK extractor tools *(special thanks to [Shanomac99](https://github.com/Shanomac99))*  
 🔣 Icons by **[FontAwesome](https://fontawesome.com/icons)**
 
 </br>
