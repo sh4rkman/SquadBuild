@@ -2,7 +2,7 @@
     "squad": "SQUAD",
     "calc": "BUILD",
     "squadcalc": "SquadBuild",
-    "desc": "一款完整的 SQUAD 迫击炮计算器与地图路线查找工具！",
+    "desc": "SQUAD 图层构建器：用路线、集群和旗点设计并分享 RAAS 与 Invasion 图层。",
     "dropTxt": "将存档文件拖放到此处",
     "dropSubTxt": "当前地图将被清除",
     "flag": "旗点",

@@ -2,7 +2,7 @@
     "squad": "SQUAD",
     "calc": "BUILD",
     "squadcalc": "SquadBuild",
-    "desc": "Un calculateur de mortier complet et un outil de recherche de couloirs pour SQUAD !",
+    "desc": "Un créateur de layers pour SQUAD : concevez et partagez des layers RAAS et Invasion avec lanes, clusters et drapeaux.",
     "dropTxt": "DÉPOSEZ UN FICHIER DE SAUVEGARDE ICI",
     "dropSubTxt": "la carte actuelle sera effacée",
     "flag": "Drapeau",

@@ -3,13 +3,12 @@
   "version": "4.0.0",
   "description": "A layer builder for squad",
   "author": "Maxime 'sharkman' Boussard",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "keywords": [
     "squad",
     "squadcalc",
-    "mortar",
-    "calculator",
+    "builder",
     "lane",
     "layer",
     "cluster",
@@ -17,11 +16,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git:/github.com/sh4rkman/SquadCalc"
+    "url": "git+https://github.com/sh4rkman/SquadLayer.git"
   },
-  "homepage": "https://squadcalc.app/",
+  "homepage": "https://github.com/sh4rkman/SquadLayer#readme",
   "bugs": {
-    "url": "https://github.com/sh4rkman/SquadCalc/issues"
+    "url": "https://github.com/sh4rkman/SquadLayer/issues"
   },
   "private": false,
   "jshintConfig": {

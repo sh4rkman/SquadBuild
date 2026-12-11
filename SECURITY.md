@@ -3,7 +3,7 @@
 If you discover a security vulnerability in this project, please report it as soon as possible. We take security seriously and will address the issue promptly.
 
 ## Methods to Report:
-- **GitHub**: You can privately [report a vulnerability](https://github.com/sh4rkman/SquadCalc/security/advisories/new).
+- **GitHub**: You can privately [report a vulnerability](https://github.com/sh4rkman/SquadLayer/security/advisories/new).
 - **Discord**: Join the [Discord](https://discord.gg/BNPAc5kEJP) or add me directly : sh4rkm4n
  
 

@@ -2,7 +2,7 @@
     "squad": "SQUAD",
     "calc": "BUILD",
     "squadcalc": "SquadBuild",
-    "desc": "A Complete Mortar Calculator and map lane finder for SQUAD !",
+    "desc": "A layer builder for SQUAD: design and share RAAS and Invasion layers with lanes, clusters and flags.",
     "dropTxt": "DROP A SAVE FILE HERE",
     "dropSubTxt": "current map will be erased",
     "flag": "Flag",
