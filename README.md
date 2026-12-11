@@ -1,4 +1,4 @@
-<h1 align="center">SquadLayer</h1>
+<h1 align="center">SquadBuild</h1>
 
 <div align="center">
     <a href="https://discord.gg/BNPAc5kEJP">
@@ -14,7 +14,7 @@ A layer builder for [Squad](https://joinsquad.com/), developed as part of the [S
 It was designed to support Offworld's Community Layers process: community members and developers can quickly prototype RAAS and Invasion layer ideas using templates for lanes, flag clusters, main bases and custom map borders.
 
 > [!NOTE]
-> SquadLayer does **not** generate a playable in-game layer. It is a tool for designing and visualizing layer concepts on the map. The result is reference material for developers or modders, who recreate it by hand in the Unreal Engine editor.
+> SquadBuild does **not** generate a playable in-game layer. It is a tool for designing and visualizing layer concepts on the map. The result is reference material for developers or modders, who recreate it by hand in the Unreal Engine editor.
 
 </br>
 

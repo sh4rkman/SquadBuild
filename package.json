@@ -1,5 +1,5 @@
 {
-  "name": "squadlayer",
+  "name": "squadbuild",
   "version": "4.0.0",
   "description": "A layer builder for squad",
   "author": "Maxime 'sharkman' Boussard",
@@ -16,11 +16,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sh4rkman/SquadLayer.git"
+    "url": "git+https://github.com/sh4rkman/SquadBuild.git"
   },
-  "homepage": "https://github.com/sh4rkman/SquadLayer#readme",
+  "homepage": "https://github.com/sh4rkman/SquadBuild#readme",
   "bugs": {
-    "url": "https://github.com/sh4rkman/SquadLayer/issues"
+    "url": "https://github.com/sh4rkman/SquadBuild/issues"
   },
   "private": false,
   "jshintConfig": {
