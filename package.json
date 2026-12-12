@@ -1,6 +1,6 @@
 {
   "name": "squadbuild",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "A layer builder for squad",
   "author": "Maxime 'sharkman' Boussard",
   "license": "SEE LICENSE IN LICENSE",
@@ -29,8 +29,7 @@
   "scripts": {
     "start": "webpack serve -c ./config/webpack.config.js",
     "build": "webpack -c ./config/webpack.config.js",
-    "lint": "stylelint -c ./config/.stylelintrc.json ./src/**/*.scss && htmlhint --config ./config/.htmlhintrc.json --nocolor ./src/ && eslint --fix -c ./config/.eslintrc.js ./src/",
-    "mapinfo": "node src/js/data/maps.js mapinfo"
+    "lint": "stylelint -c ./config/.stylelintrc.json ./src/**/*.scss && htmlhint --config ./config/.htmlhintrc.json --nocolor ./src/ && eslint --fix -c ./config/.eslintrc.js ./src/"
   },
   "devDependencies": {
     "@types/node": "^22.10.3",

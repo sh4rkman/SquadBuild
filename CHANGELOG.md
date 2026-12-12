@@ -1,3 +1,9 @@
+# <img src="https://img.shields.io/badge/-minor%20release-cd6f68?style=for-the-badge"> **4.1.0** *(2026-12-12)*
+
+</br><img src="https://img.shields.io/badge/-new%20features-green">
+
+- Added Oskil River
+
 # <img src="https://img.shields.io/badge/-major%20release-cd6f68?style=for-the-badge"> **4.0.0** *(2026-12-07)*
 
 </br><img src="https://img.shields.io/badge/-new%20features-green">
