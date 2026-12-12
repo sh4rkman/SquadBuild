@@ -137,12 +137,12 @@ function preChecks(dotenv, env, DEV_SERVER_AUTO_OPEN, SEARCH_ENGINES) {
     console.log("\n\n*******************************************************************")
     console.log(`   _____                       _ ____        _ _     _           `)
     console.log(`  / ____|                     | |  _ \\      (_) |   | |          `)
-    console.log(` | (___   __ _ _   _  __ _  __| | |_) |_   _ _| | __| | ___ _ __ `)
-    console.log(`  \\___ \\ / _\` | | | |/ _\` |/ _\` |  _ <| | | | | |/ _\` |/ _ \\ '__|`)
-    console.log(`  ____) | (_| | |_| | (_| | (_| | |_) | |_| | | | (_| |  __/ |   `)
-    console.log(` |_____/ \\__, |\\__,_|\\__,_|\\__,_|____/ \\__,_|_|_|\\__,_|\\___|_|   `)
+    console.log(` | (___   __ _ _   _  __ _  __| | |_) |_   _ _| | __| |`)
+    console.log(`  \\___ \\ / _\` | | | |/ _\` |/ _\` |  _ <| | | | | |/ _\` |`)
+    console.log(`  ____) | (_| | |_| | (_| | (_| | |_) | |_| | | | (_| |  `)
+    console.log(` |_____/ \\__, |\\__,_|\\__,_|\\__,_|____/ \\__,_|_|_|\\__,_|   `)
     console.log(`            | |                                                  `)
-    console.log(`            |_|               https://github.com/sh4rkman/SquadCalc`)       
+    console.log(`            |_|               https://github.com/sh4rkman/SquadBuild`)       
     console.log("*******************************************************************\n")
 
     if (dotenv.error) {
