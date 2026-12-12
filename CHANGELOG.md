@@ -2,7 +2,7 @@
 
 </br><img src="https://img.shields.io/badge/-new%20features-green">
 
-- Added Oskil River
+- Added Oskil River (thanks Chlupatej chleba!)
 
 # <img src="https://img.shields.io/badge/-major%20release-cd6f68?style=for-the-badge"> **4.0.0** *(2026-12-07)*
 
