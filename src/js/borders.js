@@ -70,12 +70,13 @@ export class Borders {
             iconAnchor: [5, 5],
         });
         const newBound = new Bound(event.latlng, this.map, this, {icon: icon}).addTo(this.map.layerGroup);
-        
+
         // Find the correct index to insert the new bound
         const insertIndex = this._findInsertIndex(event.latlng);
         this.bounds.splice(insertIndex, 0, newBound);
-        
+
         this.redraw();
+        App.history.push();
     }
 
     _findInsertIndex(latlng) {
@@ -206,6 +207,7 @@ export class Bound extends Marker {
         this.map = map;
         this.borders = borders;
         this.on("drag", this._handleDrag, this);
+        this.on("dragend", this._handleDragEnd, this);
         this.on("contextmenu", this._handleRightClick, this);
     }
 
@@ -222,6 +224,10 @@ export class Bound extends Marker {
         this.borders.redraw();
     }
 
+    _handleDragEnd() {
+        App.history.push();
+    }
+
     _handleRightClick() {
         // A triangle is the smaller polygon we can draw
         if (this.borders.bounds.length < 4) return;
@@ -234,6 +240,7 @@ export class Bound extends Marker {
         this.removeFrom(this.map.layerGroup);
         // Redraw the polygon
         this.borders.redraw();
+        App.history.push();
     }
 
 

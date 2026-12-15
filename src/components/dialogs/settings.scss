@@ -581,6 +581,83 @@ $thumb: 16px;
         font-size: 0.9em;
         color: $muted;
     }
+    // Shortcuts list: one row per action, keys on the right
+    .settings-shortcuts {
+        display: flex;
+        flex-direction: column;
+        max-width: 720px;
+        border: 1px solid $line;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    .settings-shortcut-field + .settings-shortcut-field {
+        border-top: 1px solid $line;
+    }
+    .settings-shortcut {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 18px 14px;
+        border: none;
+        background: transparent;
+        color: variables.$mainTxtColor;
+        font-size: 0.9em;
+        letter-spacing: normal;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        &:hover {
+            background: $hover;
+        }
+        &:hover .settings-shortcut-edit {
+            opacity: 1;
+        }
+        &:focus-visible {
+            outline: 2px solid rgba(variables.$mainColor, 0.6);
+            outline-offset: -2px;
+        }
+    }
+    .settings-shortcut-label {
+        flex: 1;
+        min-width: 0;
+    }
+    .settings-shortcut-custom {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(variables.$mainColor, 0.18);
+        color: variables.$mainTxtColor;
+        font-size: 0.75em;
+        font-weight: bold;
+    }
+    // "+" separators come from formatShortcutHTML() as text, so they take the muted color
+    .settings-shortcut-keys {
+        flex-shrink: 0;
+        color: $muted;
+        font-size: 0.85em;
+        white-space: nowrap;
+        kbd {
+            display: inline-block;
+            min-width: 32px;
+            padding: 4px 10px;
+            border: 1px solid $line;
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            background: $hover;
+            color: variables.$mainTxtColor;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 1.15em;
+            text-align: center;
+        }
+    }
+    .settings-shortcut-edit {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        color: $muted;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
     // Mobile: tabs move above the content as a horizontal bar
     @media screen and (width < 48em) {
         .settings-page {
@@ -624,6 +701,88 @@ $thumb: 16px;
         }
         .settings-body {
             padding-top: 0;
+        }
+    }
+}
+
+// Key capture dialog for Settings > Shortcuts (opened on top of #helpDialog)
+
+#shortcutCaptureDialog {
+    width: 480px;
+    max-width: calc(100vw - 2em);
+    padding: 2.5em;
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+    background-color: variables.$mainBGColor;
+    color: variables.$mainTxtColor;
+    border: 1px solid #444;
+    border-radius: 6px;
+    .capture-title {
+        font-size: 1.3em;
+        margin: 0 0 1.2em;
+        color: variables.$mainTxtColor;
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .capture-key-display {
+        min-height: 3em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.8em;
+        .capture-listening {
+            opacity: 0.4;
+            font-size: 1.1em;
+        }
+        .capture-preview {
+            font-size: 1.1em;
+            kbd {
+                display: inline-block;
+                padding: 6px 14px;
+                font-size: 1.6em;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                background-color: #2a2a2a;
+                border: 1px solid #555;
+                border-radius: 3px;
+                box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+                color: #ddd;
+            }
+        }
+    }
+    .capture-conflict {
+        min-height: 1.4em;
+        font-size: 0.95em;
+        color: variables.$mainColor;
+        margin: 0 0 1em;
+    }
+    .capture-buttons {
+        display: flex;
+        gap: 0.6em;
+        justify-content: center;
+        button {
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            border-radius: 3px;
+            border: 1px solid #555;
+            background-color: #2a2a2a;
+            color: variables.$mainTxtColor;
+            transition: background-color 0.2s ease;
+            &:hover { background-color: #3a3a3a; }
+            &#captureSave {
+                background-color: variables.$mainColor;
+                border-color: variables.$mainColor;
+                color: variables.$mainTxtColor;
+                &:hover { opacity: 0.85; }
+                &:disabled {
+                    opacity: 0.3;
+                    cursor: default;
+                    pointer-events: none;
+                }
+            }
         }
     }
 }

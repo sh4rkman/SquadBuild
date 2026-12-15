@@ -91,6 +91,7 @@ export default class VerticalMenu {
                 try {
                     const data = JSON.parse(content);
                     App.loadData(data);
+                    App.history.reset();
 
                 } catch (err) {
                     console.debug("Not valid JSON", err);
@@ -187,6 +188,7 @@ export default class VerticalMenu {
                 remainingItems.forEach((item, index) => {
                     item.dataset.laneId = index;
                 });
+                App.history.push();
             });
         }
 
@@ -310,10 +312,12 @@ export default class VerticalMenu {
             menuItemWrapper.appendChild(subflagsContainer);
             
             menuItems.appendChild(menuItemWrapper);
-            
+
         }
+
+        App.history.push();
     }
-    
+
     addFlag(button) {
         const menuItemWrapper = button.closest(".menu-item-wrapper");
         if (!menuItemWrapper) return;
@@ -350,10 +354,12 @@ export default class VerticalMenu {
         
         subflagItem.appendChild(span);
         subflagItem.appendChild(removeBtn);
-        
+
         subflagsContainer.appendChild(subflagItem);
+
+        App.history.push();
     }
-    
+
     removeFlag(button) {
         const subflagItem = button.closest(".subflag-item");
         if (!subflagItem) return;
@@ -381,8 +387,10 @@ export default class VerticalMenu {
         
         // Re-number remaining Flags
         remainingSubflags.forEach((item, index) => {item.dataset.subflagId = index;});
+
+        App.history.push();
     }
-    
+
     addLane() {
         const menuName = `${i18next.t("menu.lane")} ${this.laneCounter + 1}`;
         const color = App.layer.createLane();
@@ -446,9 +454,11 @@ export default class VerticalMenu {
         
         this.initializeMenu(menuContainer);
         this.laneCounter++;
+
+        App.history.push();
         return menuContainer;
     }
-    
+
     removeCluster(button) {
         const menuItemWrapper = button.closest(".menu-item-wrapper");
         if (!menuItemWrapper) return;
@@ -468,6 +478,8 @@ export default class VerticalMenu {
             const label = item.querySelector(".item-label");
             label.textContent = `${i18next.t("menu.cluster")} ${index + 1}`;
         });
+
+        App.history.push();
     }
 
 
@@ -549,10 +561,11 @@ export default class VerticalMenu {
 
     clear() {
         // Remove all lanes from App state
+        // (removeLane splices the array, so indices shift - always remove index 0)
         if (App.layer?.lanes) {
-            App.layer.lanes.forEach((_, laneId) => {
-                App.layer.removeLane(laneId);
-            });
+            while (App.layer.lanes.length) {
+                App.layer.removeLane(0);
+            }
         }
 
         // Clear DOM

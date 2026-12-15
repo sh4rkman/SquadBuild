@@ -62,7 +62,8 @@ export default class SquadContextMenu {
                             return;
                         } 
 
-                        App.minimap.createMarker(tip.e.latlng, target.dataset.team, target.dataset.category, target.dataset.icon);     
+                        App.minimap.createMarker(tip.e.latlng, target.dataset.team, target.dataset.category, target.dataset.icon);
+                        App.history.push();
                         this.close();
                     });
 

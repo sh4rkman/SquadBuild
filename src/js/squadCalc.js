@@ -14,12 +14,27 @@ import "./menu.js";
 import VerticalMenu from "./menu.js";
 import LZString from "lz-string";
 import pako from "pako";
+import HistoryManager from "./history.js";
 
 /**
  * Main class for SquadCalc
  * @classdesc Holds all the main functions
  */
 export default class SquadCalc {
+
+    static get DEFAULT_SHORTCUTS() {
+        return {
+            undo: { key: "z", ctrl: true, alt: false, shift: false },
+            redo: { key: "y", ctrl: true, alt: false, shift: false },
+        };
+    }
+
+    static get SHORTCUT_ACTIONS() {
+        return [
+            { id: "undo", i18nKey: "common:settings.undo" },
+            { id: "redo", i18nKey: "common:settings.redo" },
+        ];
+    }
 
     /**
      * @param {Array} [options]
@@ -37,6 +52,8 @@ export default class SquadCalc {
         this.version = packageInfo.version;
         const menusContainer = document.getElementById("menusContainer");
         this.menu = new VerticalMenu(menusContainer);
+        this.history = new HistoryManager(this);
+        this.shortcuts = this.loadShortcuts();
     }
 
     init() {
@@ -44,6 +61,8 @@ export default class SquadCalc {
         initMapsProperties();
         this.userSettings.init();
         initSettingsDialog(this.version);
+        this.initShortcutsPanel();
+        this.bindShortcutKeys();
         checkApiHealth();
         this.loadMapSelector();
         this.loadGamemodeSelector();
@@ -53,6 +72,7 @@ export default class SquadCalc {
         loadLanguage(this.supportedLanguages);
         this.layer = new SquadCustomLayer(this.minimap);
         this.loadMapStateFromURL();
+        this.history.reset();
         console.log(`SquadBuild v${this.version} Loaded! 🛠️`);
     }
 
@@ -79,9 +99,14 @@ export default class SquadCalc {
 
         // Add event listener
         this.MAP_SELECTOR.addEventListener("change", (event) => {
+            // loadData() (import/URL-load/undo-redo) also sets this dropdown to reflect the
+            // loaded map - don't redraw or wipe history in reaction to that, only to a real
+            // user-picked map switch
+            if (this.history.suspended) return;
             this.minimap.activeMap = MAPS.find((_, index) => index == event.target.value);
             this.minimap.clear();
             this.minimap.draw();
+            this.history.reset();
 
             // Switching to a different map resets the gamemode selection
             setDropdownValue(this.GAMEMODE_SELECTOR, "");
@@ -110,6 +135,194 @@ export default class SquadCalc {
      */
     loadTheme() {
         this.mainColor = getComputedStyle(document.documentElement).getPropertyValue("--main-color").trim();
+    }
+
+    loadShortcuts() {
+        const defaults = SquadCalc.DEFAULT_SHORTCUTS;
+        try {
+            const stored = localStorage.getItem("settings-shortcuts");
+            if (stored) return { ...defaults, ...JSON.parse(stored) };
+        } catch { /* ignore corrupt data */ }
+        return { ...defaults };
+    }
+
+    saveShortcuts() {
+        localStorage.setItem("settings-shortcuts", JSON.stringify(this.shortcuts));
+    }
+
+    matchesShortcut(event, id) {
+        const sc = this.shortcuts[id];
+        if (!sc) return false;
+        return (sc.ctrl  === (event.ctrlKey || event.metaKey))
+            && (sc.alt   === event.altKey)
+            && (sc.shift === event.shiftKey)
+            && event.key.toLowerCase() === sc.key.toLowerCase();
+    }
+
+    formatShortcutHTML(shortcut) {
+        const parts = [];
+        if (shortcut.ctrl)  parts.push("<kbd>Ctrl</kbd>");
+        if (shortcut.alt)   parts.push("<kbd>Alt</kbd>");
+        if (shortcut.shift) parts.push("<kbd>Shift</kbd>");
+        const name = shortcut.key === " " ? "Space"
+            : shortcut.key.length === 1 ? shortcut.key.toUpperCase()
+                : shortcut.key;
+        parts.push(`<kbd>${name}</kbd>`);
+        return parts.join(" + ");
+    }
+
+    /**
+     * Build the Settings > Shortcuts rows (one per SquadCalc.SHORTCUT_ACTIONS entry)
+     */
+    initShortcutsPanel() {
+        const list = document.querySelector("#helpDialog .settings-shortcuts");
+        if (!list) return;
+        const editIcon = "<svg class='settings-shortcut-edit' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/></svg>";
+        list.replaceChildren();
+
+        for (const { id, i18nKey } of SquadCalc.SHORTCUT_ACTIONS) {
+            const shortcut = this.shortcuts[id];
+            const isCustom = JSON.stringify(shortcut) !== JSON.stringify(SquadCalc.DEFAULT_SHORTCUTS[id]);
+
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "settings-shortcut";
+            row.setAttribute("data-action", id);
+
+            const label = document.createElement("span");
+            label.className = "settings-shortcut-label settings-search-text";
+            label.setAttribute("data-i18n", i18nKey);
+            label.textContent = i18next.t(i18nKey);
+            row.appendChild(label);
+
+            if (isCustom) {
+                const custom = document.createElement("span");
+                custom.className = "settings-shortcut-custom";
+                custom.setAttribute("data-i18n", "common:settings.shortcutCustom");
+                custom.textContent = i18next.t("common:settings.shortcutCustom");
+                row.appendChild(custom);
+            }
+
+            const keys = document.createElement("span");
+            keys.className = "settings-shortcut-keys";
+            keys.innerHTML = this.formatShortcutHTML(shortcut);
+            row.appendChild(keys);
+
+            row.insertAdjacentHTML("beforeend", editIcon);
+            row.addEventListener("click", () => this.openShortcutCapture(id));
+
+            const field = document.createElement("div");
+            field.className = "settings-field settings-shortcut-field";
+            field.appendChild(row);
+            list.appendChild(field);
+        }
+    }
+
+    openShortcutCapture(actionId) {
+        const dialog = document.getElementById("shortcutCaptureDialog");
+        const actionLabel = i18next.t(
+            SquadCalc.SHORTCUT_ACTIONS.find(a => a.id === actionId).i18nKey
+        );
+
+        dialog.querySelector(".capture-title").textContent = actionLabel;
+
+        const preview   = dialog.querySelector(".capture-preview");
+        const listening = dialog.querySelector(".capture-listening");
+        const conflict  = dialog.querySelector(".capture-conflict");
+        const saveBtn   = dialog.querySelector("#captureSave");
+
+        let pending = null;
+
+        const reset = () => {
+            pending = null;
+            preview.innerHTML = "";
+            listening.style.display = "";
+            conflict.textContent = "";
+            saveBtn.disabled = true;
+        };
+        reset();
+
+        const onKeydown = (event) => {
+            if (!dialog.open) return;
+            event.preventDefault();
+            if (["Tab", "Escape", "Control", "Alt", "Shift", "Meta"].includes(event.key)) return;
+
+            pending = {
+                key:   event.key.length === 1 ? event.key.toLowerCase() : event.key,
+                ctrl:  event.ctrlKey || event.metaKey,
+                alt:   event.altKey,
+                shift: event.shiftKey,
+            };
+
+            listening.style.display = "none";
+            preview.innerHTML = this.formatShortcutHTML(pending);
+
+            const conflictEntry = SquadCalc.SHORTCUT_ACTIONS.find(({ id }) => {
+                if (id === actionId) return false;
+                const sc = this.shortcuts[id];
+                return sc.ctrl  === pending.ctrl
+                    && sc.alt   === pending.alt
+                    && sc.shift === pending.shift
+                    && sc.key.toLowerCase() === pending.key.toLowerCase();
+            });
+
+            if (conflictEntry) {
+                conflict.textContent = i18next.t("common:settings.captureConflict", {
+                    action: i18next.t(conflictEntry.i18nKey)
+                });
+                saveBtn.disabled = true;
+            } else {
+                conflict.textContent = "";
+                saveBtn.disabled = false;
+            }
+        };
+
+        document.addEventListener("keydown", onKeydown, true);
+
+        dialog.querySelector("#captureSave").onclick = () => {
+            if (!pending) return;
+            this.shortcuts[actionId] = pending;
+            this.saveShortcuts();
+            this.initShortcutsPanel();
+            cleanup();
+        };
+
+        dialog.querySelector("#captureReset").onclick = () => {
+            this.shortcuts[actionId] = { ...SquadCalc.DEFAULT_SHORTCUTS[actionId] };
+            this.saveShortcuts();
+            this.initShortcutsPanel();
+            cleanup();
+        };
+
+        dialog.querySelector("#captureCancel").onclick = () => cleanup();
+
+        const cleanup = () => {
+            document.removeEventListener("keydown", onKeydown, true);
+            if (dialog.open) dialog.close();
+        };
+
+        dialog.addEventListener("close", cleanup, { once: true });
+
+        dialog.showModal();
+    }
+
+    /**
+     * Global Ctrl-Z / Ctrl-Y (configurable) undo/redo shortcuts
+     */
+    bindShortcutKeys() {
+        document.addEventListener("keydown", (event) => {
+            // Don't hijack typing in a text field, or keys while a dialog is open
+            if (event.target.matches("input, textarea, select")) return;
+            if (document.querySelector("dialog[open]")) return;
+
+            if (this.matchesShortcut(event, "undo")) {
+                event.preventDefault();
+                this.history.undo();
+            } else if (this.matchesShortcut(event, "redo")) {
+                event.preventDefault();
+                this.history.redo();
+            }
+        });
     }
 
     loadMinimap(){
@@ -186,6 +399,7 @@ export default class SquadCalc {
                 try {
                     const data = JSON.parse(content);
                     this.loadData(data);
+                    this.history.reset();
 
                 } catch (err) {
                     console.debug("Not valid JSON", err);

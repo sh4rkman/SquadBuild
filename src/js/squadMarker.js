@@ -112,8 +112,9 @@ export class squadStratMarker extends squadMarker {
 
     _handleContextMenu() {
         // Avoid other target keeping fading
-        clearTimeout(this.mouseOverTimeout);    
+        clearTimeout(this.mouseOverTimeout);
         this.delete();
+        App.history.push();
     }
 
 
@@ -136,6 +137,7 @@ export class squadStratMarker extends squadMarker {
 
 
     _handleDragEnd() {
+        App.history.push();
     }
 
     _handleMouseOver() {

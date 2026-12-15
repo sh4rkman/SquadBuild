@@ -276,6 +276,7 @@ export class Cluster {
             NODEPLOYINPUT.removeEventListener("input", handleNoDeployRadiusChange);
             this.dialogIsOpen = false;
             this.protectionZone.hide();
+            App.history.push();
         });
 
         DIALOG.showModal();
@@ -287,6 +288,7 @@ export class Cluster {
         if (this.isMain) return;
         App.menu.removeClusterFromDOM(this.lane.number-1, this.position);
         App.layer.removeCluster(this.lane.number-1, this.position);
+        App.history.push();
     }
     _handleMouseOver(){
         this.hovered = true;
@@ -311,9 +313,11 @@ export class Cluster {
     _handleDragEnd() {
         this.dragging = false;
         this.hideName();
-        if (this.isMain) return;
-        let shouldSnap = this.lane.layer.checkForSnapping(this);
-        if (shouldSnap) this.setLatlng(shouldSnap);
+        if (!this.isMain) {
+            let shouldSnap = this.lane.layer.checkForSnapping(this);
+            if (shouldSnap) this.setLatlng(shouldSnap);
+        }
+        App.history.push();
     }
 
     setLatlng(latlng) {

@@ -43,6 +43,7 @@ export class Flag {
         this.flag.on("pointerover", this._handleMouseOver, this);
         this.flag.on("pointerout", this._handleMouseOut, this);
         this.flag.on("drag", this._handleDrag, this);
+        this.flag.on("dragend", this._handleDragEnd, this);
     }
 
 
@@ -285,6 +286,7 @@ export class Flag {
             CAPSXINPUT.removeEventListener("input", handleCapsXChange);
             CAPSYINPUT.removeEventListener("input", handleCapsYChange);
             CAPSROTATIONINPUT.removeEventListener("input", handleCapsRotationChange);
+            App.history.push();
         });
 
         refreshUIButtons(this.capZone.type);
@@ -295,6 +297,7 @@ export class Flag {
     _handleContextMenu(){
         this.cluster.removeFlag(this.position);
         App.menu.removeFlagFromDOM(this.cluster.lane.number-1, this.cluster.position, this.position);
+        App.history.push();
     }
     _handleMouseOver(){ 
         this.nameText.setOpacity(1);
@@ -306,6 +309,10 @@ export class Flag {
         event = this.map.keepOnMap(event, 1);
         this.setLatLng(event.latlng);
         this.flag.setLatLng(event.latlng);
+    }
+
+    _handleDragEnd() {
+        App.history.push();
     }
 
 
